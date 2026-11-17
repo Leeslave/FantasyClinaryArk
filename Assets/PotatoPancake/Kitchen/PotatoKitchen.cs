@@ -12,10 +12,14 @@ namespace FantasyClinaryArk
     /// Gesture minigames drawn as 320 × 180 pixel art,
     /// with the step card, grading stamp and result screen built in uGUI on the 1280 × 720 composition.
     /// </summary>
+    internal enum KitchenCourse { Potato, Udon, BeefUdon }
+
     public sealed class PotatoKitchen : MonoBehaviour
     {
         internal const int ArtW = 320, ArtH = 180;
         private const float ScreenW = 1280, ScreenH = 720;
+        /// <summary>A skipped step counts as 좋아요, so skipping never spoils the dish or the story.</summary>
+        private const int SkipScore = 70;
 
         private enum Demo { Down, UpDown, Hold, Right, Circle, Scrub, Up, Tap, Left }
         private enum Mode { Idle, Intro, Ready, Play, Graded, Result }
@@ -109,6 +113,24 @@ namespace FantasyClinaryArk
             }
         };
 
+        private static readonly StepDef[] BeefUdonSteps =
+        {
+            UdonSteps[0], UdonSteps[1], UdonSteps[2], UdonSteps[3],
+            new StepDef
+            {
+                Name = "소고기 따로 굽기", Time = 20, Stove = true, Demo = Demo.Right, Make = k => new BeefSearGame(k),
+                Desc = "국물이 끓는 동안 다른 팬에 얇은 소고기 4장(약 80g)을 따로 구워요. 붉은 기가 사라지고 갈색이 되면 오른쪽 접시로 건져요.",
+                Hint = "갈색이 된 고기를 접시로 끌기", Clue = "나루터의 요리사는 고기를 국물에 넣지 않고, 옆 팬에서 따로 구워 냈다."
+            },
+            UdonSteps[4],
+            new StepDef
+            {
+                Name = "소고기 올리기", Time = 14, Demo = Demo.Left, Make = k => new BeefToppingGame(k),
+                Desc = "구운 소고기를 접시에서 끌어 우동 위 점선 자리에 한 장씩 올려요. 국물이 식기 전에!",
+                Hint = "고기를 그릇의 점선 위로 끌기", Clue = "고기는 마지막에 면 위에 가지런히 얹혀 나왔다."
+            }
+        };
+
         private static readonly string[] Dishes = { "산골 마을의 황금 감자전", "노릇노릇 감자전", "소박한 감자전", "새카만 감자전" };
 
         private static readonly string[] HartzVerdict =
@@ -146,7 +168,12 @@ namespace FantasyClinaryArk
         private int lastSecond;
         private StepDef[] steps;
         private int[] scores;
-        private bool isUdon;
+        private bool[] skipped;
+        private KitchenCourse course;
+        private bool isUdon => course != KitchenCourse.Potato;
+        private bool isBeef => course == KitchenCourse.BeefUdon;
+        // Both udon stages are cooked for Wilter; the potato pancake is for Amy.
+        private string guest => isUdon ? "윌터" : "에이미";
         private readonly List<(float at, Sfx sfx)> queued = new List<(float, Sfx)>();
         private readonly List<UnityEngine.Object> sceneAssets = new List<UnityEngine.Object>();
 
@@ -226,13 +253,14 @@ namespace FantasyClinaryArk
             ui = Box(frame, "Screen", 0, 0, ScreenW, ScreenH);
         }
 
-        internal void Begin(Action<int> onServed, UnityAction onExit, bool udon = false)
+        internal void Begin(Action<int> onServed, UnityAction onExit, KitchenCourse course = KitchenCourse.Potato)
         {
             served = onServed;
             exit = onExit;
-            isUdon = udon;
-            steps = udon ? UdonSteps : PotatoSteps;
+            this.course = course;
+            steps = course == KitchenCourse.BeefUdon ? BeefUdonSteps : course == KitchenCourse.Udon ? UdonSteps : PotatoSteps;
             scores = new int[steps.Length];
+            skipped = new bool[steps.Length];
             queued.Clear();
             k.PointerDown = false;
             k.Hovering = false;
@@ -284,6 +312,22 @@ namespace FantasyClinaryArk
             BuildGraded(score, note, grade, game.Measure());
         }
 
+        /// <summary>
+        /// Skips the current minigame from its intro or mid-play and goes straight to the next step.
+        /// The shared amounts keep their ideal defaults (and <see cref="CookingGame.Skip"/> fills in the rest),
+        /// so the later steps and the finished dish still look right.
+        /// </summary>
+        private void SkipStep()
+        {
+            if (mode != Mode.Intro && mode != Mode.Ready && mode != Mode.Play)
+                return;
+            scores[step] = SkipScore;
+            skipped[step] = true;
+            game.Skip();
+            k.PointerDown = false;
+            Next();
+        }
+
         private void Next()
         {
             if (step + 1 < steps.Length)
@@ -312,7 +356,10 @@ namespace FantasyClinaryArk
         private void Retry()
         {
             for (int i = 0; i < scores.Length; i++)
+            {
                 scores[i] = -1;
+                skipped[i] = false;
+            }
             k.PancakeMask = null;
             k.FinalPancake = null;
             k.Amounts = new Batch();
@@ -456,7 +503,7 @@ namespace FantasyClinaryArk
             {
                 art.Clear(None);
                 if (isUdon)
-                    UdonArt.Bowl(art, 112, 92, k.Udon.Pepper);
+                    UdonArt.Bowl(art, 112, 92, k.Udon.Pepper, k.Udon.Beef, k.Udon.BeefDone);
                 else
                 {
                     art.Ellipse(112, 100, 90, 56, Rgba(0, 0, 0, .35f));
@@ -634,8 +681,8 @@ namespace FantasyClinaryArk
         {
             Panel(ui, 20, 14, 360, 74, Edge, PanelFill);
             Panel(ui, 36, 30, 58, 42, Edge, Crimson, false);
-            TextMid(ui, isUdon ? "1-2" : "1-1", 65, 52, 19, true, Gold, TextAnchor.MiddleCenter);
-            Txt(ui, isUdon ? "겐로쿠 우동" : "산골 마을의 황금 감자전", 110, 48, 19, true, Cream);
+            TextMid(ui, isBeef ? "1-3" : isUdon ? "1-2" : "1-1", 65, 52, 19, true, Gold, TextAnchor.MiddleCenter);
+            Txt(ui, isBeef ? "소고기 우동" : isUdon ? "우동" : "산골 마을의 황금 감자전", 110, 48, 19, true, Cream);
             Txt(ui, $"STEP {step + 1} · {def.Name}", 110, 72, 14, false, Gold);
 
             for (int i = 0; i < steps.Length; i++)
@@ -643,6 +690,12 @@ namespace FantasyClinaryArk
                 float x = 432 + i * 54, y = 26;
                 bool current = i == step, done = scores[i] >= 0 && !current;
                 Grade grade = done ? GradeOf(scores[i]) : default;
+                if (done && skipped[i])
+                {
+                    grade.Chip = Hex("#7a6a5e");
+                    grade.Color = Hex("#b8a796");
+                }
+
                 Panel(ui, x, y, 44, 46, current ? Hex("#FFC05A") : done ? grade.Chip : Hex("#52342C"),
                     done ? Hex("#2e1d1e") : current ? Hex("#4a2a22") : Hex("#1f1415"), false);
                 TextMid(ui, (i + 1).ToString(), x + 22, y + 24, 18, false, current ? Hex("#FFC05A") : done ? grade.Color : Hex("#9c8676"),
@@ -664,6 +717,7 @@ namespace FantasyClinaryArk
             }
 
             Btn(ui, 1150, 24, 102, 52, "나가기", () => exit?.Invoke(), false, 18, false, false);
+            Btn(ui, 1150, 86, 102, 40, "건너뛰기", SkipStep, false, 16, false, false);
         }
 
         private void BuildIntro()
@@ -764,10 +818,10 @@ namespace FantasyClinaryArk
             Texture2D medal = KitchenArt.MedalSprite(tier).ToTexture();
             sceneAssets.Add(medal);
             Raw(ui, "Medal", x + 34, y + 34, 72, 96, medal);
-            Txt(ui, isUdon ? "겐로쿠 우동" : Dishes[tier], x + 124, y + 72, 28, true, Ink);
+            Txt(ui, isBeef ? "소고기 우동" : isUdon ? "우동" : Dishes[tier], x + 124, y + 72, 28, true, Ink);
             Txt(ui, $"총점 {total}점", x + 124, y + 104, 20, false, Crimson, bold: true);
             Batch made = k.Amounts;
-            string amounts = isUdon ? $"물 {k.Udon.Water:0}ml · 쯔유 {k.Udon.Sauce:0}ml · 후추 {k.Udon.Pepper}번"
+            string amounts = isUdon ? $"물 {k.Udon.Water:0}ml · 쯔유 {k.Udon.Sauce:0}ml · 후추 {k.Udon.Pepper}번" + (isBeef ? $" · 소고기 {k.Udon.Beef}장" : "")
                 : $"감자 1알 {Batch.Potato:0}g · 지름 {made.Diameter:0.0}cm · 두께 {made.Thickness:0.0}mm";
             Txt(ui, amounts, x + 124, y + 132, 15, false, Hex("#5a4038"), bold: true);
             for (float i = 0; i < w - 68; i += 10)
@@ -779,19 +833,21 @@ namespace FantasyClinaryArk
                 Grade grade = GradeOf(score);
                 float ry = y + 184 + i * 44;
                 Txt(ui, $"{i + 1}. {steps[i].Name}", x + 36, ry, 18, false, Ink, bold: true);
-                Panel(ui, x + w - 176, ry - 24, 104, 34, grade.Chip, grade.Chip, false, 2);
-                TextMid(ui, grade.Label, x + w - 124, ry - 7, 15, false, Hex("#fff6e2"), TextAnchor.MiddleCenter, true);
+                Color chip = skipped[i] ? Hex("#7a6a5e") : grade.Chip;
+                Panel(ui, x + w - 176, ry - 24, 104, 34, chip, chip, false, 2);
+                TextMid(ui, skipped[i] ? "건너뜀" : grade.Label, x + w - 124, ry - 7, 15, false, Hex("#fff6e2"), TextAnchor.MiddleCenter, true);
                 TextMid(ui, score.ToString(), x + w - 36, ry - 7, 17, false, Hex("#5a4038"), TextAnchor.MiddleRight, true);
             }
 
-            Button serve = Btn(ui, x + 34, y + h - 96, 262, 64, "에이미에게 대접하기", () => served?.Invoke(tier), size: 21);
+            Button serve = Btn(ui, x + 34, y + h - 96, 262, 64, $"{guest}에게 대접하기", () => served?.Invoke(tier), size: 21);
             Btn(ui, x + 308, y + h - 96, 158, 64, "다시 만들기", Retry, false, 19, false, false);
 
             const float dx = 32, dy = 604, dw = 690, dh = 100;
             Panel(ui, dx, dy, dw, dh, Edge, PanelFill, line: Rgba(140, 96, 66, .55f));
             Panel(ui, dx + 36, dy - 28, 100, 48, Edge, Crimson, false);
             TextMid(ui, "하츠", dx + 86, dy - 3, 24, true, Gold, TextAnchor.MiddleCenter);
-            typedLine = isUdon ? (tier < 2 ? "대파 향이랑 후추가 딱 좋아. 식기 전에 가져가자." : "다음에는 간을 더 꼼꼼히 봐야겠어.") : HartzVerdict[tier];
+            typedLine = isBeef ? (tier < 2 ? "따로 구운 소고기가 국물 맛을 해치지 않고 딱 좋아. 가져가자." : "고기 굽기를 조금 더 신경 써야겠어.")
+                : isUdon ? (tier < 2 ? "대파 향이랑 후추가 딱 좋아. 식기 전에 가져가자." : "다음에는 간을 더 꼼꼼히 봐야겠어.") : HartzVerdict[tier];
             typedText = Label(ui, "", dx + 52, dy + 34, dw - 100, 50, 22, false, Cream, TextAnchor.UpperLeft, wrap: true);
             Focus(serve.gameObject);
         }
@@ -826,12 +882,12 @@ namespace FantasyClinaryArk
             public Sfx Sound;
         }
 
-        private static Grade GradeOf(int s)
+        private Grade GradeOf(int s)
         {
             if (s >= 90)
                 return new Grade { Label = "완벽!", Color = Hex("#FFC05A"), Chip = Hex("#C98A2E"), Line = "좋아, 그때 그 손맛이야!", Sound = Sfx.Perfect };
             if (s >= 70)
-                return new Grade { Label = "좋아요!", Color = Hex("#a8dcb0"), Chip = Hex("#4f7f63"), Line = "이 정도면 에이미도 좋아하겠지.", Sound = Sfx.Ok };
+                return new Grade { Label = "좋아요!", Color = Hex("#a8dcb0"), Chip = Hex("#4f7f63"), Line = $"이 정도면 {guest}도 좋아하겠지.", Sound = Sfx.Ok };
             if (s >= 45)
                 return new Grade { Label = "괜찮아요", Color = Hex("#f2b98a"), Chip = Hex("#9a5f2e"), Line = "음… 다음엔 조금 더 신경 쓰자.", Sound = Sfx.Ok };
             return new Grade { Label = "아쉬워요…", Color = Hex("#e3aaa4"), Chip = Hex("#5c4142"), Line = "괜찮아, 아직 만회할 수 있어.", Sound = Sfx.Bad };

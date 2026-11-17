@@ -7,16 +7,33 @@ namespace FantasyClinaryArk
 {
     public sealed class PotatoPancakeStage : MonoBehaviour
     {
-        private const string RecipeKey = "Recipes.GoldenPotatoPancake";
-        private const string Dish = "산골 마을의 황금 감자전";
-        private const string UdonRecipeKey = "Recipes.GenrokuUdon";
-        private const string UdonDish = "겐로쿠 우동";
+        internal const string RecipeKey = "Recipes.GoldenPotatoPancake";
+        private const string TastingCutscene = "PotatoTasting";
+        private const string UdonVisitCutscene = "WilterVisit";
+        // Wilter comes the day after Amy, two days before the restaurant opens.
+        private const string UdonDay = "오픈 2일 전";
+        private const string UdonTastingCutscene = "WilterTasting";
+        private const string BeefVisitCutscene = "BeefUdonVisit";
+        private const string BeefTastingCutscene = "BeefUdonTasting";
+        internal const string Dish = "산골 마을의 황금 감자전";
+        internal const string UdonRecipeKey = "Recipes.GenrokuUdon";
+        internal const string UdonDish = "우동";
         private const string UdonRecipe =
             "1. 대파를 3~4cm로 썰어 기름 없는 팬에 강불로 굽는다.\n" +
             "2. 겉이 살짝 그을리고 향이 올라오면 물 600ml를 붓는다.\n" +
             "3. 쯔유 50~100ml로 간하고 후추를 넉넉히 넣는다.\n" +
             "4. 후추의 매운맛이 올라오면 우동면을 넣어 익힌다.\n" +
             "선택 토핑 · 유부를 국물에 불리거나, 소고기 또는 닭다리살을 별도 팬에서 익혀 올린다.";
+        internal const string BeefRecipeKey = "Recipes.GenrokuBeefUdon";
+        internal const string BeefDish = "소고기 우동";
+        private const string BeefIngredients = "재료 · 우동 1인분, 얇게 썬 소고기 4장(약 80g)";
+        private const string BeefRecipe =
+            "1. 우동 국물을 만든다(대파 굽기 → 물 600ml → 쯔유 → 후추).\n" +
+            "2. 국물이 끓는 동안 다른 팬을 달궈 소고기를 따로 굽는다.\n" +
+            "3. 붉은 기가 사라지고 갈색이 되면 바로 건진다.\n" +
+            "4. 우동면을 익혀 그릇에 담는다.\n" +
+            "5. 구운 소고기를 면 위에 가지런히 올린다.\n" +
+            "고기를 국물에 같이 끓이지 않아야 고기는 부드럽고 국물은 맑다.";
         // One medium potato makes one thin pancake about 14 cm across (≈90 g batter at 5–6 mm).
         private const string Ingredients = "재료 · 감자 1개(약 150g), 소금 한 꼬집(약 0.5g), 식용유 1큰술";
         private const string Recipe =
@@ -26,7 +43,7 @@ namespace FantasyClinaryArk
             "4. 중불에 달군 팬에 식용유 1큰술을 두르고 반죽을 지름 14cm쯤, 5mm 두께로 얇게 편다.\n" +
             "5. 가장자리가 노릇해지고 굳으면 뒤집어 속까지 익힌다.";
 
-        private enum Art { Rain = 0, Grater = 1, Plate = 7, Scallions, Udon }
+        private enum Art { Rain = 0, Grater = 1, Plate = 7, Scallions, Udon, Beef, BeefUdon }
 
         private readonly struct Line
         {
@@ -65,6 +82,18 @@ namespace FantasyClinaryArk
         {
             new("하츠의 기억", "막배를 기다리던 밤, 나루터의 요리사는 빈 팬에 대파를 올렸다. 기름을 두르지 않았는데도 향이 부두까지 퍼졌다."),
             new("에이미", "후추 들어가는 걸 보고 너무 많이 넣는 줄 알았어. 그런데 그게 자꾸 생각나는 맛이더라고.")
+        };
+
+        private static readonly Line[] BeefVisit =
+        {
+            new("에이미", "이번엔 그 우동에 고기를 올려 줄 수 있어? 나루터 요리사가 단골한테만 얹어 주던 거."),
+            new("하츠", "아, 그 소고기 우동. 고기는 국물에 넣으면 안 돼. 따로 구워서 마지막에 올려야지.")
+        };
+
+        private static readonly Line[] BeefMemory =
+        {
+            new("하츠의 기억", "요리사는 국물 냄비 옆에 작은 팬을 하나 더 올렸다. 얇은 소고기가 닿자마자 치익 소리가 났다."),
+            new("에이미", "국물에 같이 끓이면 고기가 질겨지고 국물도 탁해진대. 그래서 따로 구운 고기를 면 위에 올리는 거래.")
         };
 
         // Amy's reaction follows how well the pancake turned out (result tier 0 = best).
@@ -112,21 +141,45 @@ namespace FantasyClinaryArk
         private RawImage illustration;
         private Button primary;
         private Button secondary;
-        private Texture2D scallionArt, udonArt;
+        private readonly System.Collections.Generic.Dictionary<Art, Texture2D> udonArt =
+            new System.Collections.Generic.Dictionary<Art, Texture2D>();
         private RectTransform header;
         private RectTransform story;
         private PotatoKitchen kitchen;
         private Button backButton;
         private UnityAction exitToTitle;
+        private System.Action<string, System.Action> playCutscene;
+        private System.Action<string, System.Action> playDayCard;
+        private System.Action openingEve;
 
         public bool IsRecipeUnlocked => PlayerPrefs.GetInt(RecipeKey, 0) == 1;
 
-        public void Begin(UnityAction returnToTitle)
+        /// <summary>Lets the stage hand story moments to a full-screen cutscene player (cutscene name, on finished).</summary>
+        /// <param name="dayCard">Shows a full-screen day card (title, on finished), or null to skip day cards.</param>
+        public void UseCutscenes(System.Action<string, System.Action> play,
+            System.Action<string, System.Action> dayCard = null)
+        {
+            playCutscene = play;
+            playDayCard = dayCard;
+        }
+
+        public void Begin(UnityAction returnToTitle, bool visitShown = false)
         {
             Open(returnToTitle);
+            if (visitShown)
+            {
+                ShowMemory();
+                return;
+            }
+
             ShowDialogue("식당 · 에이미의 방문", Art.Grater, "은퇴한 용사 하츠의 식당", Visit, 0,
-                "기억 떠올리기", () => ShowDialogue("회상 · 비 오는 산골 마을", Art.Rain,
-                    "산골 마을의 작은 숙소", Memory, 0, "감자전 만들기", StartCooking));
+                "기억 떠올리기", ShowMemory);
+        }
+
+        private void ShowMemory()
+        {
+            ShowDialogue("회상 · 비 오는 산골 마을", Art.Rain,
+                "산골 마을의 작은 숙소", Memory, 0, "감자전 만들기", StartCooking);
         }
 
         public void OpenRecipe(UnityAction returnToTitle)
@@ -163,19 +216,25 @@ namespace FantasyClinaryArk
 
         private void StartCooking()
         {
-            StartKitchen(Served, false);
+            StartKitchen(Served, KitchenCourse.Potato);
         }
 
-        private void StartKitchen(System.Action<int> served, bool udon)
+        private void StartKitchen(System.Action<int> served, KitchenCourse course)
         {
             header.gameObject.SetActive(false);
             story.gameObject.SetActive(false);
             kitchen.gameObject.SetActive(true);
-            kitchen.Begin(served, () => exitToTitle?.Invoke(), udon);
+            kitchen.Begin(served, () => exitToTitle?.Invoke(), course);
         }
 
         private void Served(int tier)
         {
+            if (playCutscene != null)
+            {
+                playCutscene(TastingCutscene, UnlockRecipe);
+                return;
+            }
+
             ShowDialogue("식당 · 다시 만난 맛", Art.Plate, "에이미의 감자전",
                 Tasting[Mathf.Clamp(tier, 0, Tasting.Length - 1)], 0, "레시피·판매 메뉴 등록", UnlockRecipe);
         }
@@ -191,7 +250,7 @@ namespace FantasyClinaryArk
         {
             SetPage("식당 · 등록된 레시피", Ingredients, Recipe,
                 Art.Plate, "판매 메뉴 해금");
-            SetButton(primary, "1-2 겐로쿠 우동", BeginUdon);
+            SetButton(primary, "1-2 우동", BeginUdon);
             if (PlayerPrefs.GetInt(UdonRecipeKey, 0) == 1)
                 SetButton(secondary, "우동 레시피", ShowUdonRecipe);
             Focus(primary);
@@ -199,14 +258,32 @@ namespace FantasyClinaryArk
 
         private void BeginUdon()
         {
-            ShowDialogue("식당 · 따뜻한 국물", Art.Scallions, "겐로쿠 우동",
+            // Wilter's visit ends with Harts heading to the kitchen, so cooking starts right after it.
+            if (playCutscene != null)
+            {
+                System.Action visit = () =>
+                    playCutscene(UdonVisitCutscene, () => StartKitchen(ServeUdon, KitchenCourse.Udon));
+                if (playDayCard != null)
+                    playDayCard(UdonDay, visit);
+                else
+                    visit();
+                return;
+            }
+
+            ShowDialogue("식당 · 따뜻한 국물", Art.Scallions, "우동",
                 UdonVisit, 0, "기억 떠올리기", () =>
                     ShowDialogue("회상 · 막배를 기다리며", Art.Scallions, "나루터의 국물",
-                        UdonMemory, 0, "우동 만들기", () => StartKitchen(ServeUdon, true)));
+                        UdonMemory, 0, "우동 만들기", () => StartKitchen(ServeUdon, KitchenCourse.Udon)));
         }
 
         private void ServeUdon(int tier)
         {
+            if (playCutscene != null)
+            {
+                playCutscene(UdonTastingCutscene, UnlockUdon);
+                return;
+            }
+
             Line[] tasting =
             {
                 new("에이미", tier < 2 ? "이 향이었어. 한 모금 마시니까 막배 기다리던 밤이 생각난다."
@@ -214,7 +291,7 @@ namespace FantasyClinaryArk
                 new("하츠", tier < 2 ? "다음에 배 놓치면 여기로 와. 한 그릇 말아 줄게."
                     : "기억해 둘게. 다음에 오면 한 그릇 더 해 줄게.")
             };
-            ShowDialogue("식당 · 나루터의 맛", Art.Udon, "에이미의 겐로쿠 우동", tasting, 0,
+            ShowDialogue("식당 · 나루터의 맛", Art.Udon, "에이미의 우동", tasting, 0,
                 "레시피·판매 메뉴 등록", UnlockUdon);
         }
 
@@ -229,8 +306,71 @@ namespace FantasyClinaryArk
         {
             SetPage("식당 · 등록된 레시피", "재료 · 대파, 쯔유(혼쯔유 기준), 후추, 우동면", UdonRecipe,
                 Art.Udon, "판매 메뉴 해금");
-            SetButton(primary, "1-2 다시 만들기", BeginUdon);
+            SetButton(primary, "1-3 소고기 우동", BeginBeefUdon);
             SetButton(secondary, "감자전 레시피", ShowRecipe);
+            Focus(primary);
+        }
+
+        private void BeginBeefUdon()
+        {
+            // Wilter asks for a topping and the cutscene ends at the stove, so cooking starts right after it.
+            if (playCutscene != null)
+            {
+                playCutscene(BeefVisitCutscene, () => StartKitchen(ServeBeefUdon, KitchenCourse.BeefUdon));
+                return;
+            }
+
+            ShowDialogue("식당 · 단골의 부탁", Art.BeefUdon, BeefDish,
+                BeefVisit, 0, "기억 떠올리기", () =>
+                    ShowDialogue("회상 · 나루터의 작은 팬", Art.Beef, "단골에게만 주던 한 그릇",
+                        BeefMemory, 0, "소고기 우동 만들기", () => StartKitchen(ServeBeefUdon, KitchenCourse.BeefUdon)));
+        }
+
+        private void ServeBeefUdon(int tier)
+        {
+            if (playCutscene != null)
+            {
+                playCutscene(BeefTastingCutscene, UnlockBeefUdon);
+                return;
+            }
+
+            Line[] tasting =
+            {
+                new("에이미", tier < 2 ? "고기가 부드러워. 국물은 그날처럼 맑고 후추 향도 그대로야."
+                    : "고기가 조금 아쉽지만, 국물은 그날 맛이 나."),
+                new("하츠", tier < 2 ? "따로 구운 보람이 있네. 이것도 메뉴에 올리자."
+                    : "다음엔 고기를 딱 맞게 건져 볼게.")
+            };
+            ShowDialogue("식당 · 나루터의 맛", Art.BeefUdon, "에이미의 소고기 우동", tasting, 0,
+                "레시피·판매 메뉴 등록", UnlockBeefUdon);
+        }
+
+        /// <summary>Called once all three dishes are learned to move on to the day before opening.</summary>
+        public void UseOpeningDay(System.Action open)
+        {
+            openingEve = open;
+        }
+
+        private void UnlockBeefUdon()
+        {
+            PlayerPrefs.SetInt(BeefRecipeKey, 1);
+            PlayerPrefs.Save();
+            ShowBeefRecipe();
+        }
+
+        private void ShowBeefRecipe()
+        {
+            SetPage("식당 · 등록된 레시피", BeefIngredients, BeefRecipe, Art.BeefUdon, "판매 메뉴 해금");
+            if (openingEve != null)
+            {
+                SetButton(primary, "오픈 1일 전으로", () => openingEve());
+                SetButton(secondary, "1-3 다시 만들기", BeginBeefUdon);
+            }
+            else
+            {
+                SetButton(primary, "1-3 다시 만들기", BeginBeefUdon);
+                SetButton(secondary, "감자전 레시피", ShowRecipe);
+            }
             Focus(primary);
         }
 
@@ -250,21 +390,17 @@ namespace FantasyClinaryArk
 
         private void SetArt(Art art)
         {
-            if (art == Art.Scallions || art == Art.Udon)
+            if (art >= Art.Scallions)
             {
-                if (art == Art.Scallions)
+                if (!udonArt.TryGetValue(art, out Texture2D texture) || texture == null)
                 {
-                    if (scallionArt == null)
-                        scallionArt = UdonArt.StorySprite(false).ToTexture();
-                    illustration.texture = scallionArt;
+                    UdonScene scene = art == Art.Udon ? UdonScene.Bowl : art == Art.Beef ? UdonScene.Beef
+                        : art == Art.BeefUdon ? UdonScene.BeefBowl : UdonScene.Scallions;
+                    udonArt[art] = texture = UdonArt.StorySprite(scene).ToTexture();
                 }
-                else
-                {
-                    if (udonArt == null)
-                        udonArt = UdonArt.StorySprite(true).ToTexture();
-                    illustration.texture = udonArt;
-                }
-                dishTitle.text = UdonDish;
+
+                illustration.texture = texture;
+                dishTitle.text = art >= Art.Beef ? BeefDish : UdonDish;
                 illustration.uvRect = new Rect(.14f, 0, .72f, 1);
                 return;
             }
@@ -277,8 +413,9 @@ namespace FantasyClinaryArk
 
         private void OnDestroy()
         {
-            if (scallionArt != null) Destroy(scallionArt);
-            if (udonArt != null) Destroy(udonArt);
+            foreach (Texture2D texture in udonArt.Values)
+                if (texture != null)
+                    Destroy(texture);
         }
 
         private void BuildView()

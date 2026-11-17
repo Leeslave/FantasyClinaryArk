@@ -10,16 +10,22 @@ namespace FantasyClinaryArk
         public float Water = 600;
         public float Sauce = 75;
         public int Pepper;
+        public int Beef;                // slices laid on the noodles (1-3)
+        public float BeefDone = 1;      // average doneness of the seared slices, 1 = just browned
     }
 
+    /// <summary>Which picture the story panel shows for the udon stages.</summary>
+    internal enum UdonScene { Scallions, Bowl, Beef, BeefBowl }
+
     /// <summary>
-    /// Props for the 겐로쿠 우동 stage, painted like the 감자전 kitchen: dithered ramps lit from the top left,
+    /// Props for the 우동 stage, painted like the 감자전 kitchen: dithered ramps lit from the top left,
     /// a little noise for texture and the shared dark outline.
     /// </summary>
     internal static class UdonArt
     {
         public static readonly Color32[] White = Ramp("#8e9a7c", "#b9c4a0", "#dbe3c2", "#eef3df", "#fbfcf3");
-        public static readonly Color32[] Leaf = Ramp("#22401f", "#315a27", "#457a32", "#5d9a3e", "#7eb856", "#a4d276");
+        public static readonly Color32[] Leaf = Ramp("#173326", "#214a36", "#2e6345", "#3f7f55", "#5c9e68", "#86c084");
+        public static readonly Color32[] Pale = Ramp("#6f8c62", "#93b07e", "#b7d09a", "#d5e6b8", "#ecf4dc");
         public static readonly Color32[] Char = Ramp("#1a110d", "#3a2416", "#6b4322", "#a0702f", "#d0a058");
         public static readonly Color32[] Broth = Ramp("#5a2a0e", "#7f3f14", "#a3561c", "#c27228", "#d9913c", "#ecb562");
         public static readonly Color32[] WaterR = Ramp("#2f4e57", "#467079", "#62919a", "#86b2b6", "#b2d3d2", "#dcefec");
@@ -51,33 +57,40 @@ namespace FantasyClinaryArk
         // ------------------------------------------------------------------ 대파
         private static readonly Dictionary<int, PixelSprite> pieces = new Dictionary<int, PixelSprite>();
         private static readonly Dictionary<int, PixelSprite> stalks = new Dictionary<int, PixelSprite>();
+        private const float FaceRx = 2.8f;
 
-        /// <summary>A chunk of 대파 on its side, cut face to the right. Roast browns the underside and adds grill marks.</summary>
-        public static PixelSprite Piece(int length, float roast)
+        /// <summary>
+        /// A 3~4 cm chunk of 대파 on its side. The skin has lengthwise fibres and a wet sheen, the right end shows
+        /// the cut layers as an oval end cap, and the left end is the flat back cut.
+        /// <paramref name="green"/> is where on the stalk it came from (0 the white root end, 1 the blue-green top).
+        /// Roast scorches it in blistered patches, heaviest underneath.
+        /// </summary>
+        public static PixelSprite Piece(int length, float roast, float green = 0)
         {
-            int step = Mathf.Clamp(Mathf.RoundToInt(roast * 10), 0, 18), key = length * 100 + step;
+            int step = Mathf.Clamp(Mathf.RoundToInt(roast * 10), 0, 18), tint = Mathf.Clamp(Mathf.RoundToInt(green * 10), 0, 10);
+            int key = (length * 100 + step) * 16 + tint;
+            green = tint / 10f;
             if (pieces.TryGetValue(key, out PixelSprite cached))
                 return cached;
-            float c = step / 10f, fx = length - 1.5f;
-            const float cy = 6.5f, r = 5;
-            PixelSprite s = Make(length + 2, 13, (x, y) =>
+            float c = step / 10f, fx = length - 1.8f, seed = length * .37f + tint * 1.3f;
+            const float cy = 6.5f, r = 5.2f;
+            PixelSprite s = Make(length + 3, 13, (x, y) =>
             {
                 float v = (y + .5f - cy) / r, px = x + .5f;
-                if (Mathf.Abs(v) > 1 || px < 1)
+                if (Mathf.Abs(v) > 1 || px < 1.5f)
                     return None;
-                if (px < 3.5f && Sq((px - 3.5f) / 2.5f) + v * v > 1)
+                float e = Sq((px - fx) / FaceRx) + v * v;
+                bool face = e <= 1;
+                if (!face && px >= fx)
                     return None;
-                bool face = px >= fx;
-                if (face && Sq((px - fx) / 2.5f) + v * v > 1)
-                    return None;
-                Color32 col = face ? CutFace(px - fx, v) : Sh(White, .8f - v * .4f - v * v * .28f - (Hash(3, y) < .3f ? .06f : 0), x, y);
+                Color32 col = face ? Layers(Mathf.Sqrt(e), green) : Skin(green, v, px, x, y);
+
                 if (c <= 0)
                     return col;
-                float burn = c * (.3f + .4f * Mathf.Max(0, v));
-                if (!face && c > .5f && (x + y / 2) % 7 < 2)
-                    burn += .25f * (c - .3f);
-                if (Hash(x, y + 50) < c * .08f)
-                    burn += .3f;
+                float burn = c * (.2f + .3f * Mathf.Max(0, v)) * (face ? .5f : 1);
+                float blister = Vn(x / 2.2f + seed, y / 1.6f + seed * 2);
+                if (!face && blister > .64f)
+                    burn += (blister - .64f) * 2.2f * c;
                 burn = Clamp(burn, 0, .95f);
                 return Mix(col, Sh(Char, 1 - burn * burn * 1.1f - burn * .2f, x, y), Mathf.Min(.92f, burn * 1.3f));
             }, KitchenArt.Out);
@@ -85,15 +98,45 @@ namespace FantasyClinaryArk
             return s;
         }
 
-        private static Color32 CutFace(float dx, float v)
+        /// <summary>The stalk's skin across its width (v -1 top … 1 bottom): fibres, a wet sheen and a darker back cut.</summary>
+        private static Color32 Skin(float green, float v, float px, int x, int y)
         {
-            float d = Mathf.Sqrt(Sq(dx / 2.5f) + v * v);
-            return d < .28f ? Hex("#c3d394") : ((int)(d * 3.4f) & 1) == 0 ? Hex("#f3f6e2") : Hex("#d2dead");
+            float l = .74f - v * .36f - v * v * .3f;
+            float band = (v + 1) * 5.5f + Vn(x / 9f, 3) * .6f, f = band - Mathf.Floor(band);
+            bool fibre = f < .3f;
+            if (fibre)
+                l -= .12f;
+            if (v > -.64f && v < -.4f)
+                l += .22f;
+            if (px < 2.6f)
+                l -= .18f;
+            l += (Vn(x / 7f, y) - .5f) * .08f;
+            Color32 col = Body(green, l, x, y);
+            return fibre ? Mix(col, Sh(Pale, l + .1f, x, y), .55f) : col;
+        }
+
+        /// <summary>The cut end: rings of layers from the green-tinged skin (d = 1) in to the core (d = 0).</summary>
+        private static Color32 Layers(float d, float green)
+        {
+            Color32 c = d > .82f ? (green > .4f ? Leaf[3] : Hex("#b9cf92"))
+                : d < .22f ? Hex("#d6e4b4")
+                : ((int)(d * 6) & 1) == 0 ? Hex("#f7f9ee") : Hex("#d3e3b0");
+            return green <= 0 ? c : Mix(c, d > .84f ? Leaf[2] : Pale[2], green * .6f);
+        }
+
+        /// <summary>The stalk's colour by brightness: white at the root, pale green in the middle, blue-green toward the leaves.</summary>
+        private static Color32 Body(float green, float l, int x, int y)
+        {
+            Color32 white = Sh(White, l, x, y);
+            if (green <= 0)
+                return white;
+            Color32 pale = Sh(Pale, l, x, y);
+            return green < .5f ? Mix(white, pale, green * 2) : Mix(pale, Sh(Leaf, l + .05f, x, y), (green - .5f) * 2);
         }
 
         /// <summary>
         /// Segments from..to of the long 대파 as one outlined piece: hairy root at the far left,
-        /// white turning green toward the leaves on the right, rings showing where it has been cut.
+        /// white turning green toward the leaves on the right, cut layers where it has been cut.
         /// </summary>
         private static PixelSprite StalkPiece(int from, int to, bool cutLeft, bool cutRight)
         {
@@ -101,9 +144,9 @@ namespace FantasyClinaryArk
             if (stalks.TryGetValue(key, out PixelSprite cached))
                 return cached;
             int root = from == 0 ? 7 : 0, leaves = to == 3 ? 36 : 0, body = (to - from + 1) * Seg;
-            const float cy = 10.5f, r = 5;
-            float fx = body - 2.5f;
-            PixelSprite s = Make(root + body + leaves + 2, 21, (x, y) =>
+            const float cy = 10.5f, r = 5.2f;
+            float fx = body - 1.8f;
+            PixelSprite s = Make(root + body + leaves + (cutRight ? 4 : 2), 21, (x, y) =>
             {
                 float bx = x - 1 - root + .5f, v = (y + .5f - cy) / r;
                 if (bx < 0)
@@ -112,6 +155,15 @@ namespace FantasyClinaryArk
                         if (SegDist(x + .5f, y + .5f, 1 + root, cy + (k - 2) * 1.2f, 1 + k % 2, cy + (k - 2) * 3.4f) < .6f)
                             return Hex(k % 2 == 0 ? "#e6dcb6" : "#cbbf94");
                     return None;
+                }
+
+                if (cutRight && bx >= fx - FaceRx)
+                {
+                    float e = Sq((bx - fx) / FaceRx) + v * v;
+                    if (e <= 1)
+                        return Layers(Mathf.Sqrt(e), StalkGreen(from * Seg + fx));
+                    if (bx >= fx)
+                        return None;
                 }
 
                 if (bx >= body)
@@ -131,16 +183,14 @@ namespace FantasyClinaryArk
 
                 if (Mathf.Abs(v) > 1)
                     return None;
-                if ((cutLeft || from == 0) && bx < 2.5f && Sq((bx - 2.5f) / 2.5f) + v * v > 1)
-                    return None;
-                if (cutRight && bx >= fx)
-                    return Sq((bx - fx) / 2.5f) + v * v > 1 ? None : CutFace(bx - fx, v);
-                float green = Clamp((from * Seg + bx - 62) / 34, 0, 1), l = .8f - v * .4f - v * v * .28f - (Hash(3, y) < .3f ? .06f : 0);
-                return Mix(Sh(White, l, x, y), Sh(Leaf, l + .08f, x, y), green);
+                return Skin(StalkGreen(from * Seg + bx), v, cutLeft || from == 0 ? bx + 1 : 9, x, y);
             }, KitchenArt.Out);
             stalks[key] = s;
             return s;
         }
+
+        /// <summary>How green the stalk is at a point along its 4 × 24 px body: white for the first third, blue-green by the leaves.</summary>
+        private static float StalkGreen(float along) => Clamp((along - 30) / 62, 0, 1);
 
         /// <summary>The 대파 on the board after <paramref name="cuts"/> cuts; finished pieces slide a little apart.</summary>
         public static void Stalk(PixelCanvas a, float y, int cuts, float x0 = StalkX)
@@ -288,7 +338,7 @@ namespace FantasyClinaryArk
             {
                 float bob = wet ? Mathf.Round(Mathf.Sin(time * 1.8f + i * 1.9f)) : 0;
                 float px = sx + Floating[i].x * rx / 58, py = sy + Floating[i].y * ry / 35 + bob;
-                a.Blit(Piece(18, .95f), px - 10, py - 6);
+                a.Blit(Piece(18, .95f, i * .3f), px - 10, py - 6);
                 if (wet)
                     a.FillRect(px - 8, py + 3, 16, 2, ramp[2], .55f);
             }
@@ -479,30 +529,130 @@ namespace FantasyClinaryArk
             }, KitchenArt.Out);
         }
 
-        public static void Bowl(PixelCanvas art, float x, float y, float pepper = 8)
+        /// <summary>Where the beef slices sit on the noodles, relative to the bowl's centre, in the order they go on.</summary>
+        public static readonly Vector2[] BeefSpots = { new Vector2(-24, -14), new Vector2(8, -18), new Vector2(26, -2), new Vector2(-8, 2) };
+
+        public static void Bowl(PixelCanvas art, float x, float y, float pepper = 8, int beef = 0, float beefDone = 1, bool topped = false)
         {
             art.Ellipse(x + 4, y + 70, 70, 12, Rgba(0, 0, 0, .35f));
             art.Blit(BowlSprite, x - 85, y - 50);
             Color32[] broth = LiquidRamp(75);
             Surface(art, x, y + 3, 70, 37, broth, 0, x, y + 3, 70, 37);
             Strands(art, x - 4, y + 4, .7f, 0, 62, 31, 20);
-            art.Blit(Piece(20, 1), x + 10, y - 24);
-            art.Blit(Piece(20, .9f), x - 42, y - 20);
-            art.Blit(Piece(20, 1.05f), x + 22, y + 8);
+            for (int i = 0; i < Mathf.Min(beef, BeefSpots.Length); i++)
+                art.Blit(BeefSlice(i, beefDone), x + BeefSpots[i].x - SliceW / 2, y + BeefSpots[i].y - SliceH / 2);
+            if (beef > 0 || topped)
+            {
+                art.Blit(Piece(20, .9f), x - 60, y - 4);
+                art.Blit(Piece(20, 1, .6f), x + 40, y - 14);
+                art.Blit(Piece(20, 1.05f, .9f), x + 28, y + 16);
+            }
+            else
+            {
+                art.Blit(Piece(20, 1, .6f), x + 10, y - 24);
+                art.Blit(Piece(20, .9f), x - 42, y - 20);
+                art.Blit(Piece(20, 1.05f, .9f), x + 22, y + 8);
+            }
+
             Flecks(art, x, y + 3, 66, 34, Mathf.RoundToInt(pepper * 5), 0);
         }
 
-        public static PixelSprite StorySprite(bool plated)
+        // ------------------------------------------------------------------ 소고기 (1-3)
+        public static readonly Color32[] RawBeef = Ramp("#4a0f16", "#7a1b24", "#a5303a", "#c94b4f", "#e07a74");
+        public static readonly Color32[] Seared = Ramp("#2e170c", "#55301a", "#7e4826", "#a26434", "#c08048", "#dca266");
+        public const int SliceW = 42, SliceH = 20;
+        private static readonly Dictionary<int, PixelSprite> slices = new Dictionary<int, PixelSprite>();
+        private static PixelSprite plate;
+        public static PixelSprite SmallPlate => plate ??= PlateSprite();
+
+        /// <summary>
+        /// A thin, wavy slice of marbled beef: raw red at 0, browned at 1, scorching past 1.2.
+        /// The thin edges brown first; the fat turns from white to golden.
+        /// </summary>
+        public static PixelSprite BeefSlice(int variant, float done)
+        {
+            int step = Mathf.Clamp(Mathf.RoundToInt(done * 10), 0, 18), key = variant * 100 + step;
+            if (slices.TryGetValue(key, out PixelSprite cached))
+                return cached;
+            float d = step / 10f, seed = variant * 2.7f + 1.3f;
+            PixelSprite s = Make(SliceW, SliceH, (x, y) =>
+            {
+                float px = x + .5f - SliceW / 2f, py = y + .5f - SliceH / 2f;
+                // A long, thin slice: the top edge ripples where the meat folds, the bottom stays rounder.
+                float fold = Mathf.Sin(px * .42f + seed) * .5f + Mathf.Sin(px * .9f + seed * 1.7f) * .2f;
+                float top = -8.2f + fold * 1.6f + Mathf.Abs(px) * .05f, bottom = 7.6f - Mathf.Abs(px) * .07f + Mathf.Sin(px * .3f + seed) * .7f;
+                float halfW = 19.5f + Mathf.Sin(py * .5f + seed) * .8f;
+                if (py < top || py > bottom || Mathf.Abs(px) > halfW - Sq(Mathf.Max(0, Mathf.Abs(py) - 3)) * .35f)
+                    return None;
+                float edge = Mathf.Min(Mathf.Min(py - top, bottom - py), halfW - Mathf.Abs(px)) / 4f;
+                float inner = Clamp(edge, 0, 1);
+                // Ridges catch the light, valleys between the folds sit in shadow.
+                float ridge = Mathf.Sin(px * .42f + seed + 1.2f) * .5f + Mathf.Sin(px * .9f + seed * 1.7f + .6f) * .2f;
+                float l = .55f + ridge * .28f - py / 16f * .14f + (Vn(x / 3f + seed, y / 2f) - .5f) * .16f;
+                if (py - top < 1.2f)
+                    l += .18f;
+                float cook = Clamp(d * 1.2f - inner * .3f, 0, 1);
+                bool fat = Vn(x / 2.6f + seed * 5, y / 1.3f) > .8f || Hash(x + variant * 31, y) < .012f;
+                Color32 col = fat ? Mix(Hex("#f3e2d6"), Hex("#c99050"), cook) : Mix(Sh(RawBeef, l, x, y), Sh(Seared, l, x, y), cook);
+                if (d > 1.2f)
+                    col = Mix(col, Sh(Char, .3f + ridge * .1f, x, y), Clamp((d - 1.2f) * (1.4f + (1 - inner) * .8f), 0, .85f));
+                else if (cook > .75f && ridge > .45f && Hash(x, y + 7) < .2f)
+                    col = Mix(col, Hex("#e8b26a"), .45f);
+                return col;
+            }, KitchenArt.Out);
+            slices[key] = s;
+            return s;
+        }
+
+        /// <summary>A small side plate with a blue rim band, for the seared beef.</summary>
+        private static PixelSprite PlateSprite() => Make(64, 38, (x, y) =>
+        {
+            float X = x + .5f - 32, Y = y + .5f - 16;
+            float eo = Sq(X / 30) + Sq(Y / 15), ei = Sq(X / 21) + Sq((Y - 1) / 10), eb = Sq(X / 30) + Sq((Y - 5) / 15);
+            if (ei <= 1)
+                return Sh(KitchenArt.Ceram, .62f + (1 - ei) * .25f - Y / 10 * .08f, x, y);
+            if (eo <= 1)
+            {
+                float angle = Mathf.Atan2(Y, X);
+                if (eo > .6f && eo < .8f && (int)Math.Floor((angle + Mathf.PI) / (Mathf.PI * 2) * 24) % 2 == 0)
+                    return Sh(KitchenArt.Blue, .6f, x, y);
+                return Sh(KitchenArt.Ceram, .8f + Mathf.Cos(angle + 2.3f) * .15f, x, y);
+            }
+
+            return eb <= 1 && Y > 0 ? Sh(KitchenArt.Ceram, .35f - X / 30 * .15f, x, y) : None;
+        }, KitchenArt.Out);
+
+        /// <summary>The seared slices piled on the side plate, each in the colour it was taken off at.</summary>
+        public static void BeefPile(PixelCanvas a, float px, float py, IList<float> doneness, int count)
+        {
+            a.Blit(SmallPlate, px - 32, py - 16);
+            for (int i = 0; i < Mathf.Min(count, doneness.Count); i++)
+                a.Blit(BeefSlice(i, doneness[i]), px - SliceW / 2 - 4 + i * 3, py - 14 + (i % 2) * 2 - i * 2);
+        }
+
+        public static PixelSprite StorySprite(UdonScene scene)
         {
             var art = new PixelCanvas(PotatoKitchen.ArtW, PotatoKitchen.ArtH);
             Array.Copy(KitchenArt.CounterBg.Px, art.Buf, art.Buf.Length);
-            if (plated)
-                Bowl(art, 160, 89);
-            else
+            switch (scene)
             {
-                art.Blit(KitchenArt.CuttingBoard(176, 90), 72, 48);
-                Stalk(art, 80, 0, 104);
-                Stalk(art, 112, 0, 98);
+                case UdonScene.Bowl:
+                    Bowl(art, 160, 89);
+                    break;
+                case UdonScene.BeefBowl:
+                    Bowl(art, 160, 89, 8, 4);
+                    break;
+                case UdonScene.Beef:
+                    art.Blit(KitchenArt.CuttingBoard(176, 90), 72, 48);
+                    for (int i = 0; i < 4; i++)
+                        art.Blit(BeefSlice(i, 0), 92 + i * 30, 60 + i % 2 * 12);
+                    Stalk(art, 122, 0, 104);
+                    break;
+                default:
+                    art.Blit(KitchenArt.CuttingBoard(176, 90), 72, 48);
+                    Stalk(art, 80, 0, 104);
+                    Stalk(art, 112, 0, 98);
+                    break;
             }
 
             var sprite = new PixelSprite(art.W, art.H);
@@ -672,7 +822,7 @@ namespace FantasyClinaryArk
             for (int i = 0; i < heat.Length; i++)
             {
                 float lift = hop[i] > 0 ? Mathf.Round(Mathf.Sin(hop[i] / .3f * Mathf.PI) * 7) : 0;
-                a.Blit(UdonArt.Piece(28, heat[i]), X(i) - 15, Y(i) - 6.5f - lift);
+                a.Blit(UdonArt.Piece(28, heat[i], i * .3f), X(i) - 15, Y(i) - 6.5f - lift);
             }
         }
 
@@ -863,6 +1013,8 @@ namespace FantasyClinaryArk
         public override void Gauges(List<Gauge> list) => list.Add(Gauge.Meter("후추 향", taps / (float)Target, $"{taps} / {Target}"));
         public override string Measure() => $"후추 {taps}번 톡톡";
 
+        public override void Skip() => K.Udon.Pepper = Target;
+
         public override void Art(PixelCanvas a) => UdonArt.Pot(a, K.Udon.Water, K.Udon.Sauce, taps, -1, K.Time);
 
         public override void ArtTop(PixelCanvas a)
@@ -947,6 +1099,271 @@ namespace FantasyClinaryArk
             }
             else if (cooking >= 1.4f && !Done)
                 a.Blit(KitchenArt.ArrowDown, UdonArt.PotX - 3, 44 + Bob(6, 2));
+        }
+    }
+
+    // ====================================================================== 1-3 · sear the beef in its own pan
+    internal sealed class BeefSearGame : UdonGame
+    {
+        private const float Low = .8f, High = 1.2f;
+        private static readonly Vector2 Plate = new Vector2(270, 138);
+        private readonly float[] done = new float[4];
+        private readonly float[] rate = { 1 / 2.1f, 1 / 2.6f, 1 / 3.1f, 1 / 3.6f };
+        private readonly bool[] off = new bool[4];
+        private readonly List<float> taken = new List<float>();
+        private int held = -1;
+        private float scoreSum, sound;
+        private static Vector2 Spot(int i) => new Vector2(122 + i % 2 * 50, 84 + i / 2 * 30);
+        public BeefSearGame(KitchenContext k) : base(k) { }
+
+        /// <summary>The slice still in the pan that is closest to done (or past it).</summary>
+        private int Hottest
+        {
+            get
+            {
+                int best = -1;
+                for (int i = 0; i < done.Length; i++)
+                    if (!off[i] && i != held && (best < 0 || done[i] > done[best]))
+                        best = i;
+                return best;
+            }
+        }
+
+        public override void Update(float dt, bool active)
+        {
+            if (!active)
+                return;
+            for (int i = 0; i < done.Length; i++)
+            {
+                if (off[i] || i == held)
+                    continue;
+                done[i] += dt * rate[i];
+                if (done[i] > .35f && R < dt * 6 * Mathf.Min(done[i], 1.6f))
+                    K.Parts.Emit(Spot(i).x + (R - .5f) * 26, Spot(i).y - 4, (R - .5f) * 6, -14 - R * 8,
+                        done[i] > High ? Rgba(60, 50, 50, .5f) : Rgba(235, 230, 220, .35f), 1.1f, -5, 2, float.NaN, false, true);
+            }
+
+            sound -= dt;
+            if (sound <= 0 && taken.Count < done.Length)
+            {
+                K.Play(Sfx.Sizzle);
+                sound = 1.2f;
+            }
+        }
+
+        public override void Down(Vector2 p)
+        {
+            if (Done)
+                return;
+            for (int i = done.Length - 1; i >= 0; i--)
+                if (!off[i] && Near(p, Spot(i).x, Spot(i).y, 22, 11))
+                {
+                    held = i;
+                    K.Play(Sfx.Tap);
+                    return;
+                }
+        }
+
+        public override void Up(Vector2 p)
+        {
+            if (held < 0)
+                return;
+            int i = held;
+            held = -1;
+            if (Near(p, Plate.x, Plate.y - 6, 36, 26))
+                Lift(i);
+        }
+
+        public override void Submit()
+        {
+            if (!Done && Hottest >= 0)
+                Lift(Hottest);
+        }
+
+        private void Lift(int i)
+        {
+            off[i] = true;
+            float d = done[i];
+            taken.Add(d);
+            scoreSum += d >= Low && d <= High ? 100 : d >= .6f && d < 1.45f ? 72 : d < .6f ? 40 : 30;
+            K.Play(Sfx.Plop);
+            if (taken.Count < done.Length)
+                return;
+            float average = 0;
+            bool raw = false;
+            foreach (float t in taken)
+            {
+                average += t / taken.Count;
+                raw |= t < Low;
+            }
+
+            K.Udon.BeefDone = average;
+            int score = Mathf.RoundToInt(scoreSum / done.Length);
+            Finish(score, score >= 90 ? "겉은 노릇하고 속은 촉촉하게 구웠어요"
+                : raw ? "덜 익은 고기가 있었어요. 붉은 기가 사라지면 건져요" : "조금 오래 구웠어요. 갈색이 되면 바로 건져요");
+        }
+
+        public override (int, string) Timeout()
+        {
+            float sum = 0;
+            foreach (float t in taken)
+                sum += t;
+            for (int i = 0; i < done.Length; i++)
+                if (!off[i])
+                    sum += done[i];
+            K.Udon.BeefDone = sum / done.Length;
+            return (Mathf.RoundToInt((scoreSum + (done.Length - taken.Count) * 20) / done.Length), "고기를 다 건지지 못했어요");
+        }
+
+        public override string Measure() => $"소고기 {taken.Count}장(약 {taken.Count * 20}g) · 국물과 따로 구움";
+
+        public override void Skip() => K.Udon.BeefDone = 1;
+
+        public override void Gauges(List<Gauge> list)
+        {
+            int next = Hottest;
+            float d = next >= 0 ? done[next] : 1;
+            Gauge gauge = Gauge.Meter("소고기 익힘", d / 1.6f, $"{taken.Count} / {done.Length}장 건짐");
+            gauge.Segmented = false;
+            gauge.ZoneMin = Low / 1.6f;
+            gauge.ZoneMax = High / 1.6f;
+            gauge.ZoneLabel = "건질 때";
+            gauge.ZoneColor = Hex("#79b28c", .35f);
+            list.Add(gauge);
+        }
+
+        public override Callout? Shout
+        {
+            get
+            {
+                if (Done)
+                    return null;
+                bool ready = false;
+                for (int i = 0; i < done.Length; i++)
+                {
+                    if (off[i] || i == held)
+                        continue;
+                    if (done[i] > High)
+                        return new Callout("타기 직전!", "#ff9a7a");
+                    ready |= done[i] >= Low;
+                }
+
+                return ready ? new Callout("지금 건져요!", "#a8dcb0") : (Callout?)null;
+            }
+        }
+
+        public override void Art(PixelCanvas a)
+        {
+            Stove.Draw(a, K.Time);
+            for (int i = 0; i < done.Length; i++)
+                if (!off[i] && i != held)
+                    a.Blit(UdonArt.BeefSlice(i, done[i]), Spot(i).x - UdonArt.SliceW / 2, Spot(i).y - UdonArt.SliceH / 2);
+            UdonArt.BeefPile(a, Plate.x, Plate.y, taken, taken.Count);
+        }
+
+        public override void ArtTop(PixelCanvas a)
+        {
+            if (held >= 0)
+                a.Blit(UdonArt.BeefSlice(held, done[held]), Mathf.Round(Ptr.x - UdonArt.SliceW / 2), Mathf.Round(Ptr.y - UdonArt.SliceH / 2));
+            else if (!Done && taken.Count == 0)
+                a.Blit(KitchenArt.ArrowRight, 232 + Bob(6, 2), 116);
+        }
+    }
+
+    // ====================================================================== 1-3 · lay the beef on the noodles
+    internal sealed class BeefToppingGame : UdonGame
+    {
+        private const int Slices = 4;
+        private const float BowlX = 136, BowlY = 86;
+        private static readonly Vector2 Plate = new Vector2(268, 128);
+        private readonly List<float> pile = new List<float>();
+        private int placed;
+        private bool grabbing;
+        private float t, quality;
+        private static Vector2 SpotAt(int i) => new Vector2(BowlX + UdonArt.BeefSpots[i].x, BowlY + UdonArt.BeefSpots[i].y);
+        public BeefToppingGame(KitchenContext k) : base(k) { }
+
+        public override void Update(float dt, bool active)
+        {
+            if (!active)
+                return;
+            t += dt;
+            if (R < dt * 8)
+                K.Parts.Emit(BowlX + (R - .5f) * 90, BowlY - 4 + (R - .5f) * 30, (R - .5f) * 5, -10 - R * 8,
+                    Rgba(255, 255, 255, .28f), 1.8f, -3, 2, float.NaN, false, true);
+        }
+
+        public override void Down(Vector2 p) => grabbing = !Done && placed < Slices && Near(p, Plate.x, Plate.y - 8, 36, 26);
+
+        public override void Up(Vector2 p)
+        {
+            if (!grabbing)
+                return;
+            grabbing = false;
+            if (Near(p, BowlX, BowlY + 3, 70, 37))
+            {
+                float miss = (p - SpotAt(placed)).magnitude;
+                Place(miss < 12 ? 100 : miss < 26 ? 85 : 70);
+            }
+        }
+
+        public override void Submit()
+        {
+            if (!Done && placed < Slices)
+                Place(100);
+        }
+
+        private void Place(float score)
+        {
+            Vector2 spot = SpotAt(placed);
+            quality += score;
+            placed++;
+            K.Udon.Beef = placed;
+            K.Play(Sfx.Plop);
+            for (int i = 0; i < 8; i++)
+                K.Parts.Emit(spot.x + (R - .5f) * 24, spot.y + 4, (R - .5f) * 40, -20 - R * 20, UdonArt.Broth[4], .4f, 160);
+            if (placed < Slices)
+                return;
+            float neat = quality / Slices;
+            int total = Mathf.RoundToInt(neat * .75f + TimeScore(t, 7, 14) * .25f);
+            Finish(total, total >= 90 ? "소고기를 보기 좋게 올렸어요"
+                : neat >= 85 ? "국물이 식기 전에 조금 더 빨리 올려 봐요" : "조금 흐트러졌지만 맛있어 보여요");
+        }
+
+        public override (int, string) Timeout() => (Mathf.RoundToInt(quality / Slices * .6f), "식기 전에 소고기를 모두 올려 보세요");
+        public override string Measure() => $"소고기 {placed}장(약 {placed * 20}g) 토핑";
+
+        public override void Skip() => K.Udon.Beef = Slices;
+        public override void Gauges(List<Gauge> list) => list.Add(Gauge.Meter("소고기 토핑", placed / (float)Slices, $"{placed} / {Slices}장"));
+
+        public override void Art(PixelCanvas a)
+        {
+            UdonArt.Bowl(a, BowlX, BowlY, K.Udon.Pepper, placed, K.Udon.BeefDone, true);
+            pile.Clear();
+            for (int i = placed + (grabbing ? 1 : 0); i < Slices; i++)
+                pile.Add(K.Udon.BeefDone);
+            UdonArt.BeefPile(a, Plate.x, Plate.y, pile, pile.Count);
+            if (Done || placed >= Slices)
+                return;
+            Vector2 spot = SpotAt(placed);
+            for (int i = 0; i < 20; i++)
+            {
+                float angle = i / 20f * Mathf.PI * 2;
+                if ((i + Mathf.FloorToInt(K.Time * 6)) % 3 != 0)
+                {
+                    float dx = Mathf.Round(spot.x + Mathf.Cos(angle) * 21), dy = Mathf.Round(spot.y + Mathf.Sin(angle) * 10);
+                    a.FillRect(dx - 1, dy - 1, 4, 3, Hex("#3a1f14"));
+                    a.FillRect(dx, dy, 2, 1, Hex("#FFE08A"));
+                }
+            }
+        }
+
+        public override void ArtTop(PixelCanvas a)
+        {
+            if (grabbing)
+                a.Blit(UdonArt.BeefSlice(placed, K.Udon.BeefDone), Mathf.Round(Ptr.x - UdonArt.SliceW / 2), Mathf.Round(Ptr.y - UdonArt.SliceH / 2));
+            else if (!Done && placed < Slices)
+                a.Blit(UdonArt.ArrowLeft, 226 + Bob(6, 2), 114);
         }
     }
 }

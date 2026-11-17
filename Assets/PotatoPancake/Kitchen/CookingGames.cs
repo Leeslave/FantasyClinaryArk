@@ -178,6 +178,8 @@ namespace FantasyClinaryArk
         /// <summary>Keyboard / gamepad confirm: a simpler way through the same step.</summary>
         public virtual void Submit() { }
         public abstract (int score, string note) Timeout();
+        /// <summary>The player skipped this step: leave the shared state as if it had gone well.</summary>
+        public virtual void Skip() { }
         public abstract void Gauges(List<Gauge> list);
         public virtual Callout? Shout => null;
         /// <summary>Records this step's real-kitchen amounts once it ends and returns them as one line.</summary>
@@ -1764,6 +1766,14 @@ namespace FantasyClinaryArk
                 Flip();
             else if (phase == Phase.B)
                 Serve();
+        }
+
+        public override void Skip()
+        {
+            d1 = d1Final = .71f;
+            d2 = d2Final = .71f;
+            Render(true);
+            K.FinalPancake = cake.Copy();
         }
 
         public override (int, string) Timeout()

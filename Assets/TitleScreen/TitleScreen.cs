@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using UnityEngine.Video;
 
 namespace FantasyClinaryArk
 {
@@ -9,7 +8,11 @@ namespace FantasyClinaryArk
     {
         private const string LastActionKey = "Title.LastAction";
         private const string VolumeKey = "Settings.MasterVolume";
-        private const float VideoLoadTimeout = 15f;
+        private const string IntroCutscene = "Intro";
+        private const string FirstVisitCutscene = "AmyVisit";
+        private const string RestaurantName = "하츠의 식당";
+        // Amy visits three days before the restaurant opens.
+        private const string FirstDay = "오픈 3일 전";
 
         [System.Serializable]
         private sealed class ActionLoop
@@ -38,17 +41,15 @@ namespace FantasyClinaryArk
         [SerializeField] private GameObject titlePanel;
         [SerializeField] private GameObject settingsPanel;
         [SerializeField] private GameObject introPanel;
+        [SerializeField] private CutscenePlayer introCutscene;
         [SerializeField] private PotatoPancakeStage potatoPancake;
+        [SerializeField] private OpeningDay openingDay;
         [SerializeField] private Button newGame;
         [SerializeField] private Button continueGame;
         [SerializeField] private Button settings;
         [SerializeField] private Button closeSettings;
-        [SerializeField] private Button skipIntro;
         [SerializeField] private GameObject quit;
         [SerializeField] private Slider volume;
-        [SerializeField] private RawImage introImage;
-        [SerializeField] private Text introStatus;
-        [SerializeField] private VideoPlayer video;
 
         private static int sessionAction = -1;
         private Rect appliedSafeArea;
@@ -56,8 +57,6 @@ namespace FantasyClinaryArk
         private ActionLoop currentAction;
         private int frameIndex;
         private float loopTime;
-        private float videoDeadline;
-        private bool waitingForVideo;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetSession()
@@ -95,11 +94,9 @@ namespace FantasyClinaryArk
             volume.SetValueWithoutNotify(savedVolume);
             AudioListener.volume = savedVolume;
             volume.onValueChanged.AddListener(SetVolume);
-
-            video.prepareCompleted += PlayIntro;
-            video.frameReady += ShowFirstFrame;
-            video.loopPointReached += FinishIntro;
-            video.errorReceived += HandleIntroError;
+            potatoPancake.UseCutscenes(PlayStageCutscene, PlayStageDayCard);
+            potatoPancake.UseOpeningDay(BeginOpeningEve);
+            openingDay.UseDayCard(PlayStageDayCard);
         }
 
         private void Start()
@@ -114,9 +111,6 @@ namespace FantasyClinaryArk
 
             if (titlePanel.activeSelf)
                 AdvanceCookAnimation();
-
-            if (waitingForVideo && Time.unscaledTime >= videoDeadline)
-                HandleIntroError(video, "The video did not start before the playback timeout.");
         }
 
         private void AdvanceCookAnimation()
@@ -146,17 +140,52 @@ namespace FantasyClinaryArk
 
         public void StartNewGame()
         {
+            // A new game starts poor and before the opening again; learned recipes stay as they were.
+            OpeningDay.ResetProgress();
             titlePanel.SetActive(false);
             introPanel.SetActive(true);
-            introImage.texture = null;
-            introImage.enabled = false;
-            introStatus.text = "인트로 불러오는 중…";
-            introStatus.enabled = true;
-            waitingForVideo = true;
-            videoDeadline = Time.unscaledTime + VideoLoadTimeout;
-            video.sendFrameReadyEvents = true;
-            Focus(skipIntro);
-            video.Prepare();
+            introCutscene.Play(IntroCutscene, ShowFirstDay);
+        }
+
+        private void ShowFirstDay()
+        {
+            introCutscene.PlayTitleCard(FirstDay, RestaurantName, PlayFirstVisit);
+        }
+
+        private void PlayFirstVisit()
+        {
+            introCutscene.Play(FirstVisitCutscene, FinishIntro);
+        }
+
+        // Stage story beats reuse the full-screen cutscene panel, drawn above the stage.
+        private void PlayStageCutscene(string cutscene, System.Action finished)
+        {
+            introPanel.transform.SetAsLastSibling();
+            introPanel.SetActive(true);
+            introCutscene.Play(cutscene, () =>
+            {
+                introPanel.SetActive(false);
+                finished?.Invoke();
+            });
+        }
+
+        // A day card shown between stages, such as "오픈 2일 전" before Wilter's visit.
+        private void PlayStageDayCard(string day, System.Action finished)
+        {
+            introPanel.transform.SetAsLastSibling();
+            introPanel.SetActive(true);
+            introCutscene.PlayTitleCard(day, RestaurantName, () =>
+            {
+                introPanel.SetActive(false);
+                finished?.Invoke();
+            });
+        }
+
+        // After the third recipe: a day card, then the shop on the day before opening.
+        private void BeginOpeningEve()
+        {
+            potatoPancake.gameObject.SetActive(false);
+            PlayStageDayCard(OpeningDay.Day, () => openingDay.Open(ReturnToTitle));
         }
 
         public void OpenSettings()
@@ -176,12 +205,13 @@ namespace FantasyClinaryArk
 
         public void SkipIntro()
         {
-            FinishIntro(video);
+            introCutscene.Skip();
         }
 
         public void ReturnToTitle()
         {
             potatoPancake.gameObject.SetActive(false);
+            openingDay.gameObject.SetActive(false);
             RefreshContinue();
             titlePanel.SetActive(true);
             Focus(newGame);
@@ -193,6 +223,12 @@ namespace FantasyClinaryArk
                 return;
 
             titlePanel.SetActive(false);
+            if (OpeningDay.IsReached)
+            {
+                openingDay.Open(ReturnToTitle);
+                return;
+            }
+
             potatoPancake.OpenRecipe(ReturnToTitle);
         }
 
@@ -224,63 +260,19 @@ namespace FantasyClinaryArk
             PlayerPrefs.SetFloat(VolumeKey, value);
         }
 
-        private void PlayIntro(VideoPlayer player)
-        {
-            if (waitingForVideo && introPanel.activeSelf)
-                player.Play();
-        }
-
-        private void ShowFirstFrame(VideoPlayer player, long frame)
-        {
-            if (!waitingForVideo || !introPanel.activeSelf)
-                return;
-
-            waitingForVideo = false;
-            player.sendFrameReadyEvents = false;
-            introImage.texture = player.texture;
-            introImage.enabled = true;
-            introStatus.enabled = false;
-        }
-
-        private void FinishIntro(VideoPlayer player)
+        private void FinishIntro()
         {
             if (!introPanel.activeSelf)
                 return;
 
-            waitingForVideo = false;
-            player.sendFrameReadyEvents = false;
-            player.Stop();
-            introImage.texture = null;
             introPanel.SetActive(false);
-            potatoPancake.Begin(ReturnToTitle);
-        }
-
-        private void HandleIntroError(VideoPlayer player, string error)
-        {
-            if (!introPanel.activeSelf)
-                return;
-
-            Debug.LogWarning($"Intro playback failed: {error}", this);
-            waitingForVideo = false;
-            player.sendFrameReadyEvents = false;
-            player.Stop();
-            introImage.texture = null;
-            introImage.enabled = false;
-            introStatus.text = "인트로를 재생할 수 없습니다.";
-            introStatus.enabled = true;
+            // The visit cutscene already has Amy ask for the pancake, so the stage opens on the memory.
+            potatoPancake.Begin(ReturnToTitle, visitShown: true);
         }
 
         private static void Focus(Selectable item)
         {
             EventSystem.current.SetSelectedGameObject(item.gameObject);
-        }
-
-        private void OnDestroy()
-        {
-            video.prepareCompleted -= PlayIntro;
-            video.frameReady -= ShowFirstFrame;
-            video.loopPointReached -= FinishIntro;
-            video.errorReceived -= HandleIntroError;
         }
     }
 }
