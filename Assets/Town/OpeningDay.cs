@@ -55,6 +55,10 @@ namespace FantasyClinaryArk
         private BusinessDesk desk;
         private Button outlookButton;
         private Button notebookButton;
+        private Button toTitle;
+        private RawImage shopArt;
+        private Texture2D eveArt;
+        private Texture2D businessArt;
         private Button eveFinish;
         private Action<string, Action> dayCard;
         private readonly List<Texture2D> textures = new List<Texture2D>();
@@ -96,8 +100,7 @@ namespace FantasyClinaryArk
             town.gameObject.SetActive(false);
             shop.gameObject.SetActive(true);
             bool open = Business.IsOpen;
-            outlookButton.gameObject.SetActive(open);
-            notebookButton.gameObject.SetActive(open);
+            LayOutShop(open);
             RefreshTask();
             if (open)
             {
@@ -316,9 +319,11 @@ namespace FantasyClinaryArk
         private RectTransform BuildShop(RectTransform root)
         {
             RectTransform view = Place(root, "Shop · Before Business", 0, 0, ArtWidth, ArtHeight);
-            // The art carries the "우리 가게" plaque, the "영업 전" title and both buttons ("가게 오픈",
-            // "지도로 돌아가기"); positions are in its 1920 px.
-            Background(view, "Town/ShopMorning");
+            // The eve art carries the "우리 가게" plaque, the "영업 전" title and two buttons ("가게 오픈",
+            // "지도로 돌아가기"); business days swap in a panel with four. LayOutShop places the buttons.
+            shopArt = Background(view, "Town/ShopMorning");
+            eveArt = (Texture2D)shopArt.texture;
+            businessArt = Load("Business/ShopOpen");
             task = AddText(view, "", 1270 * MapScale, 834 * MapScale, 1810 * MapScale, 888 * MapScale, bodyFont, 26,
                 InkSoft, TextAnchor.MiddleCenter);
 
@@ -329,31 +334,58 @@ namespace FantasyClinaryArk
             townButton = AddArtButton(view, "Back To Map", 1238 * MapScale, 636 * MapScale, 1845 * MapScale,
                 823 * MapScale);
             townButton.onClick.AddListener(ShowTown);
-            Link(prepButton, townButton);
 
-            Button title = AddButton(view, "To Title", 1474, 10, 1648, 54, new Color(0.13f, 0.08f, 0.05f, 0.82f),
+            toTitle = AddButton(view, "To Title", 1474, 10, 1648, 54, new Color(0.13f, 0.08f, 0.05f, 0.82f),
                 "타이틀로", Cream, 22);
-            title.onClick.AddListener(() => exitToTitle?.Invoke());
-            Navigation down = title.navigation;
-            down.mode = Navigation.Mode.Explicit;
-            down.selectOnDown = prepButton;
-            title.navigation = down;
-            Navigation up = prepButton.navigation;
-            up.selectOnUp = title;
-            prepButton.navigation = up;
+            toTitle.onClick.AddListener(() => exitToTitle?.Invoke());
 
-            // Business days: today's outlook and the recipe notebook. Plain buttons until the shop art has them.
-            outlookButton = AddButton(view, "Outlook", 1092, 10, 1276, 54, new Color(0.13f, 0.08f, 0.05f, 0.82f),
-                "오늘의 전망", Cream, 22);
+            // Business days: "오늘의 전망" and "요리 수첩", painted on the business-day panel (Business/ShopOpen).
+            outlookButton = AddArtButton(view, "Outlook", 1230 * MapScale, 239 * MapScale, 1852 * MapScale,
+                403 * MapScale);
             outlookButton.onClick.AddListener(() => desk.ShowOutlook());
-            notebookButton = AddButton(view, "Notebook", 1284, 10, 1466, 54, new Color(0.13f, 0.08f, 0.05f, 0.82f),
-                "요리 수첩", Cream, 22);
+            notebookButton = AddArtButton(view, "Notebook", 1230 * MapScale, 426 * MapScale, 1852 * MapScale,
+                591 * MapScale);
             notebookButton.onClick.AddListener(() => desk.ShowNotebook());
-            Explicit(outlookButton, up: null, down: prepButton, left: null, right: notebookButton);
-            Explicit(notebookButton, up: null, down: prepButton, left: outlookButton, right: title);
-            outlookButton.gameObject.SetActive(false);
-            notebookButton.gameObject.SetActive(false);
+            LayOutShop(false);
             return view;
+        }
+
+        // The eve has its own art (two buttons); business days use the panel with all four.
+        // Positions are in each art's own 1920 px.
+        private void LayOutShop(bool business)
+        {
+            shopArt.texture = business ? businessArt : eveArt;
+            outlookButton.gameObject.SetActive(business);
+            notebookButton.gameObject.SetActive(business);
+            if (business)
+            {
+                MapBox(prepButton.transform, 1230, 616, 1852, 792);
+                MapBox(townButton.transform, 1230, 817, 1852, 983);
+                MapBox(task.transform, 1265, 988, 1815, 1036);
+                Explicit(toTitle, up: null, down: outlookButton, left: null, right: null);
+                Explicit(outlookButton, up: toTitle, down: notebookButton, left: null, right: null);
+                Explicit(notebookButton, up: outlookButton, down: prepButton, left: null, right: null);
+                Explicit(prepButton, up: notebookButton, down: townButton, left: null, right: null);
+            }
+            else
+            {
+                MapBox(prepButton.transform, 1236, 362, 1845, 591);
+                MapBox(townButton.transform, 1238, 636, 1845, 823);
+                MapBox(task.transform, 1270, 834, 1810, 888);
+                Explicit(toTitle, up: null, down: prepButton, left: null, right: null);
+                Explicit(prepButton, up: toTitle, down: townButton, left: null, right: null);
+            }
+
+            Explicit(townButton, up: prepButton, down: null, left: null, right: null);
+        }
+
+        private static void MapBox(Transform target, float x0, float y0, float x1, float y1)
+        {
+            var rect = (RectTransform)target;
+            rect.anchorMin = new Vector2(x0 / 1920f, 1 - y1 / 1080f);
+            rect.anchorMax = new Vector2(x1 / 1920f, 1 - y0 / 1080f);
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
         }
 
         private BusinessDesk BuildDesk(RectTransform root)
@@ -543,11 +575,12 @@ namespace FantasyClinaryArk
                 ParchmentLine;
         }
 
-        private void Background(RectTransform view, string resource)
+        private RawImage Background(RectTransform view, string resource)
         {
             RawImage art = Place(view, "Background", 0, 0, ArtWidth, ArtHeight).gameObject.AddComponent<RawImage>();
             art.texture = Load(resource);
             art.raycastTarget = true;
+            return art;
         }
 
         private Texture2D Load(string resource)
@@ -676,21 +709,6 @@ namespace FantasyClinaryArk
         {
             for (int i = rows.childCount - 1; i >= 0; i--)
                 Destroy(rows.GetChild(i).gameObject);
-        }
-
-        private static void Link(Selectable above, Selectable below)
-        {
-            if (above == null || below == null)
-                return;
-
-            Navigation up = above.navigation;
-            up.mode = Navigation.Mode.Explicit;
-            up.selectOnDown = below;
-            above.navigation = up;
-            Navigation down = below.navigation;
-            down.mode = Navigation.Mode.Explicit;
-            down.selectOnUp = above;
-            below.navigation = down;
         }
 
         private static void Explicit(Selectable item, Selectable up, Selectable down, Selectable left, Selectable right)

@@ -9,8 +9,8 @@ namespace FantasyClinaryArk
 {
     /// <summary>
     /// The business-day panels over the shop: today's outlook, business prep (batch cooking), the sales run,
-    /// the ledger and the recipe notebook. They are plain parchment panels for now; the art that will replace
-    /// them (weather icons, dish pictures, the shop at work and in the evening) slots in later.
+    /// the ledger and the recipe notebook. Parchment panels with the art from Resources/Business: weather
+    /// icons, dish pictures, the shop at work (sales run) and in the evening (ledger).
     /// Everything is laid out in the 1672 × 941 art space, like OpeningDay.
     /// </summary>
     public sealed class BusinessDesk : MonoBehaviour
@@ -18,6 +18,7 @@ namespace FantasyClinaryArk
         private const float ArtWidth = 1672, ArtHeight = 941;
         private const float Scale = 1280f / ArtWidth;
         private const float RunSeconds = 3.2f;
+        private const float BarLeft = 440, BarRight = 1232;
 
         private static readonly Color Ink = new Color32(59, 38, 26, 255);
         private static readonly Color InkSoft = new Color32(112, 82, 60, 255);
@@ -41,11 +42,12 @@ namespace FantasyClinaryArk
         private RectTransform outlookRows, prepRows, ledgerRows, notebookRows;
         private Button outlookOk, prepPrimary, prepClose, ledgerPrimary, ledgerClose, notebookClose;
         private Button doneTab, waitingTab;
-        private Text prepTitle, prepMessage, runTitle, runGuests, runSold;
+        private Text prepTitle, prepMessage, runTitle, runGuests, runSold, notebookMessage;
         private RectTransform runBar;
         private bool showWaiting;
         private Coroutine running;
         private readonly int[] plan = new int[Business.Menus.Length];
+        private readonly Dictionary<string, Texture2D> art = new Dictionary<string, Texture2D>();
 
         public bool IsShowing => Active(outlook) || Active(prep) || Active(run) || Active(ledger) || Active(notebook);
 
@@ -94,7 +96,9 @@ namespace FantasyClinaryArk
         public void ShowNotebook()
         {
             CloseAll();
-            showWaiting = false;
+            // Open on the research list while something waits there.
+            showWaiting = Business.Waiting().Count > 0;
+            notebookMessage.text = "";
             RefreshNotebook();
             notebook.gameObject.SetActive(true);
             Focus(notebookClose);
@@ -145,20 +149,39 @@ namespace FantasyClinaryArk
 
             float y = 192;
             Row(outlookRows, "요일", today.Weekday, y);
-            Row(outlookRows, "날씨", today.WeatherName, y + 56);
+            Row(outlookRows, "날씨", "", y + 56);
+            Picture(outlookRows, today.WeatherArt, 480, y + 52, 536, y + 108);
+            Label(outlookRows, today.WeatherName, 546, y + 56, 860, y + 104, headingFont, 32, Ink);
             Row(outlookRows, "예상 방문객", $"{today.Low}~{today.High}명", y + 112);
 
             Label(outlookRows, "예상 메뉴 선호도", 900, y, 1372, y + 44, bodyFont, 24, InkSoft);
             string[] demand = Business.Demand(today.Day);
             float my = y + 50;
+            // Up to three menus in one column; more go in two narrower columns.
+            bool twoColumns = UnlockedCount() > 3;
+            int shown = 0;
             for (int m = 0; m < Business.Menus.Length; m++)
             {
                 if (!Business.IsUnlocked(Business.Menus[m]))
                     continue;
-                Label(outlookRows, Business.Menus[m].Name, 900, my, 1160, my + 44, headingFont, 28, Ink);
-                Label(outlookRows, demand[m], 1160, my, 1372, my + 44, headingFont, 28, DemandColor(demand[m]),
-                    TextAnchor.MiddleRight);
-                my += 48;
+                if (twoColumns)
+                {
+                    float x0 = shown % 2 == 0 ? 900 : 1144, ry = my + shown / 2 * 34;
+                    Picture(outlookRows, Business.Menus[m].Art, x0, ry + 2, x0 + 28, ry + 30);
+                    Label(outlookRows, Business.Menus[m].Name, x0 + 32, ry, x0 + 150, ry + 32, headingFont, 20, Ink);
+                    Label(outlookRows, demand[m], x0 + 150, ry, x0 + 228, ry + 32, headingFont, 19,
+                        DemandColor(demand[m]), TextAnchor.MiddleRight);
+                }
+                else
+                {
+                    Picture(outlookRows, Business.Menus[m].Art, 900, my, 944, my + 44);
+                    Label(outlookRows, Business.Menus[m].Name, 952, my, 1160, my + 44, headingFont, 28, Ink);
+                    Label(outlookRows, demand[m], 1160, my, 1372, my + 44, headingFont, 28, DemandColor(demand[m]),
+                        TextAnchor.MiddleRight);
+                    my += 48;
+                }
+
+                shown++;
             }
 
             Rule(outlookRows, 300, 386, 1372);
@@ -235,7 +258,7 @@ namespace FantasyClinaryArk
                 300, 152, 1372, 186, bodyFont, 22, InkSoft);
             Rule(prepRows, 300, 192, 1372);
 
-            // Menu table (left)
+            // Menu table (left). Rows shrink when many menus are unlocked, so the cookware strip stays in view.
             float y = 202;
             Head(prepRows, "메뉴", 300, 470, y);
             Head(prepRows, "판매가", 470, 560, y, TextAnchor.MiddleRight);
@@ -245,6 +268,10 @@ namespace FantasyClinaryArk
 
             string[] demand = Business.Demand(today.Day);
             y += 44;
+            const float ListBottom = 616;
+            float pitch = Mathf.Min(64, (ListBottom - y) / Mathf.Max(1, UnlockedCount()));
+            float h = pitch - 8;
+            int nameSize = pitch < 60 ? 23 : 26, valueSize = pitch < 60 ? 22 : 24;
             int total = 0, sales = 0;
             float cost = 0;
             for (int m = 0; m < Business.Menus.Length; m++)
@@ -253,23 +280,31 @@ namespace FantasyClinaryArk
                 if (!Business.IsUnlocked(menu))
                     continue;
                 float serving = Business.ServingCost(menu);
-                Label(prepRows, menu.Name, 300, y, 470, y + 56, headingFont, 28, Ink);
-                Label(prepRows, $"{menu.Price} G", 470, y, 560, y + 56, bodyFont, 24, Ink, TextAnchor.MiddleRight);
-                Label(prepRows, $"{serving:0.#} G", 560, y, 640, y + 56, bodyFont, 24, InkSoft, TextAnchor.MiddleRight);
-                Label(prepRows, demand[m], 650, y, 770, y + 56, headingFont, 24, DemandColor(demand[m]),
+                Picture(prepRows, menu.Art, 300, y + 2, 300 + h - 4, y + h - 2);
+                Label(prepRows, menu.Name, 358, y, 470, y + h, headingFont, nameSize, Ink);
+                Label(prepRows, $"{menu.Price} G", 470, y, 560, y + h, bodyFont, valueSize, Ink, TextAnchor.MiddleRight);
+                Label(prepRows, $"{serving:0.#} G", 560, y, 640, y + h, bodyFont, valueSize, InkSoft,
+                    TextAnchor.MiddleRight);
+                Label(prepRows, demand[m], 650, y, 770, y + h, headingFont, valueSize, DemandColor(demand[m]),
                     TextAnchor.MiddleCenter);
 
+                string missing = MissingTool(menu);
                 if (cooked)
                 {
-                    Label(prepRows, $"{plan[m]}인분", 780, y, 930, y + 56, headingFont, 28, Ink, TextAnchor.MiddleCenter);
+                    Label(prepRows, $"{plan[m]}인분", 780, y, 930, y + h, headingFont, 28, Ink, TextAnchor.MiddleCenter);
+                }
+                else if (missing != null)
+                {
+                    Label(prepRows, missing + " 필요", 780, y, 930, y + h, bodyFont, 19, Red, TextAnchor.MiddleCenter);
                 }
                 else
                 {
                     int index = m;
-                    AddButton(prepRows, "Less", 780, y + 8, 822, y + 48, Wood, "−", Cream, 26).onClick
+                    float by = y + h * 0.5f;
+                    AddButton(prepRows, "Less", 780, by - 20, 822, by + 20, Wood, "−", Cream, 26).onClick
                         .AddListener(() => Change(index, -1));
-                    Label(prepRows, plan[m].ToString(), 826, y, 884, y + 56, headingFont, 30, Ink, TextAnchor.MiddleCenter);
-                    Button more = AddButton(prepRows, "More", 888, y + 8, 930, y + 48, Wood, "+", Cream, 26);
+                    Label(prepRows, plan[m].ToString(), 826, y, 884, y + h, headingFont, 30, Ink, TextAnchor.MiddleCenter);
+                    Button more = AddButton(prepRows, "More", 888, by - 20, 930, by + 20, Wood, "+", Cream, 26);
                     more.onClick.AddListener(() => Change(index, 1));
                     more.interactable = CanAdd(m);
                 }
@@ -277,11 +312,11 @@ namespace FantasyClinaryArk
                 total += plan[m];
                 sales += plan[m] * menu.Price;
                 cost += plan[m] * serving;
-                y += 64;
+                y += pitch;
             }
 
             // Ingredient summary (right)
-            AddSurface(prepRows, "Column rule", 952, 202, 954, 700, ParchmentLine);
+            AddSurface(prepRows, "Column rule", 952, 202, 954, ListBottom, ParchmentLine);
             float iy = 202;
             Head(prepRows, cooked ? "남은 재료" : "재료  필요 / 보유", 976, 1372, iy);
             iy += 44;
@@ -289,25 +324,46 @@ namespace FantasyClinaryArk
             if (!cooked)
                 foreach (KeyValuePair<Pantry.Item, int> pair in Business.Needs(plan))
                     planned[pair.Key] = pair.Value;
-            foreach (KeyValuePair<Pantry.Item, int> pair in Business.Needs(Everything()))
+            List<KeyValuePair<Pantry.Item, int>> all = Business.Needs(Everything());
+            float ipitch = Mathf.Min(40, (ListBottom - iy) / Mathf.Max(1, all.Count));
+            int isize = ipitch < 36 ? 20 : 23;
+            foreach (KeyValuePair<Pantry.Item, int> pair in all)
             {
                 Pantry.Item item = pair.Key;
                 planned.TryGetValue(item, out int need);
                 int have = Pantry.UsesLeft(item);
                 bool shortage = need > have;
-                Label(prepRows, item.Name, 976, iy, 1110, iy + 38, headingFont, 23, Ink);
+                Label(prepRows, item.Name, 976, iy, 1110, iy + ipitch, headingFont, isize, Ink);
                 string amount = cooked ? Pantry.Amount(item, have) : $"{need} / {Pantry.Amount(item, have)}";
-                Label(prepRows, amount, 1110, iy, 1300, iy + 38, bodyFont, 21, shortage ? Red : InkSoft,
+                Label(prepRows, amount, 1110, iy, 1300, iy + ipitch, bodyFont, isize - 2, shortage ? Red : InkSoft,
                     TextAnchor.MiddleRight);
                 if (!cooked)
-                    Label(prepRows, shortage ? "부족" : need > 0 ? "충분" : "", 1300, iy, 1372, iy + 38, bodyFont, 20,
-                        shortage ? Red : Green, TextAnchor.MiddleRight);
-                iy += 40;
+                    Label(prepRows, shortage ? "부족" : need > 0 ? "충분" : "", 1300, iy, 1372, iy + ipitch, bodyFont,
+                        isize - 3, shortage ? Red : Green, TextAnchor.MiddleRight);
+                iy += ipitch;
             }
 
-            Rule(prepRows, 300, 700, 1372);
+            // Cookware strip: how much of each tool's daily limit the plan takes up, two to a row.
+            Rule(prepRows, 300, ListBottom + 4, 1372);
+            int cell = 0;
+            for (int s = 0; s < Business.Stations.Length; s++)
+            {
+                Business.Station station = Business.Stations[s];
+                if (!Business.HasTool(station))
+                    continue;
+                int load = Business.Load(plan, s), limit = Business.Limit(station);
+                float x0 = cell % 2 == 0 ? 300 : 842, cy = ListBottom + 10 + cell / 2 * 38;
+                Label(prepRows, Business.ToolName(station), x0, cy, x0 + 200, cy + 36, headingFont, 22, Ink);
+                Label(prepRows, $"{load} / {limit}{station.Unit}", x0 + 200, cy, x0 + 350, cy + 36, bodyFont, 21,
+                    load >= limit ? Red : InkSoft, TextAnchor.MiddleRight);
+                Label(prepRows, Business.Upgraded(station) && station.SaveText != null ? station.SaveText : "",
+                    x0 + 364, cy, x0 + 530, cy + 36, bodyFont, 18, Green);
+                cell++;
+            }
+
+            Rule(prepRows, 300, 704, 1372);
             Label(prepRows, $"총 {total}인분 · 재료 원가 약 {Mathf.RoundToInt(cost)} G · 다 팔면 {sales} G",
-                300, 706, 1372, 744, headingFont, 26, Ink);
+                300, 708, 1372, 744, headingFont, 26, Ink);
 
             if (cooked)
             {
@@ -318,7 +374,9 @@ namespace FantasyClinaryArk
             {
                 prepMessage.text = total == 0
                     ? "+ 버튼으로 만들 수량을 정해요. 재료가 모자라면 시장에 다녀오세요."
-                    : "조리를 확정하면 재료가 빠지고 수량은 바꿀 수 없어요.";
+                    : AnyToolFull()
+                        ? "도구가 하루에 만들 수 있는 만큼 꽉 찼어요. 시장에서 더 좋은 도구를 사면 더 만들 수 있어요."
+                        : "조리를 확정하면 재료가 빠지고 수량은 바꿀 수 없어요.";
                 SetLabel(prepPrimary, "조리 확정");
             }
         }
@@ -337,7 +395,38 @@ namespace FantasyClinaryArk
             return all;
         }
 
-        /// <summary>Whether the pantry allows one more serving of a menu on top of the rest of the plan.</summary>
+        private bool AnyToolFull()
+        {
+            for (int s = 0; s < Business.Stations.Length; s++)
+            {
+                Business.Station station = Business.Stations[s];
+                int load = Business.Load(plan, s);
+                if (Business.HasTool(station) && load > 0 && load >= Business.Limit(station))
+                    return true;
+            }
+
+            return false;
+        }
+
+        private static int UnlockedCount()
+        {
+            int count = 0;
+            foreach (Business.Menu menu in Business.Menus)
+                if (Business.IsUnlocked(menu))
+                    count++;
+            return count;
+        }
+
+        /// <summary>The name of a tool the menu needs and the shop lacks, or null.</summary>
+        private static string MissingTool(Business.Menu menu)
+        {
+            foreach (int s in menu.Stations)
+                if (!Business.HasTool(Business.Stations[s]))
+                    return Business.ToolName(Business.Stations[s]);
+            return null;
+        }
+
+        /// <summary>Whether the pantry and the cookware allow one more serving of a menu on top of the rest of the plan.</summary>
         private bool CanAdd(int menu)
         {
             var test = (int[])plan.Clone();
@@ -414,18 +503,19 @@ namespace FantasyClinaryArk
         private RectTransform BuildRun(RectTransform root)
         {
             RectTransform modal = Place(root, "Sales Run", 0, 0, ArtWidth, ArtHeight);
-            Image shade = Fill(modal, new Color(0.06f, 0.03f, 0.02f, 0.78f));
-            shade.raycastTarget = true;
+            // The whole screen is the shop at work and skips the run when pressed.
+            Picture(modal, "Business/ShopAtWork", 0, 0, ArtWidth, ArtHeight).raycastTarget = true;
             Button skip = modal.gameObject.AddComponent<Button>();
             skip.transition = Selectable.Transition.None;
             skip.onClick.AddListener(FinishRun);
-            Panel(modal, 436, 280, 1236, 660);
-            runTitle = Label(modal, "", 476, 310, 1196, 380, headingFont, 44, Ink, TextAnchor.MiddleCenter);
-            runGuests = Label(modal, "", 476, 400, 1196, 450, headingFont, 30, Ink, TextAnchor.MiddleCenter);
-            runSold = Label(modal, "", 476, 452, 1196, 500, bodyFont, 26, InkSoft, TextAnchor.MiddleCenter);
-            AddSurface(modal, "Bar back", 516, 530, 1156, 552, ParchmentLine);
-            runBar = (RectTransform)AddSurface(modal, "Bar", 516, 530, 516, 552, Green).transform;
-            Label(modal, "누르면 건너뛰기", 476, 580, 1196, 620, bodyFont, 20, Muted, TextAnchor.MiddleCenter);
+            // A low strip, so the guests and Harts stay in view.
+            Panel(modal, 400, 800, 1272, 936);
+            runTitle = Label(modal, "", 440, 814, 700, 860, headingFont, 34, Ink);
+            runGuests = Label(modal, "", 700, 814, 1232, 860, headingFont, 28, Ink, TextAnchor.MiddleRight);
+            runSold = Label(modal, "", 440, 860, 960, 892, bodyFont, 22, InkSoft);
+            Label(modal, "누르면 건너뛰기", 960, 860, 1232, 892, bodyFont, 20, Muted, TextAnchor.MiddleRight);
+            AddSurface(modal, "Bar back", BarLeft, 900, BarRight, 914, ParchmentLine);
+            runBar = (RectTransform)AddSurface(modal, "Bar", BarLeft, 900, BarLeft, 914, Green).transform;
             modal.gameObject.SetActive(false);
             return modal;
         }
@@ -461,7 +551,7 @@ namespace FantasyClinaryArk
 
         private void SetBar(float k)
         {
-            float x1 = 516 + (1156 - 516) * k;
+            float x1 = BarLeft + (BarRight - BarLeft) * k;
             runBar.anchorMax = new Vector2(x1 / ArtWidth, runBar.anchorMax.y);
         }
 
@@ -478,7 +568,7 @@ namespace FantasyClinaryArk
 
         private RectTransform BuildLedger(RectTransform root)
         {
-            RectTransform modal = Modal(root, "Ledger");
+            RectTransform modal = Modal(root, "Ledger", "Business/ShopEvening");
             ledgerRows = Place(modal, "Rows", 0, 0, ArtWidth, ArtHeight);
             ledgerClose = AddButton(modal, "Close", 900, 792, 1110, 846, Wood, "닫기", Cream, 26);
             ledgerClose.onClick.AddListener(() => Back());
@@ -536,19 +626,27 @@ namespace FantasyClinaryArk
             Head(ledgerRows, "남음", 1150, 1220, ty, TextAnchor.MiddleRight);
             Head(ledgerRows, "없어서 못 산 손님", 1220, 1372, ty, TextAnchor.MiddleRight);
             ty += 44;
+            int lineCount = 0;
+            foreach (Business.Line line in report.lines)
+                if (line.made > 0 || line.wanted > 0)
+                    lineCount++;
+            float lp = Mathf.Min(48, (530 - ty) / Mathf.Max(1, lineCount));
             foreach (Business.Line line in report.lines)
             {
                 if (line.made == 0 && line.wanted == 0)
                     continue;
                 int rest = line.made - line.sold;
-                Label(ledgerRows, line.name, 824, ty, 1010, ty + 44, headingFont, 26, Ink);
+                Business.Menu menu = Business.FindMenu(line.name);
+                if (menu != null)
+                    Picture(ledgerRows, menu.Art, 824, ty + 2, 864, ty + 42);
+                Label(ledgerRows, line.name, 870, ty, 1010, ty + 44, headingFont, 24, Ink);
                 Label(ledgerRows, line.made.ToString(), 1010, ty, 1080, ty + 44, bodyFont, 24, Ink, TextAnchor.MiddleRight);
                 Label(ledgerRows, line.sold.ToString(), 1080, ty, 1150, ty + 44, bodyFont, 24, Ink, TextAnchor.MiddleRight);
                 Label(ledgerRows, rest.ToString(), 1150, ty, 1220, ty + 44, bodyFont, 24, rest > 0 ? Red : Ink,
                     TextAnchor.MiddleRight);
                 Label(ledgerRows, line.missed.ToString(), 1220, ty, 1372, ty + 44, bodyFont, 24,
                     line.missed > 0 ? Red : Ink, TextAnchor.MiddleRight);
-                ty += 48;
+                ty += lp;
             }
 
             Label(ledgerRows, "남은 음식은 오늘 영업이 끝나면 정리해요.", 824, ty + 6, 1372, ty + 40, bodyFont, 19, Muted);
@@ -583,6 +681,7 @@ namespace FantasyClinaryArk
             waitingTab.onClick.AddListener(() => SetTab(true));
             Rule(modal, 300, 226, 1372);
             notebookRows = Place(modal, "Rows", 0, 0, ArtWidth, ArtHeight);
+            notebookMessage = Label(modal, "", 300, 792, 1160, 846, bodyFont, 22, InkSoft);
             notebookClose = AddButton(modal, "Close", 1180, 792, 1372, 846, Wood, "닫기", Cream, 26);
             notebookClose.onClick.AddListener(() => Back());
             return modal;
@@ -591,6 +690,7 @@ namespace FantasyClinaryArk
         private void SetTab(bool waiting)
         {
             showWaiting = waiting;
+            notebookMessage.text = "";
             RefreshNotebook();
         }
 
@@ -599,49 +699,155 @@ namespace FantasyClinaryArk
             Clear(notebookRows);
             Tint(doneTab, showWaiting ? Wood : Green);
             Tint(waitingTab, showWaiting ? Green : Wood);
+            int waiting = Business.Waiting().Count;
+            SetLabel(waitingTab, waiting > 0 ? $"연구 대기 {waiting}" : "연구 대기");
             if (showWaiting)
-            {
-                Label(notebookRows, "아직 새로 발견한 레시피가 없어요.", 300, 250, 1372, 300, headingFont, 30, Ink);
-                Label(notebookRows,
-                    "시장에서 레시피를 사거나, 길드에서 이야기를 듣거나, 가게를 찾아온 모험가 덕분에 기억이 떠오르면 여기에 올라와요.",
-                    300, 304, 1372, 380, bodyFont, 23, InkSoft, TextAnchor.UpperLeft);
-                return;
-            }
+                RefreshWaiting();
+            else
+                RefreshLearned();
+        }
 
-            float y = 244;
+        private void RefreshLearned()
+        {
+            const float Top = 244, Bottom = 780;
+            float pitch = Mathf.Min(142, (Bottom - Top) / Mathf.Max(1, UnlockedCount()));
+            bool compact = pitch < 120;
+            float y = Top;
             foreach (Business.Menu menu in Business.Menus)
             {
                 if (!Business.IsUnlocked(menu))
                     continue;
-                Label(notebookRows, menu.Name, 300, y, 700, y + 46, headingFont, 32, Ink);
-                Label(notebookRows, $"판매가 {menu.Price} G · 오늘 원가 약 {Business.ServingCost(menu):0.#} G", 700, y, 1372,
-                    y + 46, bodyFont, 24, Ink, TextAnchor.MiddleRight);
+                float pic = compact ? pitch - 12 : 110;
+                Picture(notebookRows, menu.Art, 300, y + 4, 300 + pic, y + 4 + pic);
+                float x = 300 + pic + 14;
+                float nameBottom = y + (compact ? 36 : 46);
+                Label(notebookRows, menu.Name, x, y, 760, nameBottom, headingFont, compact ? 26 : 32, Ink);
+                Label(notebookRows, $"판매가 {menu.Price} G · 오늘 원가 약 {Business.ServingCost(menu):0.#} G", 760, y, 1372,
+                    nameBottom, bodyFont, compact ? 21 : 24, Ink, TextAnchor.MiddleRight);
 
-                var uses = new List<string>();
-                foreach (Business.Use use in menu.Uses)
-                {
-                    Pantry.Item item = Pantry.Find(use.Id);
-                    uses.Add(Pantry.UsesPer(item) == 1 ? $"{item.Name} {use.Amount}개" : item.Name);
-                }
-
+                string uses = "1인분 재료 · " + UsesText(menu);
                 var tastes = new List<string>();
                 foreach (Business.Taste taste in menu.Tastes)
                     tastes.Add(Business.TasteName(taste));
-                Label(notebookRows, "1인분 재료 · " + string.Join(", ", uses), 300, y + 48, 1372, y + 82, bodyFont, 21,
-                    InkSoft);
-                Label(notebookRows, "특징 · " + string.Join(", ", tastes), 300, y + 82, 1372, y + 116, bodyFont, 21,
-                    InkSoft);
-                Rule(notebookRows, 300, y + 128, 1372);
-                y += 142;
+                string feature = "특징 · " + string.Join(", ", tastes);
+                if (compact)
+                {
+                    Label(notebookRows, uses + "   " + feature, x, y + 36, 1372, y + pitch - 10, bodyFont, 19, InkSoft);
+                }
+                else
+                {
+                    Label(notebookRows, uses, x, y + 48, 1372, y + 82, bodyFont, 21, InkSoft);
+                    Label(notebookRows, feature, x, y + 82, 1372, y + 116, bodyFont, 21, InkSoft);
+                }
+
+                Rule(notebookRows, 300, y + pitch - 6, 1372);
+                y += pitch;
             }
+        }
+
+        private void RefreshWaiting()
+        {
+            List<Business.Menu> waiting = Business.Waiting();
+            if (waiting.Count == 0)
+            {
+                Label(notebookRows, "아직 새로 발견한 레시피가 없어요.", 300, 250, 1372, 300, headingFont, 30, Ink);
+                Label(notebookRows,
+                    "시장에서 레시피를 사거나, 길드에서 이야기를 듣거나, 가게를 찾아온 모험가 덕분에 기억이 떠오르면 여기에 올라와요. " +
+                    "시장 가게마다 단골이 되면 특별한 물건이나 레시피를 보여 주기도 해요.",
+                    300, 304, 1372, 400, bodyFont, 23, InkSoft, TextAnchor.UpperLeft);
+                Focus(notebookClose);
+                return;
+            }
+
+            const float Top = 244, Bottom = 780;
+            float pitch = Mathf.Min(176, (Bottom - Top) / waiting.Count);
+            float y = Top;
+            Button first = null;
+            foreach (Business.Menu menu in waiting)
+            {
+                Picture(notebookRows, menu.Art, 300, y + 4, 404, y + 108);
+                Label(notebookRows, menu.Name, 418, y, 900, y + 40, headingFont, 30, Ink);
+                Label(notebookRows, Business.WaitingSource(menu), 900, y, 1372, y + 40, bodyFont, 20, InkSoft,
+                    TextAnchor.MiddleRight);
+                Label(notebookRows, Business.RecipeNote(menu), 418, y + 40, 1372, y + 72, bodyFont, 21, Ink);
+
+                bool ready = Business.CanResearch(menu, out string why);
+                string needs = "연구 재료 · " + UsesText(menu) + "  ·  도구 · " + ToolsText(menu);
+                Label(notebookRows, ready ? needs : why, 418, y + 76, 1160, y + 112, bodyFont, 20, ready ? InkSoft : Red);
+                Business.Menu target = menu;
+                Button research = AddButton(notebookRows, "Research", 1180, y + 70, 1372, y + 116,
+                    ready ? Green : Wood, "연구하기", Cream, 23);
+                research.interactable = ready;
+                research.onClick.AddListener(() => Research(target));
+                if (ready && first == null)
+                    first = research;
+                Rule(notebookRows, 300, y + pitch - 8, 1372);
+                y += pitch;
+            }
+
+            Focus(first != null ? first : notebookClose);
+        }
+
+        /// <summary>
+        /// Researches a bought recipe: one trial serving is cooked and the dish becomes a menu.
+        /// A cooking minigame for bought recipes can hook in here later; for now it completes at the base score.
+        /// </summary>
+        private void Research(Business.Menu menu)
+        {
+            if (!Business.Research(menu, out string reason))
+            {
+                notebookMessage.text = reason;
+                notebookMessage.color = Red;
+                return;
+            }
+
+            notebookMessage.text = $"{menu.Name} 연구 완료! 이제 영업 준비에서 판매 메뉴로 고를 수 있어요.";
+            notebookMessage.color = Green;
+            RefreshNotebook();
+            changed?.Invoke();
+        }
+
+        /// <summary>"감자 1개, 다진 고기, 소고기 2회분": whole items with a count, bulk items by name.</summary>
+        private static string UsesText(Business.Menu menu)
+        {
+            var uses = new List<string>();
+            foreach (Business.Use use in menu.Uses)
+            {
+                Pantry.Item item = Pantry.Find(use.Id);
+                if (Pantry.UsesPer(item) == 1)
+                    uses.Add($"{item.Name} {use.Amount}개");
+                else if (use.Amount > 1)
+                    uses.Add($"{item.Name} {use.Amount}회분");
+                else
+                    uses.Add(item.Name);
+            }
+
+            return string.Join(", ", uses);
+        }
+
+        private static string ToolsText(Business.Menu menu)
+        {
+            var tools = new List<string>();
+            foreach (int s in menu.Stations)
+                tools.Add(Business.ToolName(Business.Stations[s]));
+            return string.Join(", ", tools);
         }
 
         // ------------------------------------------------------------------ pieces
 
-        private RectTransform Modal(RectTransform root, string name)
+        private RectTransform Modal(RectTransform root, string name, string backdrop = null)
         {
             RectTransform modal = Place(root, name, 0, 0, ArtWidth, ArtHeight);
-            Fill(modal, new Color(0.06f, 0.03f, 0.02f, 0.6f)).raycastTarget = true;
+            if (backdrop == null)
+            {
+                Fill(modal, new Color(0.06f, 0.03f, 0.02f, 0.6f)).raycastTarget = true;
+            }
+            else
+            {
+                Picture(modal, backdrop, 0, 0, ArtWidth, ArtHeight).raycastTarget = true;
+                AddSurface(modal, "Shade", 0, 0, ArtWidth, ArtHeight, new Color(0.06f, 0.03f, 0.02f, 0.35f));
+            }
+
             Panel(modal, 250, 64, 1422, 876);
             modal.gameObject.SetActive(false);
             return modal;
@@ -655,6 +861,25 @@ namespace FantasyClinaryArk
             Image paper = Inset((RectTransform)wood.transform, 6, Parchment);
             Inset((RectTransform)paper.transform, 8, Parchment).gameObject.AddComponent<Outline>().effectColor =
                 ParchmentLine;
+        }
+
+        /// <summary>A picture from Resources (path without ".png"), stretched to the box.</summary>
+        private RawImage Picture(RectTransform parent, string resource, float x0, float y0, float x1, float y1)
+        {
+            if (!art.TryGetValue(resource, out Texture2D texture))
+            {
+                texture = Resources.Load<Texture2D>(resource);
+                if (texture == null)
+                    Debug.LogWarning($"Missing Resources/{resource}.png", this);
+                art[resource] = texture;
+            }
+
+            RawImage image = Place(parent, "Picture", x0, y0, x1, y1).gameObject.AddComponent<RawImage>();
+            image.texture = texture;
+            image.raycastTarget = false;
+            if (texture == null)
+                image.color = Color.clear;
+            return image;
         }
 
         private static void Rule(RectTransform parent, float x0, float y, float x1)

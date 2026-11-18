@@ -15,7 +15,7 @@ namespace FantasyClinaryArk
     {
         public enum Phase { Preparation = 0, Cooked = 1, Sold = 2 }
 
-        public enum Weather { Clear, Cloudy, Rain, Cold }
+        public enum Weather { Clear, Cloudy, Rain, Snow }
 
         public enum Taste { Cheap, Pancake, Light, Noodle, Soup, Warm, Value, Meat, Hearty }
 
@@ -53,35 +53,260 @@ namespace FantasyClinaryArk
             public readonly string Name;
             public readonly int Price;
             public readonly Use[] Uses;
+            /// <summary>The cookware a serving takes up, as indexes into Stations.</summary>
+            public readonly int[] Stations;
             public readonly Taste[] Tastes;
 
-            public Menu(string key, string name, int price, Use[] uses, params Taste[] tastes)
+            /// <summary>The dish picture: Resources/Business/Menus/{key without "Recipes."}.png.</summary>
+            public string Art => "Business/Menus/" + Key.Substring(Key.IndexOf('.') + 1);
+
+            public Menu(string key, string name, int price, Use[] uses, int[] stations, params Taste[] tastes)
             {
                 Key = key;
                 Name = name;
                 Price = price;
                 Uses = uses;
+                Stations = stations;
                 Tastes = tastes;
             }
+
+            public bool Takes(int station) => Array.IndexOf(Stations, station) >= 0;
         }
+
+        // ------------------------------------------------------------------ cookware
+
+        /// <summary>
+        /// A cooking station: the basic tool the shop starts with, and the upgrade bought at the cookware stall.
+        /// Each station cooks only so many servings a day; the upgrade cooks more and saves one ingredient.
+        /// </summary>
+        internal sealed class Station
+        {
+            public readonly string BasicName;
+            /// <summary>The Pantry item id of the upgrade.</summary>
+            public readonly string UpgradeId;
+            public readonly int BasicLimit;
+            public readonly int UpgradeLimit;
+            public readonly string Unit;
+            /// <summary>With the upgrade, this ingredient is used at SaveScale per serving.</summary>
+            public readonly string SaveId;
+            public readonly float SaveScale;
+            public readonly string SaveText;
+
+            public Station(string basicName, string upgradeId, int basicLimit, int upgradeLimit, string unit,
+                string saveId, float saveScale, string saveText)
+            {
+                BasicName = basicName;
+                UpgradeId = upgradeId;
+                BasicLimit = basicLimit;
+                UpgradeLimit = upgradeLimit;
+                Unit = unit;
+                SaveId = saveId;
+                SaveScale = saveScale;
+                SaveText = saveText;
+            }
+        }
+
+        private const int Pan = 0, Pot = 1, Fryer = 2, SousVide = 3;
+
+        // A station without a basic tool (BasicName null) cooks nothing until its tool is bought.
+        public static readonly Station[] Stations =
+        {
+            new("기본 후라이팬", "pan", 16, 28, "회분", "oil", 0.5f, "식용유 절반"),
+            new("기본 냄비", "pot", 20, 40, "그릇", "tsuyu", 0.75f, "쯔유 25% 절약"),
+            new(null, "fryer", 0, 24, "회분", null, 1, null),
+            new(null, "sousvide", 0, 12, "인분", null, 1, null)
+        };
+
+        public static bool Upgraded(Station station) => Pantry.Count(Pantry.Find(station.UpgradeId)) > 0;
+
+        /// <summary>Whether the shop has any tool for the station at all.</summary>
+        public static bool HasTool(Station station) => station.BasicName != null || Upgraded(station);
+
+        public static string ToolName(Station station) =>
+            Upgraded(station) || station.BasicName == null ? Pantry.Find(station.UpgradeId).Name : station.BasicName;
+
+        /// <summary>Servings a station can cook in one day with the tool the shop has.</summary>
+        public static int Limit(Station station) => Upgraded(station) ? station.UpgradeLimit : station.BasicLimit;
+
+        /// <summary>Servings of a plan that go through a station.</summary>
+        public static int Load(int[] plan, int station)
+        {
+            int load = 0;
+            for (int m = 0; m < Menus.Length; m++)
+                if (Menus[m].Takes(station))
+                    load += plan[m];
+            return load;
+        }
+
+        /// <summary>How much of an ingredient a serving of a menu really takes, after the upgrades' savings.</summary>
+        private static float Scale(Menu menu, string itemId)
+        {
+            float scale = 1;
+            for (int s = 0; s < Stations.Length; s++)
+                if (Stations[s].SaveId == itemId && menu.Takes(s) && Upgraded(Stations[s]))
+                    scale *= Stations[s].SaveScale;
+            return scale;
+        }
+
+        /// <summary>Uses of an ingredient for a batch of a menu, rounded up.</summary>
+        private static int UsesFor(Menu menu, Use use, int servings) =>
+            servings <= 0 ? 0 : Mathf.CeilToInt(use.Amount * servings * Scale(menu, use.Id) - 0.001f);
 
         // Per serving. Bulk items (salt, oil, tsuyu …) last several servings per bought unit: see Pantry.Servings.
         public static readonly Menu[] Menus =
         {
             new(PotatoPancakeStage.RecipeKey, "감자전", 14,
                 new[] { new Use("potato", 1), new Use("salt", 1), new Use("oil", 1) },
+                new[] { Pan },
                 Taste.Cheap, Taste.Pancake, Taste.Light),
             new(PotatoPancakeStage.UdonRecipeKey, "기본 우동", 16,
                 new[] { new Use("scallion", 1), new Use("tsuyu", 1), new Use("pepper", 1), new Use("noodle", 1) },
+                new[] { Pot },
                 Taste.Noodle, Taste.Soup, Taste.Warm, Taste.Value),
+            // The beef is seared apart in the pan, so this one takes both.
             new(PotatoPancakeStage.BeefRecipeKey, "소고기 우동", 28,
                 new[]
                 {
                     new Use("scallion", 1), new Use("tsuyu", 1), new Use("pepper", 1), new Use("noodle", 1),
                     new Use("beef", 1)
                 },
-                Taste.Noodle, Taste.Soup, Taste.Warm, Taste.Meat, Taste.Hearty)
+                new[] { Pot, Pan },
+                Taste.Noodle, Taste.Soup, Taste.Warm, Taste.Meat, Taste.Hearty),
+
+            // Recipes bought at the market (shop regulars). New menus go at the end: saved days count by index.
+            new(CroquetteKey, "감자 크로켓", 18,
+                new[] { new Use("potato", 1), new Use("mince", 1), new Use("flour", 1), new Use("oil", 1) },
+                new[] { Fryer },
+                Taste.Light, Taste.Value, Taste.Hearty),
+            new(ClamUdonKey, "바지락 우동", 20,
+                new[] { new Use("clam", 1), new Use("noodle", 1), new Use("tsuyu", 1), new Use("scallion", 1) },
+                new[] { Pot },
+                Taste.Noodle, Taste.Soup, Taste.Warm, Taste.Light),
+            new(FriedChickenKey, "치킨 튀김", 22,
+                new[] { new Use("chicken", 1), new Use("flour", 1), new Use("oil", 1), new Use("salt", 1) },
+                new[] { Fryer },
+                Taste.Meat, Taste.Hearty, Taste.Value),
+            // Cooked slowly in the sous-vide, then seared in the pan.
+            new(SousVideBeefKey, "수비드 소고기", 34,
+                new[] { new Use("beef", 2), new Use("salt", 1), new Use("pepper", 1) },
+                new[] { SousVide, Pan },
+                Taste.Meat, Taste.Hearty)
         };
+
+        public const string CroquetteKey = "Recipes.PotatoCroquette";
+        public const string ClamUdonKey = "Recipes.ClamUdon";
+        public const string FriedChickenKey = "Recipes.FriedChicken";
+        public const string SousVideBeefKey = "Recipes.SousVideBeef";
+
+        // ------------------------------------------------------------------ research
+
+        private const string WaitingPrefix = "Research.Waiting.";
+
+        // What the bought recipe page says, shown on the research list.
+        private static readonly Dictionary<string, string> RecipeNotes = new Dictionary<string, string>
+        {
+            [CroquetteKey] = "삶은 감자에 볶은 다진 고기를 섞고, 밀가루 옷을 입혀 노릇하게 튀긴다.",
+            [ClamUdonKey] = "해감한 바지락을 국물에 넣고, 입이 벌어지면 바로 우동면을 넣는다.",
+            [FriedChickenKey] = "소금으로 밑간한 닭에 밀가루를 두 번 묻혀, 두 번 튀기면 바삭하다.",
+            [SousVideBeefKey] = "소고기를 물속에서 낮은 온도로 오래 익힌 뒤, 팬에 겉만 빠르게 굽는다."
+        };
+
+        public static string RecipeNote(Menu menu) => RecipeNotes.TryGetValue(menu.Key, out string note) ? note : "";
+
+        public static Menu FindMenuByKey(string key)
+        {
+            foreach (Menu menu in Menus)
+                if (menu.Key == key)
+                    return menu;
+            return null;
+        }
+
+        /// <summary>Puts a newly found recipe on the research list, with where it came from.</summary>
+        public static void AddToResearch(string key, string source)
+        {
+            if (IsKnown(key))
+                return;
+            PlayerPrefs.SetString(WaitingPrefix + key, source);
+        }
+
+        public static bool IsWaiting(Menu menu) => PlayerPrefs.HasKey(WaitingPrefix + menu.Key);
+
+        public static string WaitingSource(Menu menu) => PlayerPrefs.GetString(WaitingPrefix + menu.Key, "");
+
+        /// <summary>Bought or remembered: waiting for research, or already a menu.</summary>
+        public static bool IsKnown(string key) =>
+            PlayerPrefs.HasKey(WaitingPrefix + key) || PlayerPrefs.GetInt(key, 0) == 1;
+
+        public static List<Menu> Waiting()
+        {
+            var list = new List<Menu>();
+            foreach (Menu menu in Menus)
+                if (IsWaiting(menu))
+                    list.Add(menu);
+            return list;
+        }
+
+        /// <summary>
+        /// Whether a waiting recipe can be researched now: before the day's cooking, with its cookware and one
+        /// serving of each ingredient.
+        /// </summary>
+        public static bool CanResearch(Menu menu, out string reason)
+        {
+            if (!IsWaiting(menu))
+            {
+                reason = "연구할 레시피가 아니에요.";
+                return false;
+            }
+
+            if (!IsOpen || Current != Phase.Preparation)
+            {
+                reason = "연구는 영업 준비 전에 할 수 있어요. 내일 아침에 해 봐요.";
+                return false;
+            }
+
+            foreach (int s in menu.Stations)
+                if (!HasTool(Stations[s]))
+                {
+                    string tool = ToolName(Stations[s]);
+                    reason = $"{tool}{Josa(tool, "이", "가")} 있어야 연구할 수 있어요. 시장의 요리 용품 가게를 둘러봐요.";
+                    return false;
+                }
+
+            foreach (Use use in menu.Uses)
+            {
+                Pantry.Item item = Pantry.Find(use.Id);
+                if (Pantry.UsesLeft(item) < use.Amount)
+                {
+                    reason = $"연구하려면 {item.Name}{Josa(item.Name, "이", "가")} 필요해요.";
+                    return false;
+                }
+            }
+
+            reason = null;
+            return true;
+        }
+
+        /// <summary>Cooks one trial serving: the ingredients go, and the recipe becomes a menu.</summary>
+        public static bool Research(Menu menu, out string reason)
+        {
+            if (!CanResearch(menu, out reason))
+                return false;
+
+            foreach (Use use in menu.Uses)
+                Pantry.Consume(Pantry.Find(use.Id), use.Amount);
+            PlayerPrefs.DeleteKey(WaitingPrefix + menu.Key);
+            PlayerPrefs.SetInt(menu.Key, 1);
+            PlayerPrefs.Save();
+            return true;
+        }
+
+        public static Menu FindMenu(string name)
+        {
+            foreach (Menu menu in Menus)
+                if (menu.Name == name)
+                    return menu;
+            return null;
+        }
 
         private static readonly string[] TasteNames =
             { "저렴함", "부침", "간편식", "면", "국물", "따뜻함", "가성비", "육류", "든든함" };
@@ -119,14 +344,14 @@ namespace FantasyClinaryArk
 
         // ------------------------------------------------------------------ weather and news
 
-        private static readonly string[] WeatherNames = { "맑음", "흐림", "비", "추운 날" };
+        private static readonly string[] WeatherNames = { "맑음", "흐림", "비", "눈" };
 
         private static readonly string[] WeatherLines =
         {
             "날이 맑아 가볍게 먹을거리를 찾는 손님이 많을 것 같다.",
             "하늘이 흐리다. 손님 발길은 평소와 비슷할 것 같다.",
             "비가 내려 따뜻한 국물 요리와 전을 찾는 손님이 늘 것 같다.",
-            "바람이 차가워 뜨끈한 국물을 찾는 손님이 많을 것 같다."
+            "눈이 내려 길이 미끄럽다. 손님은 줄겠지만 뜨끈한 국물을 많이 찾을 것 같다."
         };
 
         private static readonly float[] WeatherGuests = { 1.05f, 1f, 0.9f, 0.85f };
@@ -185,6 +410,7 @@ namespace FantasyClinaryArk
 
             public string WeatherName => WeatherNames[(int)Weather];
             public string WeatherLine => WeatherLines[(int)Weather];
+            public string WeatherArt => "Business/Weather/" + Weather;
         }
 
         // ------------------------------------------------------------------ state
@@ -228,6 +454,7 @@ namespace FantasyClinaryArk
             {
                 PlayerPrefs.DeleteKey(MadePrefix + i);
                 PlayerPrefs.DeleteKey(CostPrefix + i);
+                PlayerPrefs.DeleteKey(WaitingPrefix + Menus[i].Key);
             }
 
             foreach (string key in new[] { DayKey, PhaseKey, SaltKey, SeenKey, ReportKey, LastReportKey })
@@ -255,7 +482,7 @@ namespace FantasyClinaryArk
             {
                 double w = rng.NextDouble();
                 outlook.Weather = w < 0.35 ? Weather.Clear : w < 0.65 ? Weather.Cloudy : w < 0.9 ? Weather.Rain
-                    : Weather.Cold;
+                    : Weather.Snow;
                 outlook.News = PickNews(rng);
             }
 
@@ -322,7 +549,7 @@ namespace FantasyClinaryArk
                 foreach (Use use in Menus[m].Uses)
                 {
                     uses.TryGetValue(use.Id, out int sum);
-                    uses[use.Id] = sum + use.Amount * plan[m];
+                    uses[use.Id] = sum + UsesFor(Menus[m], use, plan[m]);
                 }
 
             var list = new List<KeyValuePair<Pantry.Item, int>>();
@@ -332,10 +559,21 @@ namespace FantasyClinaryArk
             return list;
         }
 
-        public static bool CanMake(int[] plan)
+        /// <summary>Whether the pantry and the day's cookware both allow the plan.</summary>
+        public static bool CanMake(int[] plan) => HasIngredients(plan) && FitsCookware(plan);
+
+        public static bool HasIngredients(int[] plan)
         {
             foreach (KeyValuePair<Pantry.Item, int> need in Needs(plan))
                 if (need.Value > Pantry.UsesLeft(need.Key))
+                    return false;
+            return true;
+        }
+
+        public static bool FitsCookware(int[] plan)
+        {
+            for (int s = 0; s < Stations.Length; s++)
+                if (Load(plan, s) > Limit(Stations[s]))
                     return false;
             return true;
         }
@@ -347,7 +585,7 @@ namespace FantasyClinaryArk
             foreach (Use use in menu.Uses)
             {
                 Pantry.Item item = Pantry.Find(use.Id);
-                cost += use.Amount * Pantry.AverageCost(item) / Pantry.UsesPer(item);
+                cost += use.Amount * Scale(menu, use.Id) * Pantry.AverageCost(item) / Pantry.UsesPer(item);
             }
 
             return cost;
@@ -369,7 +607,15 @@ namespace FantasyClinaryArk
                     return false;
                 }
 
-            if (!CanMake(plan))
+            for (int s = 0; s < Stations.Length; s++)
+                if (Load(plan, s) > Limit(Stations[s]))
+                {
+                    string tool = ToolName(Stations[s]);
+                    reason = $"{tool}{Josa(tool, "으로", "로")}는 하루 {Limit(Stations[s])}{Stations[s].Unit}까지만 만들 수 있어요.";
+                    return false;
+                }
+
+            if (!HasIngredients(plan))
             {
                 reason = "재료가 모자라요.";
                 return false;
@@ -379,7 +625,7 @@ namespace FantasyClinaryArk
             {
                 float cost = 0;
                 foreach (Use use in Menus[m].Uses)
-                    cost += Pantry.Consume(Pantry.Find(use.Id), use.Amount * plan[m]);
+                    cost += Pantry.Consume(Pantry.Find(use.Id), UsesFor(Menus[m], use, plan[m]));
                 PlayerPrefs.SetInt(MadePrefix + m, plan[m]);
                 PlayerPrefs.SetFloat(CostPrefix + m, cost);
             }
@@ -542,7 +788,7 @@ namespace FantasyClinaryArk
             string weather = outlook.Weather switch
             {
                 Weather.Rain => "비 오는 날엔 따뜻한 국물이랑 전이 잘 나가는군. ",
-                Weather.Cold => "추운 날엔 역시 국물이지. ",
+                Weather.Snow => "눈 오는 날엔 역시 뜨끈한 국물이지. ",
                 Weather.Clear => "날이 좋으니 거리에 사람이 많았어. ",
                 _ => ""
             };

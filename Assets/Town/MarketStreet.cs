@@ -357,9 +357,9 @@ namespace FantasyClinaryArk
             prompt.gameObject.SetActive(false);
             nearSpot = -2;
             chatIndex = 0;
-            bubble.text = shop.Greeting;
+            bubble.text = shop.Greeting + RegularHint();
             BuildRows();
-            Pick(Pantry.Find(shop.ItemIds[0]), true);
+            Pick(rowViews[0].Item, true);
             RefreshGold();
             Focus(rowViews[0].Button);
         }
@@ -413,7 +413,9 @@ namespace FantasyClinaryArk
             rowViews.Clear();
 
             // Rows keep the painted size: four fit the window, longer lists scroll.
-            int count = shop.ItemIds.Length;
+            // Regular-customer rewards only show once enough was spent here.
+            List<Pantry.Item> onSale = Pantry.OnSale(shop);
+            int count = onSale.Count;
             float left = layout.Items[0], top = layout.Items[1], right = layout.Items[2], bottom = layout.Items[3];
             rowPitch = (bottom - top + RowGap) / VisibleRows;
             float height = rowPitch - RowGap;
@@ -421,7 +423,7 @@ namespace FantasyClinaryArk
             Row previous = null;
             for (int i = 0; i < count; i++)
             {
-                Pantry.Item item = Pantry.Find(shop.ItemIds[i]);
+                Pantry.Item item = onSale[i];
                 float y0 = top + i * rowPitch, y1 = y0 + height;
                 var row = new Row { Item = item };
                 RectTransform rect = Place(rows, item.Name, left, y0, right, y1);
@@ -527,17 +529,45 @@ namespace FantasyClinaryArk
 
         private void SetQuantity(int value)
         {
-            quantity = Mathf.Clamp(value, 1, 99);
+            // Cookware and recipes are bought one at a time and only once.
+            quantity = Mathf.Clamp(value, 1, picked != null && picked.Once ? 1 : 99);
             quantityText.text = quantity.ToString();
             totalText.text = $"합계  {Pantry.PriceOf(picked) * quantity} G";
         }
 
         private void Buy()
         {
-            if (Pantry.TryBuy(picked, quantity, out string reason))
+            int before = Pantry.OnSale(shop).Count;
+            Pantry.Item bought = picked;
+            if (Pantry.TryBuy(bought, quantity, out string reason))
             {
-                bubble.text = $"{picked.Name} {quantity}개, 여기 있어! 고마워.";
+                if (bought.Recipe != null)
+                    bubble.text = $"{bought.Name}, 여기 있어! 가게 요리 수첩에 적어 두고 연구해 봐.";
+                else if (bought.Gives != null)
+                    bubble.text = $"{bought.Name}, 여기 있어! 쓰는 법이랑 레시피도 같이 넣어 줄게.";
+                else if (bought.Tool)
+                    bubble.text = $"{bought.Name}, 여기 있어! 아껴 써.";
+                else
+                    bubble.text = $"{bought.Name} {quantity}개, 여기 있어! 고마워.";
                 RefreshGold();
+
+                // Spending enough here opens a regular-customer reward: the merchant shows it right away.
+                if (Pantry.OnSale(shop).Count > before)
+                {
+                    foreach (Pantry.Item item in Pantry.OnSale(shop))
+                    {
+                        Pantry.Unlock unlock = Pantry.UnlockOf(item);
+                        if (unlock != null && unlock.Spend > Pantry.Spent(shop) - Pantry.PriceOf(bought) * quantity &&
+                            unlock.Line.Length > 0)
+                            bubble.text = unlock.Line;
+                    }
+
+                    BuildRows();
+                    Pick(bought, true);
+                    Row row = rowViews.Find(r => r.Item == bought);
+                    Focus(row != null ? row.Button : rowViews[0].Button);
+                }
+
                 return;
             }
 
@@ -555,6 +585,16 @@ namespace FantasyClinaryArk
         }
 
         private void RefreshGold() => gold.text = $"보유 {Pantry.Gold} G";
+
+        /// <summary>A second bubble line hinting at the shop's next regular-customer reward.</summary>
+        private string RegularHint()
+        {
+            Pantry.Unlock next = Pantry.NextUnlock(shop);
+            if (next == null)
+                return "";
+            int left = next.Spend - Pantry.Spent(shop);
+            return $"\n(단골 혜택까지 {left} G 더 사면 돼!)";
+        }
 
         private IEnumerator FlashGold()
         {
