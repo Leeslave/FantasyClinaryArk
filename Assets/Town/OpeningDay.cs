@@ -13,7 +13,7 @@ namespace FantasyClinaryArk
     /// The painted backgrounds come from Resources/Town; every label, plaque state and click area is UI on top,
     /// laid out in the art's own pixel space so it follows the 16:9 composition at any resolution.
     /// </summary>
-    public sealed class OpeningDay : MonoBehaviour
+    public sealed partial class OpeningDay : MonoBehaviour
     {
         public const string Day = "오픈 1일 전";
         private const string ReachedKey = "Story.OpeningEve";
@@ -61,6 +61,8 @@ namespace FantasyClinaryArk
         private Texture2D businessArt;
         private Button eveFinish;
         private Action<string, Action> dayCard;
+        private Action<string, Action> story;
+        private string storyNotice;
         private readonly List<Texture2D> textures = new List<Texture2D>();
 
         public static bool IsReached => PlayerPrefs.GetInt(ReachedKey, 0) == 1;
@@ -69,6 +71,7 @@ namespace FantasyClinaryArk
         public static void ResetProgress()
         {
             PlayerPrefs.DeleteKey(ReachedKey);
+            PlayerPrefs.DeleteKey(TutorialKey);
             Business.ResetAll();
             Pantry.ResetAll();
         }
@@ -79,17 +82,57 @@ namespace FantasyClinaryArk
             dayCard = showDayCard;
         }
 
+        /// <summary>Lets the shop play a story event (story id, on finished), drawn by the title screen.</summary>
+        public void UseStory(Action<string, Action> playStory)
+        {
+            story = playStory;
+        }
+
         /// <summary>Opens the shop before business on the day before opening.</summary>
         public void Open(Action returnToTitle)
         {
             exitToTitle = returnToTitle;
+            if (!IsReached)
+            {
+                // First arrival: the shop already has the first day's ingredients but the potatoes, and the
+                // tutorial walks Harts to the market for them.
+                Pantry.StockFirstDay();
+                TutorialStep = ExplainOpen;
+            }
+
             PlayerPrefs.SetInt(ReachedKey, 1);
             PlayerPrefs.Save();
             if (shop == null)
                 Build();
 
             gameObject.SetActive(true);
+            // A story cut short (quit mid-way) plays again before the shop.
+            if (Business.IsOpen && Business.PendingStory.Length > 0 && story != null)
+            {
+                PlayStory(Business.PendingStory, ShowShop);
+                return;
+            }
+
             ShowShop();
+        }
+
+        private void PlayStory(string id, Action finished)
+        {
+            if (story == null)
+            {
+                finished();
+                return;
+            }
+
+            // The story is drawn by the title screen (cutscenes and the kitchen); hide the shop until it is done.
+            gameObject.SetActive(false);
+            story(id, () =>
+            {
+                gameObject.SetActive(true);
+                if (id == Business.DunStory)
+                    storyNotice = "계란볶음밥이 메뉴에 올랐어요! 쌀은 잡화점, 달걀은 농작물 가게에서 팔아요.";
+                finished();
+            });
         }
 
         // ------------------------------------------------------------------ screens
@@ -136,6 +179,12 @@ namespace FantasyClinaryArk
             if (!shop.gameObject.activeSelf)
                 return;
             RefreshTask();
+            if (storyNotice != null)
+            {
+                ShowNotice(storyNotice);
+                storyNotice = null;
+            }
+
             if (!desk.IsShowing)
                 Focus(prepButton);
             desk.ShowOutlookIfNew();
@@ -222,6 +271,7 @@ namespace FantasyClinaryArk
 
         private void Update()
         {
+            UpdateGuide();
             Keyboard keyboard = Keyboard.current;
             Gamepad gamepad = Gamepad.current;
             bool back = (keyboard != null && keyboard.escapeKey.wasPressedThisFrame) ||
@@ -306,6 +356,7 @@ namespace FantasyClinaryArk
             prep = BuildPrep(root);
             market = BuildMarketStreet(root);
             desk = BuildDesk(root);
+            BuildGuide(root);
 
             RectTransform banner = Place(root, "Notice", 486, 24, 1186, 92);
             noticeGroup = banner.gameObject.AddComponent<CanvasGroup>();
@@ -393,6 +444,7 @@ namespace FantasyClinaryArk
             RectTransform rect = Place(root, "Business Desk", 0, 0, ArtWidth, ArtHeight);
             var businessDesk = rect.gameObject.AddComponent<BusinessDesk>();
             businessDesk.Setup(headingFont, bodyFont, DeskChanged, PlayDayCard);
+            businessDesk.UseStory(PlayStory);
             return businessDesk;
         }
 
@@ -495,6 +547,8 @@ namespace FantasyClinaryArk
         private sealed class MapPlace
         {
             public readonly Button Button;
+            /// <summary>The plaque currently shown, plain or marked: what a tutorial highlight frames.</summary>
+            public RectTransform Plaque => Button.targetGraphic.rectTransform;
             private readonly RawImage plain;
             private readonly RawImage marked;
 

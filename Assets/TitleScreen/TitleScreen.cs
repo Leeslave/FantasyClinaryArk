@@ -4,40 +4,38 @@ using UnityEngine.UI;
 
 namespace FantasyClinaryArk
 {
+    // Runs in the editor too, so the scene shows the title art without pressing Play (only the art is applied there).
+    [ExecuteAlways]
     public sealed class TitleScreen : MonoBehaviour
     {
-        private const string LastActionKey = "Title.LastAction";
         private const string VolumeKey = "Settings.MasterVolume";
         private const string IntroCutscene = "Intro";
         private const string FirstVisitCutscene = "AmyVisit";
+        private const string DunVisitCutscene = "DunVisit";
+        private const string DunTastingCutscene = "DunTasting";
         private const string RestaurantName = "하츠의 식당";
         // Amy visits three days before the restaurant opens.
         private const string FirstDay = "오픈 3일 전";
 
-        [System.Serializable]
-        private sealed class ActionLoop
+        // The title art is one still picture (1672 x 941) with the logo and menu labels laid over it.
+        private const float ArtWidth = 1672, ArtHeight = 941;
+        private const string ArtFolder = "Title/";
+        // Logo pieces: texture, left, top (art pixels, from the top left); each is drawn at its own size.
+        private static readonly (string Name, float X, float Y)[] Logo =
         {
-            public Texture2D atlas;
-            public Vector2Int grid;
-            public int frameCount;
-            public float framesPerSecond;
-
-            public Rect GetFrame(int frame)
-            {
-                float width = 1f / grid.x;
-                float height = 1f / grid.y;
-                // Sample inside each tile so bilinear filtering cannot pull in a neighboring frame.
-                float insetX = 0.5f / atlas.width;
-                float insetY = 0.5f / atlas.height;
-                return new Rect(frame % grid.x * width + insetX,
-                    1f - (frame / grid.x + 1) * height + insetY,
-                    width - 2f * insetX, height - 2f * insetY);
-            }
-        }
+            ("Title", 70, 131), ("Divider", 123, 238), ("Subtitle", 91, 279)
+        };
+        // Centre of each menu label in the art.
+        private static readonly Vector2 NewGameLabel = new Vector2(297, 417), ContinueLabel = new Vector2(298, 485.5f),
+            SettingsLabel = new Vector2(298.5f, 554), QuitLabel = new Vector2(300, 624.5f);
+        // A menu button is 332 x 73 art pixels; its label area starts 11.7% in, after the selection arrow.
+        private const float ButtonWidth = 332, ButtonHeight = 73, LabelStart = 0.117f, LabelBottom = 0.026f;
+        private static readonly Color DisabledLabel = new Color(0.64f, 0.58f, 0.6f, 1);
+        // The background is toned down a little so it is not too glaring; the logo and menu labels stay bright.
+        private static readonly Color BackgroundTint = new Color(0.84f, 0.82f, 0.84f, 1);
 
         [SerializeField] private RectTransform safeArea;
         [SerializeField] private RawImage cook;
-        [SerializeField] private ActionLoop[] actions;
         [SerializeField] private GameObject titlePanel;
         [SerializeField] private GameObject settingsPanel;
         [SerializeField] private GameObject introPanel;
@@ -51,42 +49,19 @@ namespace FantasyClinaryArk
         [SerializeField] private GameObject quit;
         [SerializeField] private Slider volume;
 
-        private static int sessionAction = -1;
         private Rect appliedSafeArea;
         private Vector2Int appliedScreenSize;
-        private ActionLoop currentAction;
-        private int frameIndex;
-        private float loopTime;
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetSession()
-        {
-            sessionAction = -1;
-        }
+        private RawImage continueLabel;
 
         private void Awake()
         {
-            if (sessionAction < 0)
+            ApplyTitleArt();
+            if (!Application.isPlaying)
             {
-                int lastAction = PlayerPrefs.GetInt(LastActionKey, -1);
-                if (lastAction >= 0 && lastAction < actions.Length && actions.Length > 1)
-                {
-                    sessionAction = Random.Range(0, actions.Length - 1);
-                    if (sessionAction >= lastAction)
-                        sessionAction++;
-                }
-                else
-                {
-                    sessionAction = Random.Range(0, actions.Length);
-                }
-
-                PlayerPrefs.SetInt(LastActionKey, sessionAction);
-                PlayerPrefs.Save();
+                RefreshContinue();
+                return;
             }
 
-            currentAction = actions[sessionAction];
-            cook.texture = currentAction.atlas;
-            cook.uvRect = currentAction.GetFrame(0);
             quit.SetActive(!Application.isMobilePlatform);
             RefreshContinue();
 
@@ -97,32 +72,121 @@ namespace FantasyClinaryArk
             potatoPancake.UseCutscenes(PlayStageCutscene, PlayStageDayCard);
             potatoPancake.UseOpeningDay(BeginOpeningEve);
             openingDay.UseDayCard(PlayStageDayCard);
+            openingDay.UseStory(PlayStory);
         }
 
         private void Start()
         {
+            if (!Application.isPlaying)
+                return;
             ApplySafeArea();
             Focus(newGame);
         }
 
         private void Update()
         {
-            ApplySafeArea();
-
-            if (titlePanel.activeSelf)
-                AdvanceCookAnimation();
+            if (Application.isPlaying)
+                ApplySafeArea();
         }
 
-        private void AdvanceCookAnimation()
+        /// <summary>
+        /// The still title picture: Harts pouring tea in the shop, the logo top left and the drawn menu labels.
+        /// The old moving cook, its counter overlay and the text logo are hidden.
+        /// It can run again on the same scene (editor, then Play): pieces made before are reused, not doubled.
+        /// </summary>
+        private void ApplyTitleArt()
         {
-            float loopDuration = currentAction.frameCount / currentAction.framesPerSecond;
-            loopTime = (loopTime + Time.unscaledDeltaTime) % loopDuration;
-            int nextFrame = Mathf.Min((int)(loopTime * currentAction.framesPerSecond), currentAction.frameCount - 1);
-            if (nextFrame == frameIndex)
+            if (titlePanel == null || cook == null)
                 return;
+            Transform panel = titlePanel.transform;
+            cook.gameObject.SetActive(false);
+            // The old text logo object is still named after the working title.
+            foreach (string old in new[] { "Counter Foreground", "Divider", "용사 식당" })
+            {
+                Transform part = panel.Find(old);
+                if (part != null)
+                    part.gameObject.SetActive(false);
+            }
 
-            frameIndex = nextFrame;
-            cook.uvRect = currentAction.GetFrame(frameIndex);
+            var background = Resources.Load<Texture2D>(ArtFolder + "Background");
+            Transform backdrop = panel.Find("Restaurant");
+            if (background != null && backdrop != null && backdrop.TryGetComponent(out RawImage picture))
+            {
+                picture.texture = background;
+                picture.color = BackgroundTint;
+            }
+
+            foreach ((string name, float x, float y) in Logo)
+            {
+                var texture = Resources.Load<Texture2D>(ArtFolder + name);
+                if (texture == null)
+                    continue;
+                // "Logo …" so the new divider is not mistaken for the old "Divider" above.
+                RectTransform rect = Child(panel, "Logo " + name);
+                // Above the backdrop, below the menu buttons.
+                rect.SetSiblingIndex(backdrop != null ? backdrop.GetSiblingIndex() + 1 : 0);
+                SetArtRect(rect, x, y, x + texture.width, y + texture.height);
+                AddPicture(rect, texture);
+            }
+
+            PlaceMenuButton(newGame, NewGameLabel, "NewGame");
+            continueLabel = PlaceMenuButton(continueGame, ContinueLabel, "Continue");
+            PlaceMenuButton(settings, SettingsLabel, "Settings");
+            if (quit.TryGetComponent(out Button quitButton))
+                PlaceMenuButton(quitButton, QuitLabel, "Quit");
+        }
+
+        /// <summary>Moves a menu button so its label sits on the art's label spot, and draws the label picture.</summary>
+        private static RawImage PlaceMenuButton(Button button, Vector2 labelCentre, string texture)
+        {
+            var label = Resources.Load<Texture2D>(ArtFolder + texture);
+            if (label == null)
+                return null;
+
+            float labelWidth = ButtonWidth * (1 - LabelStart), labelHeight = ButtonHeight * (1 - LabelBottom);
+            float left = labelCentre.x - ButtonWidth * LabelStart - labelWidth / 2;
+            float top = labelCentre.y - labelHeight / 2;
+            SetArtRect((RectTransform)button.transform, left, top, left + ButtonWidth, top + ButtonHeight);
+
+            Text text = button.GetComponentInChildren<Text>(true);
+            if (text == null)
+                return null;
+            text.enabled = false;
+
+            RectTransform rect = Child(text.transform, "Label Art");
+            rect.anchorMin = new Vector2(0.5f - label.width / labelWidth / 2, 0.5f - label.height / labelHeight / 2);
+            rect.anchorMax = new Vector2(0.5f + label.width / labelWidth / 2, 0.5f + label.height / labelHeight / 2);
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            return AddPicture(rect, label);
+        }
+
+        /// <summary>The named child of a parent, made if it is not there yet.</summary>
+        private static RectTransform Child(Transform parent, string name)
+        {
+            Transform found = parent.Find(name);
+            if (found != null)
+                return (RectTransform)found;
+            var rect = (RectTransform)new GameObject(name, typeof(RectTransform)).transform;
+            rect.gameObject.layer = parent.gameObject.layer;
+            rect.SetParent(parent, false);
+            return rect;
+        }
+
+        private static RawImage AddPicture(RectTransform rect, Texture texture)
+        {
+            if (!rect.TryGetComponent(out RawImage image))
+                image = rect.gameObject.AddComponent<RawImage>();
+            image.texture = texture;
+            image.raycastTarget = false;
+            return image;
+        }
+
+        /// <summary>Anchors a rect to an area of the art, given in art pixels from the top left.</summary>
+        private static void SetArtRect(RectTransform rect, float x0, float y0, float x1, float y1)
+        {
+            rect.anchorMin = new Vector2(x0 / ArtWidth, 1 - y1 / ArtHeight);
+            rect.anchorMax = new Vector2(x1 / ArtWidth, 1 - y0 / ArtHeight);
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
         }
 
         private void ApplySafeArea()
@@ -181,6 +245,25 @@ namespace FantasyClinaryArk
             });
         }
 
+        // 개업 3일차 마감: 던's visit, the 계란볶음밥 in the kitchen, then his tasting.
+        private void PlayStory(string story, System.Action finished)
+        {
+            if (story != Business.DunStory)
+            {
+                Business.FinishStory(story);
+                finished?.Invoke();
+                return;
+            }
+
+            PlayStageCutscene(DunVisitCutscene, () => potatoPancake.CookForStory(KitchenCourse.FriedRice, tier =>
+                PlayStageCutscene(DunTastingCutscene, () =>
+                {
+                    potatoPancake.gameObject.SetActive(false);
+                    Business.FinishStory(story);
+                    finished?.Invoke();
+                }), ReturnToTitle));
+        }
+
         // After the third recipe: a day card, then the shop on the day before opening.
         private void BeginOpeningEve()
         {
@@ -236,9 +319,12 @@ namespace FantasyClinaryArk
         {
             bool unlocked = potatoPancake.IsRecipeUnlocked;
             continueGame.interactable = unlocked;
-            continueGame.GetComponentInChildren<Text>(true).color = unlocked
-                ? new Color32(255, 232, 192, 255)
-                : new Color32(163, 138, 120, 255);
+            if (continueLabel != null)
+                continueLabel.color = unlocked ? Color.white : DisabledLabel;
+            else
+                continueGame.GetComponentInChildren<Text>(true).color = unlocked
+                    ? new Color32(255, 232, 192, 255)
+                    : new Color32(163, 138, 120, 255);
 
             Navigation newGameNavigation = newGame.navigation;
             newGameNavigation.selectOnDown = unlocked ? continueGame : settings;

@@ -27,12 +27,21 @@ namespace FantasyClinaryArk
             public readonly string Recipe;
             /// <summary>A tool that comes with a recipe: the menu key it puts on the research list.</summary>
             public readonly string Gives;
+            /// <summary>How many of a tool the shop can hold (화구, extra pans); other tools are bought once.</summary>
+            public readonly int Max;
+            /// <summary>For a tool bought several times: each one already bought adds this much to the price.</summary>
+            public readonly int Step;
+            /// <summary>The icon in Resources/Market/Icons, when it is not the item's own id.</summary>
+            public readonly string Icon;
 
             public bool Once => Tool || Recipe != null;
 
             public Item(string id, string name, int price, int need = 0, bool tool = false, string recipe = null,
-                string gives = null)
+                string gives = null, int max = 1, int step = 0, string icon = null)
             {
+                Max = max;
+                Step = step;
+                Icon = icon;
                 Id = id;
                 Name = name;
                 Price = price;
@@ -43,7 +52,10 @@ namespace FantasyClinaryArk
             }
         }
 
-        /// <summary>An item a shop only shows once Harts has spent this much there in total.</summary>
+        /// <summary>
+        /// An item a shop only shows once Harts has spent this much there in total. A tool bought several times
+        /// (화구) can have one per purchase: Nth says which purchase it opens.
+        /// </summary>
         internal sealed class Unlock
         {
             public readonly string ShopId;
@@ -51,13 +63,16 @@ namespace FantasyClinaryArk
             public readonly int Spend;
             /// <summary>What the merchant says when it shows up.</summary>
             public readonly string Line;
+            /// <summary>Which purchase of the item this opens: 1 = the item shows up at all.</summary>
+            public readonly int Nth;
 
-            public Unlock(string shopId, string itemId, int spend, string line)
+            public Unlock(string shopId, string itemId, int spend, string line, int nth = 1)
             {
                 ShopId = shopId;
                 ItemId = itemId;
                 Spend = spend;
                 Line = line;
+                Nth = nth;
             }
         }
 
@@ -93,25 +108,34 @@ namespace FantasyClinaryArk
             }
         }
 
-        // Icons live in Resources/Market/Icons/{Id}.png.
-        // The basic frying pan and basic pot come with the shop; the cookware stall sells the upgrades.
+        // Icons live in Resources/Market/Icons/{Id}.png (or {Icon}.png).
+        // The basic frying pan and basic pot come with the shop, on two of its burners; the cookware stall sells the
+        // upgrades. Pan upgrades (코팅, 큰) swap every pan in the shop. More burners (up to Business.MaxBurners) make
+        // room for more pans, and each pan adds a pan's worth of servings a day.
+        // 하츠의 식당 is a small shop that grows a little at a time, not one chasing a jackpot: a day's takings leave
+        // about 200-250 G, so each upgrade is a few days' saving and a new burner waits for the shop to grow.
         public static readonly Item[] Items =
         {
-            new("pan", "코팅 후라이팬", 240, tool: true),
-            new("pot", "큰 곰솥", 320, tool: true),
+            new("pan", "코팅 후라이팬", 600, tool: true),
+            new("big_pan", "큰 후라이팬", 700, tool: true, icon: "pan"),
+            new("burner", "화구 추가", 400, tool: true, max: Business.MaxBurners - Business.StartBurners, step: 200),
+            new("spare_pan", "후라이팬 추가", 120, tool: true, max: Business.MaxBurners - Business.StartBurners,
+                icon: "pan"),
+            new("pot", "큰 곰솥", 800, tool: true),
             new("board", "도마", 18, tool: true),
             new("ladle", "국자", 12, tool: true),
-            new("fryer", "튀김기", 280, tool: true),
-            new("sousvide", "수비드 기계", 450, tool: true, gives: Business.SousVideBeefKey),
+            new("fryer", "튀김기", 900, tool: true),
+            new("sousvide", "수비드 기계", 1500, tool: true, gives: Business.SousVideBeefKey),
 
             new("recipe_croquette", "감자 크로켓 레시피", 100, recipe: Business.CroquetteKey),
             new("recipe_clam", "바지락 우동 레시피", 80, recipe: Business.ClamUdonKey),
             new("recipe_chicken", "치킨 튀김 레시피", 120, recipe: Business.FriedChickenKey),
 
-            new("potato", "감자", 8, need: 2),
+            new("potato", "감자", 8, need: 8),
             new("onion", "양파", 6),
             new("scallion", "대파", 5, need: 1),
             new("carrot", "당근", 7),
+            new("egg", "달걀", 3),
 
             new("soy", "간장", 12),
             new("tsuyu", "쯔유", 9, need: 1),
@@ -120,6 +144,7 @@ namespace FantasyClinaryArk
             new("flour", "밀가루", 8),
             new("oil", "식용유", 10, need: 1),
             new("noodle", "우동면", 4, need: 2),
+            new("rice", "쌀", 16),
 
             new("mackerel", "고등어", 18),
             new("shrimp", "새우", 16),
@@ -135,17 +160,19 @@ namespace FantasyClinaryArk
         // Left to right along the market street. Window art: Resources/Market/Windows/{Id}.png.
         public static readonly Shop[] Shops =
         {
-            new("cookware", "요리 용품", new[] { "pan", "pot", "fryer", "sousvide", "board", "ladle" },
+            new("cookware", "요리 용품", new[] { "pan", "big_pan", "burner", "spare_pan", "pot", "fryer", "sousvide", "board", "ladle" },
                 "기본 팬이랑 냄비는 있다며? 장사가 붙으면 그때 바꿔도 늦지 않아.",
                 "코팅 팬은 기름을 조금만 둘러도 전이 안 들러붙어. 부침개 장사엔 이만한 게 없지.",
                 "큰 곰솥 하나면 국물을 한 번에 넉넉히 끓여 둘 수 있어. 손님 많은 날엔 든든할걸.",
-                "좋은 도구는 비싸도 오래 가. 한 번 사면 평생 쓰는 거야."),
-            new("produce", "농작물 가게", new[] { "potato", "onion", "scallion", "carrot", "recipe_croquette" },
+                "좋은 도구는 비싸도 오래 가. 한 번 사면 평생 쓰는 거야.",
+                "화구는 단골이 되면 하나씩 더 놓아 줄게. 가게가 크는 만큼 천천히 늘려 가자고.",
+                "화구가 늘면 그만큼 후라이팬을 더 올릴 수 있지. 다섯 개면 그 가게엔 꽉 찰 거야."),
+            new("produce", "농작물 가게", new[] { "potato", "onion", "scallion", "carrot", "egg", "recipe_croquette" },
                 "어서 와, 하츠!",
                 "내일 문 연다며? 감자전 할 거면 이쪽 감자로 가져가. 부쳐 놓으면 겉이 바삭해.",
                 "대파는 흰 부분이 굵은 걸 골라. 구우면 단맛이 올라와.",
                 "장사 잘되면 우리 감자 덕이라고 소문 좀 내 줘!"),
-            new("general", "잡화점", new[] { "soy", "tsuyu", "salt", "pepper", "flour", "oil", "noodle" },
+            new("general", "잡화점", new[] { "soy", "tsuyu", "salt", "pepper", "flour", "oil", "noodle", "rice" },
                 "이 간장, 향이 참 좋아.",
                 "우동 국물엔 쯔유가 제일 편하지. 물에 타기만 하면 되거든.",
                 "후추는 넉넉히 가져가. 우동엔 아끼면 안 돼.",
@@ -163,13 +190,20 @@ namespace FantasyClinaryArk
         };
 
         // Regular-customer rewards: total gold spent at a shop before the item shows up there.
-        // Cookware is bought only once, so its steps follow the tools: 240 G is either upgrade, 800 G is both plus
-        // the fryer. The seafood stall sells its recipe from the start, since no opening dish uses seafood.
+        // Most cookware is bought only once, so its steps follow the tools. 화구 come one at a time as the shop grows:
+        // the third after the first upgrade (600 G), the fourth after about two more, the fifth near the end.
+        // The seafood stall sells its recipe from the start, since no opening dish uses seafood.
         public static readonly Unlock[] Unlocks =
         {
-            new("cookware", "fryer", 240, "단골이니까 보여 주는 건데, 튀김기가 새로 들어왔어! 기름 온도를 알아서 맞춰 줘."),
-            new("cookware", "sousvide", 800,
+            new("cookware", "burner", 600,
+                "장사가 자리를 잡아 가네. 화구 하나 더 놓을 자리, 이제 봐 줄 수 있어.", 1),
+            new("cookware", "fryer", 1200, "단골이니까 보여 주는 건데, 튀김기가 새로 들어왔어! 기름 온도를 알아서 맞춰 줘."),
+            new("cookware", "burner", 1800,
+                "장사가 꾸준하네. 네 번째 화구도 놓아 줄게. 무리는 하지 말고.", 2),
+            new("cookware", "sousvide", 2800,
                 "이건 아무한테나 안 보여 줘. 수비드 기계라고, 고기를 물속에서 천천히 익히는 물건이야. 쓰는 법도 같이 줄게."),
+            new("cookware", "burner", 3500,
+                "이제 이 동네에선 제법 알아주는 식당이네. 마지막 다섯 번째 화구야. 이 이상은 가게에 자리가 없어.", 3),
             new("produce", "recipe_croquette", 250, "감자를 그렇게 많이 사 가더니! 감자 크로켓 만드는 법 적어 둔 게 있는데, 볼래?"),
             new("butcher", "recipe_chicken", 300, "단골 기념이다. 우리 집 치킨 튀김 비법, 하츠한테만 팔게."),
             new("seafood", "recipe_clam", 0, "")
@@ -192,7 +226,7 @@ namespace FantasyClinaryArk
         private static readonly Dictionary<string, int> Servings = new Dictionary<string, int>
         {
             { "salt", 30 }, { "oil", 15 }, { "scallion", 4 }, { "tsuyu", 6 }, { "pepper", 20 }, { "beef", 4 },
-            { "chicken", 2 }, { "mince", 4 }, { "flour", 10 }, { "clam", 3 }
+            { "chicken", 2 }, { "mince", 4 }, { "flour", 10 }, { "clam", 3 }, { "rice", 8 }, { "soy", 20 }
         };
 
         public static int Gold => PlayerPrefs.GetInt(GoldKey, StartingGold);
@@ -200,7 +234,12 @@ namespace FantasyClinaryArk
         public static int Count(Item item) => PlayerPrefs.GetInt(CountPrefix + item.Id, 0);
 
         /// <summary>Today's price: from the first business day on, town news moves some prices.</summary>
-        public static int PriceOf(Item item) => Business.IsOpen ? Business.PriceToday(item) : item.Price;
+        public static int PriceOf(Item item) => Business.IsOpen ? Business.PriceToday(item) : BasePrice(item);
+
+        /// <summary>The list price: a tool bought several times costs more with each one already in the shop.</summary>
+        public static int BasePrice(Item item) => item.Price + item.Step * Count(item);
+
+        public static string IconPath(Item item) => "Market/Icons/" + (item.Icon ?? item.Id);
 
         public static int UsesPer(Item item) => Servings.TryGetValue(item.Id, out int uses) ? uses : 1;
 
@@ -279,9 +318,27 @@ namespace FantasyClinaryArk
 
             if (Owned(item))
             {
-                reason = item.Recipe != null
-                    ? "그 레시피는 이미 사 갔잖아."
+                reason = item.Recipe != null ? "그 레시피는 이미 사 갔잖아."
+                    : item.Id == "burner" ? $"화구는 {Business.MaxBurners}개가 끝이야. 더 놓을 자리가 없어."
+                    : item.Id == "spare_pan" ? "후라이팬은 화구마다 하나씩, 이제 더 올릴 데가 없어."
                     : $"{item.Name}{Business.Josa(item.Name, "은", "는")} 이미 가게에 있잖아.";
+                return false;
+            }
+
+            // A pan needs a burner of its own.
+            if (item.Id == "spare_pan" && Business.FreeBurners() <= 0)
+            {
+                reason = "빈 화구가 없어. 「화구 추가」부터 해야 후라이팬을 더 올릴 수 있어.";
+                return false;
+            }
+
+            // A tool bought several times: the next one waits until Harts is a good enough regular here.
+            Unlock wait = Locked(item);
+            if (wait != null)
+            {
+                string what = item.Id == "burner" ? "화구" : item.Name;
+                reason = $"다음 {what}{Business.Josa(what, "은", "는")} 단골한테만 놓아 줘. 여기서 {wait.Spend} G어치 사면 돼. " +
+                         $"({wait.Spend - Spent(ShopOf(item))} G 남음)";
                 return false;
             }
 
@@ -320,7 +377,7 @@ namespace FantasyClinaryArk
         {
             if (item.Recipe != null)
                 return Business.IsKnown(item.Recipe);
-            return item.Tool && Count(item) > 0;
+            return item.Tool && Count(item) >= item.Max;
         }
 
         // ------------------------------------------------------------------ regular customer
@@ -336,12 +393,29 @@ namespace FantasyClinaryArk
             return null;
         }
 
-        public static Unlock UnlockOf(Item item)
+        /// <summary>What puts the item on the shelf at all (its first purchase), or null when it always is.</summary>
+        public static Unlock UnlockOf(Item item) => TierOf(item, 1);
+
+        /// <summary>The reward that opens the item's nth purchase, or null.</summary>
+        public static Unlock TierOf(Item item, int nth)
         {
             foreach (Unlock unlock in Unlocks)
-                if (unlock.ItemId == item.Id)
+                if (unlock.ItemId == item.Id && unlock.Nth == nth)
                     return unlock;
             return null;
+        }
+
+        /// <summary>
+        /// For a tool on the shelf that is bought several times: the reward its next purchase still waits for,
+        /// or null when it can be bought now.
+        /// </summary>
+        public static Unlock Locked(Item item)
+        {
+            if (Owned(item))
+                return null;
+            Unlock next = TierOf(item, Count(item) + 1);
+            Shop shop = ShopOf(item);
+            return next != null && shop != null && Spent(shop) < next.Spend ? next : null;
         }
 
         /// <summary>Whether a shop shows the item: always, or once enough was spent there.</summary>
@@ -372,6 +446,21 @@ namespace FantasyClinaryArk
                 if (unlock.ShopId == shop.Id && Spent(shop) < unlock.Spend && (next == null || unlock.Spend < next.Spend))
                     next = unlock;
             return next;
+        }
+
+        // The first day's ingredients the shop starts with: everything but the potatoes, which Harts buys at the
+        // market himself (the tutorial errand). Enough for a full first day with the basic pan and pot.
+        private static readonly (string id, int units)[] FirstDayStock =
+        {
+            ("scallion", 5), ("tsuyu", 4), ("salt", 1), ("pepper", 1), ("oil", 2), ("noodle", 20), ("beef", 3)
+        };
+
+        /// <summary>Puts the first day's ingredients (all but potatoes) in the pantry, free.</summary>
+        public static void StockFirstDay()
+        {
+            foreach ((string id, int units) in FirstDayStock)
+                PlayerPrefs.SetInt(CountPrefix + id, Count(Find(id)) + units);
+            PlayerPrefs.Save();
         }
 
         public static bool IsUnlocked(Dish dish) => PlayerPrefs.GetInt(dish.RecipeKey, 0) == 1;

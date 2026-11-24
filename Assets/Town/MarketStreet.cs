@@ -13,7 +13,7 @@ namespace FantasyClinaryArk
     /// nearest counter offers "E 구매하기". Every stall opens the same buy window with its own art and lines.
     /// Layout is in art pixels (1672 × 941 per screen, y down) so it follows the 16:9 composition.
     /// </summary>
-    public sealed class MarketStreet : MonoBehaviour
+    public sealed partial class MarketStreet : MonoBehaviour
     {
         private const float ViewWidth = 1672, ViewHeight = 941;
         private const float Scale = 1280f / ViewWidth;
@@ -50,6 +50,9 @@ namespace FantasyClinaryArk
         private const float RowGap = 8;
         private const int VisibleRows = 4;
         private static readonly Color ScrollTrackColor = new Color32(204, 174, 132, 255);
+        private static readonly Color Parchment = new Color32(246, 234, 208, 255);
+        private static readonly Color Leaf = new Color32(86, 110, 52, 255);
+        private static readonly Color LeafLight = new Color32(150, 170, 90, 255);
 
         /// <summary>Where each window's painted parts sit, in art pixels (x0, y0, x1, y1).</summary>
         private sealed class WindowLayout
@@ -113,6 +116,7 @@ namespace FantasyClinaryArk
         private RectTransform prompt;
         private Text promptLabel;
         private Text streetGold;
+        private Text plaqueDay;
         private float hartzX;
         private float cameraX;
         private float walkTime;
@@ -137,6 +141,10 @@ namespace FantasyClinaryArk
         private Button buyButton;
         private Button chatButton;
         private Button closeButton;
+        private Button regularButton;
+        private RectTransform regularPanel;
+        private RectTransform regularContent;
+        private Button regularClose;
         private readonly List<Row> rowViews = new List<Row>();
         private Pantry.Shop shop;
         private Pantry.Item picked;
@@ -177,6 +185,20 @@ namespace FantasyClinaryArk
             public void OnPointerClick(PointerEventData eventData) => Clicked?.Invoke(eventData);
         }
 
+        /// <summary>The shop whose buy window is open, or null on the street.</summary>
+        internal Pantry.Shop ShopInView => window != null && window.gameObject.activeSelf ? shop : null;
+
+        // For the tutorial: the item's row (null while it is scrolled out of view), the picked item and the buy controls.
+        internal RectTransform RowOf(string itemId)
+        {
+            Row row = rowViews.Find(r => r.Item != null && r.Item.Id == itemId);
+            return row != null && row.Button.gameObject.activeInHierarchy ? (RectTransform)row.Button.transform : null;
+        }
+
+        internal bool IsPicked(string itemId) => picked != null && picked.Id == itemId;
+        internal RectTransform[] BuyControls => new[]
+            { (RectTransform)minusButton.transform, (RectTransform)plusButton.transform, (RectTransform)buyButton.transform };
+
         public void Setup(Font heading, Font body)
         {
             headingFont = heading;
@@ -195,9 +217,14 @@ namespace FantasyClinaryArk
             cameraX = TargetCamera();
             nearSpot = -2;
             streetGold.text = $"보유 {Pantry.Gold} G";
+            plaqueDay.text = DayName();
+            inventory.gameObject.SetActive(false);
             EventSystem.current?.SetSelectedGameObject(null);
             Layout();
         }
+
+        /// <summary>The day on the market plaque: "오픈 1일 전" before the opening, then "개업 첫날", "영업 3일차" …</summary>
+        private static string DayName() => Business.IsOpen ? Business.DayTitle(Business.Day) : OpeningDay.Day;
 
         private void OnDestroy()
         {
@@ -213,6 +240,9 @@ namespace FantasyClinaryArk
 
         private void Update()
         {
+            if (UpdateInventory())
+                return;
+
             if (window.gameObject.activeSelf)
             {
                 UpdateWindow();
@@ -357,7 +387,8 @@ namespace FantasyClinaryArk
             prompt.gameObject.SetActive(false);
             nearSpot = -2;
             chatIndex = 0;
-            bubble.text = shop.Greeting + RegularHint();
+            bubble.text = shop.Greeting;
+            regularPanel.gameObject.SetActive(false);
             BuildRows();
             Pick(rowViews[0].Item, true);
             RefreshGold();
@@ -379,9 +410,16 @@ namespace FantasyClinaryArk
             if ((keyboard != null && keyboard.escapeKey.wasPressedThisFrame) ||
                 (gamepad != null && gamepad.buttonEast.wasPressedThisFrame))
             {
-                CloseShop();
+                // Back closes the rewards panel first, then the shop.
+                if (regularPanel.gameObject.activeSelf)
+                    HideRegular();
+                else
+                    CloseShop();
                 return;
             }
+
+            if (regularPanel.gameObject.activeSelf)
+                return;
 
             // Left and right change the amount while an item row has focus.
             GameObject selected = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
@@ -434,7 +472,7 @@ namespace FantasyClinaryArk
                 rect.gameObject.AddComponent<SelectRelay>().Selected = () => Pick(item, false);
                 row.Button.onClick.AddListener(() => Pick(item, false));
 
-                Texture2D icon = Load("Market/Icons/" + item.Id);
+                Texture2D icon = Load(Pantry.IconPath(item));
                 if (icon != null)
                 {
                     float iw = icon.width * WindowArtScale, ih = icon.height * WindowArtScale;
@@ -447,8 +485,14 @@ namespace FantasyClinaryArk
                 }
 
                 AddText(rows, item.Name, left + 176, y0, right - 240, y1, headingFont, 38, Ink);
-                AddText(rows, $"{Pantry.PriceOf(item)} G", right - 240, y0, right - 66, y1, headingFont, 38, Ink,
-                    TextAnchor.MiddleRight);
+                // A tool whose next one waits for more spending here shows what it waits for instead of a price.
+                Pantry.Unlock wait = Pantry.Locked(item);
+                if (wait != null)
+                    AddText(rows, $"단골 {wait.Spend} G", right - 260, y0, right - 66, y1, headingFont, 28, InkSoft,
+                        TextAnchor.MiddleRight);
+                else
+                    AddText(rows, $"{Pantry.PriceOf(item)} G", right - 240, y0, right - 66, y1, headingFont, 38, Ink,
+                        TextAnchor.MiddleRight);
 
                 if (previous != null)
                     Link(previous.Button, row.Button);
@@ -457,6 +501,8 @@ namespace FantasyClinaryArk
             }
 
             Link(previous.Button, buyButton);
+            if (regularButton.gameObject.activeSelf)
+                Link(regularButton, rowViews[0].Button);
             Navigation buy = buyButton.navigation;
             buy.mode = Navigation.Mode.Explicit;
             buy.selectOnRight = chatButton;
@@ -525,6 +571,10 @@ namespace FantasyClinaryArk
             }
 
             SetQuantity(1);
+            // At the cookware stall the merchant says what a tool does and how the kitchen stands.
+            string pitch = force ? null : Business.ToolPitch(item);
+            if (pitch != null)
+                bubble.text = pitch;
         }
 
         private void SetQuantity(int value)
@@ -532,12 +582,13 @@ namespace FantasyClinaryArk
             // Cookware and recipes are bought one at a time and only once.
             quantity = Mathf.Clamp(value, 1, picked != null && picked.Once ? 1 : 99);
             quantityText.text = quantity.ToString();
-            totalText.text = $"합계  {Pantry.PriceOf(picked) * quantity} G";
+            Pantry.Unlock wait = picked != null ? Pantry.Locked(picked) : null;
+            totalText.text = wait != null ? $"단골 {wait.Spend} G부터" : $"합계  {Pantry.PriceOf(picked) * quantity} G";
         }
 
         private void Buy()
         {
-            int before = Pantry.OnSale(shop).Count;
+            int spentBefore = Pantry.Spent(shop);
             Pantry.Item bought = picked;
             if (Pantry.TryBuy(bought, quantity, out string reason))
             {
@@ -545,6 +596,10 @@ namespace FantasyClinaryArk
                     bubble.text = $"{bought.Name}, 여기 있어! 가게 요리 수첩에 적어 두고 연구해 봐.";
                 else if (bought.Gives != null)
                     bubble.text = $"{bought.Name}, 여기 있어! 쓰는 법이랑 레시피도 같이 넣어 줄게.";
+                else if (bought.Id == "burner")
+                    bubble.text = $"화구 하나 더 놓았어! 이제 화구 {Business.Burners()}개, 빈 화구에 후라이팬을 올려 봐.";
+                else if (bought.Id == "spare_pan")
+                    bubble.text = $"후라이팬 하나 더! 이제 {Business.PanCount()}개라 하루 {Business.PanLimit()}회분까지 부칠 수 있어.";
                 else if (bought.Tool)
                     bubble.text = $"{bought.Name}, 여기 있어! 아껴 써.";
                 else
@@ -552,16 +607,26 @@ namespace FantasyClinaryArk
                 RefreshGold();
 
                 // Spending enough here opens a regular-customer reward: the merchant shows it right away.
-                if (Pantry.OnSale(shop).Count > before)
+                if (bought.Step > 0)
                 {
-                    foreach (Pantry.Item item in Pantry.OnSale(shop))
+                    BuildRows();
+                    Pick(bought, true);
+                    Row same = rowViews.Find(r => r.Item == bought);
+                    Focus(same != null ? same.Button : rowViews[0].Button);
+                }
+
+                // Rewards this purchase reached: a new item on the shelf, or the next 화구.
+                bool reached = false;
+                foreach (Pantry.Unlock unlock in Rewards(shop))
+                    if (unlock.Spend > spentBefore && unlock.Spend <= Pantry.Spent(shop))
                     {
-                        Pantry.Unlock unlock = Pantry.UnlockOf(item);
-                        if (unlock != null && unlock.Spend > Pantry.Spent(shop) - Pantry.PriceOf(bought) * quantity &&
-                            unlock.Line.Length > 0)
+                        reached = true;
+                        if (unlock.Line.Length > 0)
                             bubble.text = unlock.Line;
                     }
 
+                if (reached)
+                {
                     BuildRows();
                     Pick(bought, true);
                     Row row = rowViews.Find(r => r.Item == bought);
@@ -586,14 +651,149 @@ namespace FantasyClinaryArk
 
         private void RefreshGold() => gold.text = $"보유 {Pantry.Gold} G";
 
-        /// <summary>A second bubble line hinting at the shop's next regular-customer reward.</summary>
-        private string RegularHint()
+        // ------------------------------------------------------------------ regular-customer rewards
+
+        /// <summary>The shop's rewards that need spending, cheapest first.</summary>
+        private static List<Pantry.Unlock> Rewards(Pantry.Shop target)
         {
-            Pantry.Unlock next = Pantry.NextUnlock(shop);
-            if (next == null)
-                return "";
-            int left = next.Spend - Pantry.Spent(shop);
-            return $"\n(단골 혜택까지 {left} G 더 사면 돼!)";
+            var list = new List<Pantry.Unlock>();
+            foreach (Pantry.Unlock unlock in Pantry.Unlocks)
+                if (unlock.ShopId == target.Id && unlock.Spend > 0)
+                    list.Add(unlock);
+            list.Sort((a, b) => a.Spend.CompareTo(b.Spend));
+            return list;
+        }
+
+        private void ShowRegular()
+        {
+            RefreshRegular();
+            regularPanel.gameObject.SetActive(true);
+            regularPanel.SetAsLastSibling();
+            Focus(regularClose);
+        }
+
+        private void HideRegular()
+        {
+            regularPanel.gameObject.SetActive(false);
+            Focus(regularButton.gameObject.activeSelf ? regularButton : (Selectable)buyButton);
+        }
+
+        /// <summary>
+        /// Total spent here on a gauge with a marker per reward, and the rewards below it: on sale, bought, or
+        /// how much more to spend.
+        /// </summary>
+        private void RefreshRegular()
+        {
+            for (int i = regularContent.childCount - 1; i >= 0; i--)
+                Destroy(regularContent.GetChild(i).gameObject);
+
+            List<Pantry.Unlock> rewards = Rewards(shop);
+            int spent = Pantry.Spent(shop);
+            int max = rewards.Count > 0 ? rewards[rewards.Count - 1].Spend : 1;
+
+            AddText(regularContent, $"{shop.Name} 단골 혜택", 380, 92, 1290, 148, headingFont, 42, Ink,
+                TextAnchor.MiddleCenter);
+
+            // Total so far, then the gauge.
+            AddText(regularContent, "지금까지 이 가게에서 산 금액", 400, 166, 900, 206, bodyFont, 26, InkSoft);
+            AddText(regularContent, $"{spent} G", 900, 158, 1270, 214, headingFont, 44, Ink, TextAnchor.MiddleRight);
+
+            const float BarLeft = 420, BarRight = 1250, BarTop = 276, BarBottom = 300;
+            RectTransform track = Place(regularContent, "Gauge", BarLeft, BarTop, BarRight, BarBottom);
+            Fill(track, WoodEdge);
+            Image back = Inset(track, 3, ScrollTrackColor);
+            float k = Mathf.Clamp01(spent / (float)max);
+            if (k > 0)
+            {
+                RectTransform bar = Stretch(back.rectTransform);
+                bar.anchorMax = new Vector2(k, 1);
+                Fill(bar, Leaf);
+            }
+
+            // The start and a marker per reward along the gauge.
+            AddText(regularContent, "0 G", BarLeft - 40, BarBottom + 8, BarLeft + 40, BarBottom + 40, bodyFont, 20,
+                InkSoft, TextAnchor.MiddleCenter);
+            foreach (Pantry.Unlock reward in rewards)
+            {
+                float x = Mathf.Lerp(BarLeft, BarRight, reward.Spend / (float)max);
+                bool reached = spent >= reward.Spend;
+                RectTransform mark = Place(regularContent, "Marker", x - 15, (BarTop + BarBottom) * 0.5f - 15, x + 15,
+                    (BarTop + BarBottom) * 0.5f + 15);
+                mark.localRotation = Quaternion.Euler(0, 0, 45);
+                Fill(mark, WoodDark);
+                Inset(mark, 3, reached ? LeafLight : Parchment);
+                AddText(regularContent, $"{reward.Spend} G", x - 70, BarTop - 44, x + 70, BarTop - 12, headingFont, 24,
+                    reached ? Leaf : InkSoft, TextAnchor.MiddleCenter);
+            }
+
+            // Rewards, one row each; a longer list (the cookware stall's 화구) packs the rows closer.
+            const float RowsTop = 356, RowsBottom = 800;
+            float pitch = Mathf.Min(104, (RowsBottom - RowsTop) / Mathf.Max(1, rewards.Count));
+            float h = pitch - 10;
+            float y = RowsTop;
+            foreach (Pantry.Unlock reward in rewards)
+            {
+                Pantry.Item item = Pantry.Find(reward.ItemId);
+                bool reached = spent >= reward.Spend;
+                // A tool bought several times has a reward per purchase.
+                bool tiered = item.Max > 1;
+                RectTransform row = Place(regularContent, "Reward", 400, y, 1270, y + h);
+                Fill(row, reached ? new Color32(226, 226, 170, 255) : RowFill);
+                Texture2D icon = Load(Pantry.IconPath(item));
+                float side = h - 18;
+                if (icon != null)
+                {
+                    RawImage image = Place(regularContent, "Icon", 414, y + 9, 414 + side, y + 9 + side).gameObject
+                        .AddComponent<RawImage>();
+                    image.texture = icon;
+                    image.raycastTarget = false;
+                }
+                else
+                {
+                    // No icon yet: a small sealed box keeps the row's rhythm.
+                    RectTransform box = Place(regularContent, "Icon", 422, y + 17, 406 + side, y + 1 + side);
+                    Fill(box, WoodEdge);
+                    Inset(box, 3, Parchment);
+                    AddText(box, "?", 0, 0, ViewWidth, ViewHeight, headingFont, 30, InkSoft,
+                        TextAnchor.MiddleCenter);
+                }
+
+                string kind = item.Recipe != null ? "레시피" : item.Gives != null ? "조리도구 · 레시피 포함" : "조리도구";
+                string name = tiered && item.Id == "burner"
+                    ? $"{item.Name} · {Business.StartBurners + reward.Nth}번째 화구"
+                    : item.Name;
+                string when = tiered && reward.Nth > 1 ? "설치 가능" : "진열";
+                float split = y + h * 0.54f;
+                AddText(regularContent, name, 504, y + 4, 960, split, headingFont, h < 90 ? 28 : 32, Ink);
+                AddText(regularContent, $"{kind} · {reward.Spend} G 달성 시 {when}", 504, split, 960, y + h - 4, bodyFont,
+                    h < 90 ? 19 : 21, InkSoft);
+
+                string state;
+                Color color;
+                if (tiered ? Pantry.Count(item) >= reward.Nth : Pantry.Owned(item))
+                {
+                    state = "구매 완료";
+                    color = InkSoft;
+                }
+                else if (reached)
+                {
+                    // The list price of that purchase (each 화구 costs more than the one before).
+                    int price = tiered ? item.Price + item.Step * (reward.Nth - 1) : Pantry.PriceOf(item);
+                    state = $"판매 중 · {price} G";
+                    color = Leaf;
+                }
+                else
+                {
+                    state = $"{reward.Spend - spent} G 남음";
+                    color = Alert;
+                }
+
+                AddText(regularContent, state, 960, y + 4, 1252, y + h - 4, headingFont, 28, color, TextAnchor.MiddleRight);
+                y += pitch;
+            }
+
+            AddText(regularContent, "이 가게에서 산 금액이 쌓이면, 상인이 특별한 물건을 진열대에 올려 줘요.", 400, 818, 1060, 858,
+                bodyFont, 21, InkSoft);
         }
 
         private IEnumerator FlashGold()
@@ -616,6 +816,7 @@ namespace FantasyClinaryArk
             root.gameObject.AddComponent<RectMask2D>();
             BuildStreet(root);
             BuildWindow(root);
+            BuildInventory(root);
         }
 
         private void BuildStreet(RectTransform root)
@@ -666,13 +867,29 @@ namespace FantasyClinaryArk
             });
             prompt.gameObject.SetActive(false);
 
-            // The "시장 / 오픈 1일 전" plaque is painted into the panorama and scrolls with it.
+            // The plaque at the top left is painted into the panorama (its lettering erased) and scrolls with it;
+            // its two lines are written here, so the day is always today's.
+            PlaqueText("시장", 58, 114, 50);
+            plaqueDay = PlaqueText("", 118, 182, 50);
+
             // The purse stays fixed in the corner.
             RectTransform purse = Place(street, "Purse", 1420, 28, 1648, 84);
             Fill(purse, WoodEdge);
             Image purseFace = Inset(purse, 3, WoodDark);
             streetGold = AddText(Stretch(purseFace.rectTransform), "", headingFont, Px(28), Cream,
                 TextAnchor.MiddleCenter);
+        }
+
+        /// <summary>A line on the market plaque, between panorama rows y0 and y1, in the plaque's cream lettering.</summary>
+        private Text PlaqueText(string value, float y0, float y1, int size)
+        {
+            const float Left = 196, Right = 492;
+            RectTransform rect = Place(content, "Plaque Text", Art(Left), Art(y0), Art(Right), Art(y1), StreetWidth);
+            Text text = AddText(rect, value, headingFont, Px(size * Zoom), Cream, TextAnchor.MiddleCenter);
+            var shadow = text.gameObject.AddComponent<Shadow>();
+            shadow.effectColor = new Color32(36, 20, 12, 200);
+            shadow.effectDistance = new Vector2(1.5f, -1.5f);
+            return text;
         }
 
         private void BuildWindow(RectTransform root)
@@ -711,6 +928,42 @@ namespace FantasyClinaryArk
             closeButton.onClick.AddListener(CloseShop);
             minusButton.navigation = new Navigation { mode = Navigation.Mode.None };
             plusButton.navigation = new Navigation { mode = Navigation.Mode.None };
+
+            // A small wooden tag beside the purse opens the regular-customer rewards.
+            RectTransform tag = Place(window, "Regular", 660, 210, 790, 258);
+            Image tagEdge = Fill(tag, WoodEdge);
+            tagEdge.raycastTarget = true;
+            Image tagFace = Inset(tag, 3, WoodDark);
+            AddText(Stretch(tagFace.rectTransform), "★ 단골 혜택", headingFont, Px(22), Cream, TextAnchor.MiddleCenter);
+            regularButton = tag.gameObject.AddComponent<Button>();
+            regularButton.targetGraphic = tagEdge;
+            ColorBlock tagColors = regularButton.colors;
+            tagColors.highlightedColor = new Color(1, 0.92f, 0.75f);
+            tagColors.selectedColor = new Color(1, 0.92f, 0.75f);
+            tagColors.pressedColor = new Color(0.8f, 0.8f, 0.8f);
+            regularButton.colors = tagColors;
+            regularButton.onClick.AddListener(ShowRegular);
+
+            // The rewards panel sits over the whole window and blocks it while open.
+            regularPanel = Place(window, "Regular Rewards", 0, 0, ViewWidth, ViewHeight);
+            Fill(regularPanel, new Color(0.06f, 0.03f, 0.02f, 0.55f)).raycastTarget = true;
+            RectTransform sheet = Place(regularPanel, "Sheet", 356, 70, 1316, 880);
+            Fill(sheet, WoodDark);
+            Image sheetEdge = Inset(sheet, 4, WoodEdge);
+            Inset(sheetEdge.rectTransform, 6, Parchment);
+            regularContent = Place(regularPanel, "Content", 0, 0, ViewWidth, ViewHeight);
+            RectTransform closeTag = Place(regularPanel, "Close", 1104, 810, 1284, 866);
+            Image closeEdge = Fill(closeTag, WoodEdge);
+            closeEdge.raycastTarget = true;
+            Image closeFace = Inset(closeTag, 3, WoodDark);
+            AddText(Stretch(closeFace.rectTransform), "닫기", headingFont, Px(28), Cream, TextAnchor.MiddleCenter);
+            regularClose = closeTag.gameObject.AddComponent<Button>();
+            regularClose.targetGraphic = closeEdge;
+            regularClose.colors = tagColors;
+            regularClose.navigation = new Navigation { mode = Navigation.Mode.None };
+            regularClose.onClick.AddListener(HideRegular);
+            regularPanel.gameObject.SetActive(false);
+
             window.gameObject.SetActive(false);
         }
 
@@ -729,6 +982,12 @@ namespace FantasyClinaryArk
             SetRect((RectTransform)buyButton.transform, layout.Buy);
             SetRect((RectTransform)chatButton.transform, layout.Chat);
             SetRect((RectTransform)closeButton.transform, layout.Close);
+
+            // The rewards tag sits just right of the purse; shops without rewards don't show it.
+            float[] purse = layout.Gold;
+            SetRect((RectTransform)regularButton.transform,
+                new[] { purse[2] + 12, purse[1] + 2, purse[2] + 142, purse[3] - 2 });
+            regularButton.gameObject.SetActive(Rewards(shop).Count > 0);
         }
 
         // ------------------------------------------------------------------ helpers

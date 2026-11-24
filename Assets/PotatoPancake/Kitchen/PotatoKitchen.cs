@@ -12,7 +12,8 @@ namespace FantasyClinaryArk
     /// Gesture minigames drawn as 320 × 180 pixel art,
     /// with the step card, grading stamp and result screen built in uGUI on the 1280 × 720 composition.
     /// </summary>
-    internal enum KitchenCourse { Potato, Udon, BeefUdon }
+    /// <summary><see cref="Custom"/> is a course built from recipe data (the 레시피 연구소 minigames).</summary>
+    internal enum KitchenCourse { Potato, Udon, BeefUdon, FriedRice, Custom }
 
     public sealed class PotatoKitchen : MonoBehaviour
     {
@@ -21,10 +22,10 @@ namespace FantasyClinaryArk
         /// <summary>A skipped step counts as 좋아요, so skipping never spoils the dish or the story.</summary>
         private const int SkipScore = 70;
 
-        private enum Demo { Down, UpDown, Hold, Right, Circle, Scrub, Up, Tap, Left }
+        internal enum Demo { Down, UpDown, Hold, Right, Circle, Scrub, Up, Tap, Left }
         private enum Mode { Idle, Intro, Ready, Play, Graded, Result }
 
-        private sealed class StepDef
+        internal sealed class StepDef
         {
             public string Name, Desc, Hint, Clue;
             public int Time;
@@ -32,6 +33,21 @@ namespace FantasyClinaryArk
             public Demo Demo;
             public Func<KitchenContext, CookingGame> Make;
         }
+
+        /// <summary>A course made outside the kitchen (from recipe data): its steps, labels and finished dish.</summary>
+        internal sealed class CustomCourse
+        {
+            public string Dish, Stage, Guest = "손님", FinishLabel = "완성된 요리 보기", Measure, GoodLine, BadLine;
+            public StepDef[] Steps;
+            /// <summary>Clears the course's own shared state before a (re)try.</summary>
+            public Action Reset;
+            /// <summary>Draws the finished dish on the result screen (art is 320 × 180, dish centred near 112, 92).</summary>
+            public Action<PixelCanvas, KitchenContext> DrawResult;
+        }
+
+        /// <summary>The story course's steps (the recipe lab lists them for 감자전 and 우동).</summary>
+        internal static StepDef[] StorySteps(KitchenCourse course) => course == KitchenCourse.FriedRice ? FriedRiceSteps
+            : course == KitchenCourse.BeefUdon ? BeefUdonSteps : course == KitchenCourse.Udon ? UdonSteps : PotatoSteps;
 
         private static readonly StepDef[] PotatoSteps =
         {
@@ -131,6 +147,35 @@ namespace FantasyClinaryArk
             }
         };
 
+        // 개업 3일차 마감: 던에게 야영지에서 해 주던 계란볶음밥.
+        private static readonly StepDef[] FriedRiceSteps =
+        {
+            new StepDef
+            {
+                Name = "대파 송송 썰기", Time = 15, Demo = Demo.Tap, Make = k => new ChopScallionGame(k),
+                Desc = "대파 반 대를 잘게 송송 썰어요. 도마를 톡톡 눌러 열두 번 썰면 돼요.",
+                Hint = "도마를 톡톡 누르기", Clue = "에이미는 파기름 냄새에 자다 깼다고 했다."
+            },
+            new StepDef
+            {
+                Name = "파기름 내기", Time = 22, Stove = true, Demo = Demo.Hold, Make = k => new ScallionOilGame(k),
+                Desc = "기름병을 꾹 눌러 1~2큰술(15~30ml) 두르고 떼요. 대파가 노릇해지고 고소한 향이 올라오면 팬을 눌러요.",
+                Hint = "꾹 눌러 붓기 → 노릇할 때 팬 누르기", Clue = "야영지의 작은 팬에서 대파가 먼저 지글거렸다."
+            },
+            new StepDef
+            {
+                Name = "달걀 풀고 밥 볶기", Time = 28, Stove = true, Demo = Demo.Circle, Make = k => new EggRiceGame(k),
+                Desc = "달걀 두 개를 눌러 깨 넣어요. 반쯤 익었을 때 밥그릇을 눌러 밥을 넣고, 뒤집개로 빙글빙글 네 바퀴 볶아요.",
+                Hint = "달걀 톡 → 반숙일 때 밥 → 빙글빙글", Clue = "달걀이 다 익기 전에 밥이 들어가야 알알이 고슬고슬해진다."
+            },
+            new StepDef
+            {
+                Name = "팬 한쪽에 간장 두르기", Time = 20, Stove = true, Demo = Demo.Left, Make = k => new SoyEdgeGame(k),
+                Desc = "밥을 왼쪽으로 밀어 자리를 비우고, 빈 팬에 간장병을 꾹 눌러 1큰술(15ml)쯤 둘러요. 치익 소리가 나면 손을 떼요.",
+                Hint = "밥을 왼쪽으로 밀기 → 빈 자리에 간장", Clue = "던은 간장을 팬 한쪽에 부었고, 치익 소리가 났다고 기억한다."
+            }
+        };
+
         private static readonly string[] Dishes = { "산골 마을의 황금 감자전", "노릇노릇 감자전", "소박한 감자전", "새카만 감자전" };
 
         private static readonly string[] HartzVerdict =
@@ -170,10 +215,14 @@ namespace FantasyClinaryArk
         private int[] scores;
         private bool[] skipped;
         private KitchenCourse course;
-        private bool isUdon => course != KitchenCourse.Potato;
+        private CustomCourse custom;
+        private bool isCustom => course == KitchenCourse.Custom && custom != null;
+        private bool isUdon => course == KitchenCourse.Udon || course == KitchenCourse.BeefUdon;
         private bool isBeef => course == KitchenCourse.BeefUdon;
-        // Both udon stages are cooked for Wilter; the potato pancake is for Amy.
-        private string guest => isUdon ? "윌터" : "에이미";
+        private bool isRice => course == KitchenCourse.FriedRice;
+        private string DishName => isCustom ? custom.Dish : isRice ? "계란볶음밥" : isBeef ? "소고기 우동" : isUdon ? "우동" : "산골 마을의 황금 감자전";
+        // Both udon stages are cooked for Wilter, the fried rice for Dun; the potato pancake is for Amy.
+        private string guest => isCustom ? custom.Guest : isRice ? "던" : isUdon ? "윌터" : "에이미";
         private readonly List<(float at, Sfx sfx)> queued = new List<(float, Sfx)>();
         private readonly List<UnityEngine.Object> sceneAssets = new List<UnityEngine.Object>();
 
@@ -258,7 +307,24 @@ namespace FantasyClinaryArk
             served = onServed;
             exit = onExit;
             this.course = course;
-            steps = course == KitchenCourse.BeefUdon ? BeefUdonSteps : course == KitchenCourse.Udon ? UdonSteps : PotatoSteps;
+            steps = course == KitchenCourse.FriedRice ? FriedRiceSteps : course == KitchenCourse.BeefUdon ? BeefUdonSteps
+                : course == KitchenCourse.Udon ? UdonSteps : PotatoSteps;
+            scores = new int[steps.Length];
+            skipped = new bool[steps.Length];
+            queued.Clear();
+            k.PointerDown = false;
+            k.Hovering = false;
+            Retry();
+        }
+
+        /// <summary>Starts a course built from recipe data instead of one of the story courses.</summary>
+        internal void Begin(Action<int> onServed, UnityAction onExit, CustomCourse recipeCourse)
+        {
+            custom = recipeCourse;
+            served = onServed;
+            exit = onExit;
+            course = KitchenCourse.Custom;
+            steps = recipeCourse.Steps;
             scores = new int[steps.Length];
             skipped = new bool[steps.Length];
             queued.Clear();
@@ -364,6 +430,9 @@ namespace FantasyClinaryArk
             k.FinalPancake = null;
             k.Amounts = new Batch();
             k.Udon = new UdonBatch();
+            k.Rice = new RiceBatch();
+            if (isCustom)
+                custom.Reset?.Invoke();
             GoIntro(0);
         }
 
@@ -380,6 +449,26 @@ namespace FantasyClinaryArk
 
             restaurantImage.enabled = show && restaurantImage.texture != null;
             restaurantDim.enabled = show;
+        }
+
+        // ================================================================== autopilot (recipe lab demo recordings)
+        internal string PilotMode => mode.ToString();
+        internal float PilotTime => st;
+        internal StepDef PilotStep => def;
+        internal CookingGame PilotGame => game;
+        internal void PilotStart()
+        {
+            if (mode == Mode.Intro)
+                StartPlay();
+        }
+
+        internal void PilotDown(Vector2 p) => PointerDown(p);
+        internal void PilotUp(Vector2 p) => PointerUp(p);
+        internal void PilotSubmit() => SubmitKey();
+        internal void PilotServe()
+        {
+            if (mode == Mode.Result)
+                served?.Invoke(tier);
         }
 
         // ================================================================== input
@@ -502,7 +591,11 @@ namespace FantasyClinaryArk
             if (mode == Mode.Result)
             {
                 art.Clear(None);
-                if (isUdon)
+                if (isCustom)
+                    custom.DrawResult?.Invoke(art, k);
+                else if (isRice)
+                    FriedRiceArt.Plate(art, 112, 92, k.Rice);
+                else if (isUdon)
                     UdonArt.Bowl(art, 112, 92, k.Udon.Pepper, k.Udon.Beef, k.Udon.BeefDone);
                 else
                 {
@@ -681,8 +774,8 @@ namespace FantasyClinaryArk
         {
             Panel(ui, 20, 14, 360, 74, Edge, PanelFill);
             Panel(ui, 36, 30, 58, 42, Edge, Crimson, false);
-            TextMid(ui, isBeef ? "1-3" : isUdon ? "1-2" : "1-1", 65, 52, 19, true, Gold, TextAnchor.MiddleCenter);
-            Txt(ui, isBeef ? "소고기 우동" : isUdon ? "우동" : "산골 마을의 황금 감자전", 110, 48, 19, true, Cream);
+            TextMid(ui, isCustom ? custom.Stage : isRice ? "2-1" : isBeef ? "1-3" : isUdon ? "1-2" : "1-1", 65, 52, 19, true, Gold, TextAnchor.MiddleCenter);
+            Txt(ui, DishName, 110, 48, 19, true, Cream);
             Txt(ui, $"STEP {step + 1} · {def.Name}", 110, 72, 14, false, Gold);
 
             for (int i = 0; i < steps.Length; i++)
@@ -750,7 +843,7 @@ namespace FantasyClinaryArk
             Label(ui, def.Hint, bx + bw + 36, by + 44, 280, 76, 23, true, Ink, TextAnchor.UpperLeft, wrap: true);
             Txt(ui, "키보드·패드는 확인 키로도 돼요", bx + bw + 36, by + bh - 30, 15, false, Hex("#6b4c3c"), bold: true);
             Txt(ui, $"제한 시간 {def.Time}초", bx + bw + 36, by + bh - 6, 16, false, Hex("#5a4038"), bold: true);
-            Label(ui, "회상 · " + def.Clue, x + 40, y + h - 88, 380, 70, 16, false, Hex("#6b4c3c"), TextAnchor.UpperLeft, true, true);
+            Label(ui, (isCustom ? "" : "회상 · ") + def.Clue, x + 40, y + h - 88, 380, 70, 16, false, Hex("#6b4c3c"), TextAnchor.UpperLeft, true, true);
 
             Button start = Btn(ui, x + w - 250, y + h - 86, 210, 64, "시작!", StartPlay, size: 26);
             Focus(start.gameObject);
@@ -803,7 +896,7 @@ namespace FantasyClinaryArk
             Txt(gradedDetails, "하츠", 240, 554, 14, false, Crimson, bold: true);
             Txt(gradedDetails, grade.Line, 240, 590, 26, true, Ink);
             Txt(gradedDetails, note ?? "", 240, 636, 19, false, Hex("#5a4038"), bold: true);
-            string nextLabel = step + 1 < steps.Length ? "다음 단계" : isUdon ? "완성된 우동 보기" : "완성된 감자전 보기";
+            string nextLabel = step + 1 < steps.Length ? "다음 단계" : isCustom ? custom.FinishLabel : isRice ? "완성된 볶음밥 보기" : isUdon ? "완성된 우동 보기" : "완성된 감자전 보기";
             nextButton = Btn(gradedDetails, 930, 600, 300, 76, nextLabel, Next, size: 24);
             gradedDetails.gameObject.SetActive(false);
         }
@@ -818,23 +911,28 @@ namespace FantasyClinaryArk
             Texture2D medal = KitchenArt.MedalSprite(tier).ToTexture();
             sceneAssets.Add(medal);
             Raw(ui, "Medal", x + 34, y + 34, 72, 96, medal);
-            Txt(ui, isBeef ? "소고기 우동" : isUdon ? "우동" : Dishes[tier], x + 124, y + 72, 28, true, Ink);
+            Txt(ui, isUdon || isRice || isCustom ? DishName : Dishes[tier], x + 124, y + 72, 28, true, Ink);
             Txt(ui, $"총점 {total}점", x + 124, y + 104, 20, false, Crimson, bold: true);
             Batch made = k.Amounts;
-            string amounts = isUdon ? $"물 {k.Udon.Water:0}ml · 쯔유 {k.Udon.Sauce:0}ml · 후추 {k.Udon.Pepper}번" + (isBeef ? $" · 소고기 {k.Udon.Beef}장" : "")
+            string amounts = isCustom ? custom.Measure ?? "" : isRice ? $"식용유 {k.Rice.Oil:0}ml · 달걀 {k.Rice.Eggs}개 · 밥 한 공기 · 간장 {k.Rice.Soy:0}ml"
+                : isUdon ? $"물 {k.Udon.Water:0}ml · 쯔유 {k.Udon.Sauce:0}ml · 후추 {k.Udon.Pepper}번" + (isBeef ? $" · 소고기 {k.Udon.Beef}장" : "")
                 : $"감자 1알 {Batch.Potato:0}g · 지름 {made.Diameter:0.0}cm · 두께 {made.Thickness:0.0}mm";
             Txt(ui, amounts, x + 124, y + 132, 15, false, Hex("#5a4038"), bold: true);
             for (float i = 0; i < w - 68; i += 10)
                 Rect(ui, x + 34 + i, y + 150, 6, 2, Hex("#C9A878"));
 
+            // Seven rows fill the card above the buttons; longer courses close the rows up so the last one still ends there.
+            const int fullRows = 7;
+            float rowGap = steps.Length > fullRows ? 44f * (fullRows - 1) / (steps.Length - 1) : 44;
+            float chipH = Mathf.Min(34, rowGap - 5);
             for (int i = 0; i < steps.Length; i++)
             {
                 int score = Mathf.Max(0, scores[i]);
                 Grade grade = GradeOf(score);
-                float ry = y + 184 + i * 44;
+                float ry = y + 184 + i * rowGap;
                 Txt(ui, $"{i + 1}. {steps[i].Name}", x + 36, ry, 18, false, Ink, bold: true);
                 Color chip = skipped[i] ? Hex("#7a6a5e") : grade.Chip;
-                Panel(ui, x + w - 176, ry - 24, 104, 34, chip, chip, false, 2);
+                Panel(ui, x + w - 176, ry - 7 - chipH / 2, 104, chipH, chip, chip, false, 2);
                 TextMid(ui, skipped[i] ? "건너뜀" : grade.Label, x + w - 124, ry - 7, 15, false, Hex("#fff6e2"), TextAnchor.MiddleCenter, true);
                 TextMid(ui, score.ToString(), x + w - 36, ry - 7, 17, false, Hex("#5a4038"), TextAnchor.MiddleRight, true);
             }
@@ -846,7 +944,8 @@ namespace FantasyClinaryArk
             Panel(ui, dx, dy, dw, dh, Edge, PanelFill, line: Rgba(140, 96, 66, .55f));
             Panel(ui, dx + 36, dy - 28, 100, 48, Edge, Crimson, false);
             TextMid(ui, "하츠", dx + 86, dy - 3, 24, true, Gold, TextAnchor.MiddleCenter);
-            typedLine = isBeef ? (tier < 2 ? "따로 구운 소고기가 국물 맛을 해치지 않고 딱 좋아. 가져가자." : "고기 굽기를 조금 더 신경 써야겠어.")
+            typedLine = isCustom ? (tier < 2 ? custom.GoodLine : custom.BadLine) : isRice ? (tier < 2 ? "파기름 향이 제대로 났어. 야영지에서 해 주던 그 맛이야. 가져가자." : "간장 향이 조금 아쉽지만… 던이라면 다 먹겠지.")
+                : isBeef ? (tier < 2 ? "따로 구운 소고기가 국물 맛을 해치지 않고 딱 좋아. 가져가자." : "고기 굽기를 조금 더 신경 써야겠어.")
                 : isUdon ? (tier < 2 ? "대파 향이랑 후추가 딱 좋아. 식기 전에 가져가자." : "다음에는 간을 더 꼼꼼히 봐야겠어.") : HartzVerdict[tier];
             typedText = Label(ui, "", dx + 52, dy + 34, dw - 100, 50, 22, false, Cream, TextAnchor.UpperLeft, wrap: true);
             Focus(serve.gameObject);

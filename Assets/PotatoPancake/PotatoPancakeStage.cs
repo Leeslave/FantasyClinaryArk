@@ -345,6 +345,17 @@ namespace FantasyClinaryArk
                 "레시피·판매 메뉴 등록", UnlockBeefUdon);
         }
 
+        /// <summary>
+        /// Opens the kitchen alone for a story dish, over the shop (the 3일차 계란볶음밥 for 던).
+        /// <paramref name="served"/> gets the result tier; <paramref name="exit"/> is the kitchen's way out.
+        /// </summary>
+        internal void CookForStory(KitchenCourse course, System.Action<int> served, UnityAction exit)
+        {
+            Open(exit);
+            transform.SetAsLastSibling();
+            StartKitchen(served, course);
+        }
+
         /// <summary>Called once all three dishes are learned to move on to the day before opening.</summary>
         public void UseOpeningDay(System.Action open)
         {

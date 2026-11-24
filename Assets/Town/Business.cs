@@ -35,6 +35,13 @@ namespace FantasyClinaryArk
         private const float Jitter = 0.35f;
         private const float BaseGuests = 32;
 
+        // Word of mouth: every guest who eats spreads a little of it, every guest turned away by a sold-out dish
+        // takes some back. Each FamePerGuest of it brings one more guest a day, up to MaxExtraGuests: a small
+        // shop that slowly fills up, about +3 guests by day 10, +14 by day 30 and the most near day 55.
+        private const string FameKey = "Business.Fame";
+        private const float FamePerGuest = 70, SoldOutFame = 0.5f;
+        public const int MaxExtraGuests = 32;
+
         internal readonly struct Use
         {
             public readonly string Id;
@@ -122,11 +129,82 @@ namespace FantasyClinaryArk
         /// <summary>Whether the shop has any tool for the station at all.</summary>
         public static bool HasTool(Station station) => station.BasicName != null || Upgraded(station);
 
-        public static string ToolName(Station station) =>
-            Upgraded(station) || station.BasicName == null ? Pantry.Find(station.UpgradeId).Name : station.BasicName;
+        public static string ToolName(Station station)
+        {
+            if (station != Stations[Pan])
+                return Upgraded(station) || station.BasicName == null ? Pantry.Find(station.UpgradeId).Name : station.BasicName;
+            int pans = PanCount();
+            return PanName() + (pans > 1 ? $" {pans}개" : "");
+        }
 
-        /// <summary>Servings a station can cook in one day with the tool the shop has.</summary>
-        public static int Limit(Station station) => Upgraded(station) ? station.UpgradeLimit : station.BasicLimit;
+        /// <summary>Servings a station can cook in one day with the tools the shop has.</summary>
+        public static int Limit(Station station) =>
+            station == Stations[Pan] ? PerPan() * PanCount() : Upgraded(station) ? station.UpgradeLimit : station.BasicLimit;
+
+        // ------------------------------------------------------------------ burners and pans
+
+        /// <summary>The shop starts with two burners (the pan's and the pot's) and can hold up to five.</summary>
+        public const int StartBurners = 2, MaxBurners = 5;
+        /// <summary>A big pan cooks this many more servings a day than the same pan in the usual size.</summary>
+        public const int BigPanBonus = 8;
+
+        /// <summary>Servings all the frying pans cook in one day.</summary>
+        public static int PanLimit() => Limit(Stations[Pan]);
+
+        public static int Burners() => StartBurners + Pantry.Count(Pantry.Find("burner"));
+
+        /// <summary>Frying pans in the shop: the first one, plus the extras bought for new burners.</summary>
+        public static int PanCount() => 1 + Pantry.Count(Pantry.Find("spare_pan"));
+
+        /// <summary>Burners with nothing on them: one is the pot's, and every pan takes one.</summary>
+        public static int FreeBurners() => Burners() - 1 - PanCount();
+
+        public static bool BigPans() => Pantry.Count(Pantry.Find("big_pan")) > 0;
+
+        /// <summary>What one pan cooks in a day: coated pans more, big pans a few more again.</summary>
+        public static int PerPan()
+        {
+            Station pan = Stations[Pan];
+            return (Upgraded(pan) ? pan.UpgradeLimit : pan.BasicLimit) + (BigPans() ? BigPanBonus : 0);
+        }
+
+        /// <summary>The kind of pan the shop uses (the upgrades swap every pan in the shop).</summary>
+        public static string PanName()
+        {
+            bool coated = Upgraded(Stations[Pan]);
+            return BigPans() ? coated ? "큰 코팅 후라이팬" : "큰 후라이팬" : coated ? "코팅 후라이팬" : "기본 후라이팬";
+        }
+
+        /// <summary>What the cookware stall says about a tool while it is picked, or null.</summary>
+        public static string ToolPitch(Pantry.Item item)
+        {
+            Station pan = Stations[Pan];
+            int pans = PanCount(), free = FreeBurners(), burners = Burners();
+            string now = $"(지금 화구 {burners}/{MaxBurners}개 · 후라이팬 {pans}개 · 하루 {Limit(pan)}회분)";
+            switch (item.Id)
+            {
+                case "pan":
+                    return Upgraded(pan) ? "코팅 후라이팬은 벌써 쓰고 있잖아. 기름 절약 잘 되지?"
+                        : $"코팅 팬이면 기름은 절반, 팬 하나가 하루 {pan.UpgradeLimit - pan.BasicLimit}회분 더 부쳐. 가게 팬 전부 바꿔 줄게. {now}";
+                case "big_pan":
+                    return BigPans() ? "큰 후라이팬은 벌써 쓰고 있잖아."
+                        : $"큰 팬이면 한 번에 더 많이 올라가. 팬 하나당 하루 {BigPanBonus}회분 더! 가게 팬 전부 바꿔 줄게. {now}";
+                case "burner":
+                    Pantry.Unlock wait = Pantry.Locked(item);
+                    if (burners >= MaxBurners)
+                        return $"화구는 {MaxBurners}개가 끝이야. 이제 자리가 꽉 찼어. {now}";
+                    if (wait != null)
+                        return $"다음 화구는 여기서 {wait.Spend} G어치 산 단골한테 놓아 줄게. 지금까지 {Pantry.Spent(Pantry.ShopOf(item))} G. " +
+                               $"가게가 크는 만큼 하나씩 늘려 가자고. {now}";
+                    return $"화구를 하나 더 놓아 줄게. 빈 화구가 생기면 후라이팬을 하나 더 올릴 수 있어. {now}";
+                case "spare_pan":
+                    return free > 0
+                        ? $"빈 화구에 {PanName()}{Josa(PanName(), "을", "를")} 하나 더 올리면 하루 {PerPan()}회분 더 만들 수 있어. {now}"
+                        : $"빈 화구가 없어. 「화구 추가」부터 해야 팬을 더 올릴 수 있어. {now}";
+                default:
+                    return null;
+            }
+        }
 
         /// <summary>Servings of a plan that go through a station.</summary>
         public static int Load(int[] plan, int station)
@@ -147,6 +225,9 @@ namespace FantasyClinaryArk
                     scale *= Stations[s].SaveScale;
             return scale;
         }
+
+        /// <summary>Uses of an ingredient one serving of a menu takes, after the upgrades' savings (0.5 = half a use).</summary>
+        public static float PerServing(Menu menu, Use use) => use.Amount * Scale(menu, use.Id);
 
         /// <summary>Uses of an ingredient for a batch of a menu, rounded up.</summary>
         private static int UsesFor(Menu menu, Use use, int servings) =>
@@ -190,13 +271,20 @@ namespace FantasyClinaryArk
             new(SousVideBeefKey, "수비드 소고기", 34,
                 new[] { new Use("beef", 2), new Use("salt", 1), new Use("pepper", 1) },
                 new[] { SousVide, Pan },
-                Taste.Meat, Taste.Hearty)
+                Taste.Meat, Taste.Hearty),
+            // The story dish of 개업 3일차: 파기름, two eggs, a bowl of rice and 간장 on the side of the pan.
+            new(FriedRiceKey, "계란볶음밥", 20,
+                new[] { new Use("rice", 1), new Use("egg", 2), new Use("scallion", 1), new Use("soy", 1), new Use("oil", 1) },
+                new[] { Pan },
+                Taste.Value, Taste.Hearty, Taste.Cheap)
         };
 
         public const string CroquetteKey = "Recipes.PotatoCroquette";
         public const string ClamUdonKey = "Recipes.ClamUdon";
         public const string FriedChickenKey = "Recipes.FriedChicken";
         public const string SousVideBeefKey = "Recipes.SousVideBeef";
+        /// <summary>계란볶음밥: cooked for 던 after the third day's closing, then sold from the next day.</summary>
+        public const string FriedRiceKey = "Recipes.EggFriedRice";
 
         // ------------------------------------------------------------------ research
 
@@ -207,6 +295,7 @@ namespace FantasyClinaryArk
         {
             [CroquetteKey] = "삶은 감자에 볶은 다진 고기를 섞고, 밀가루 옷을 입혀 노릇하게 튀긴다.",
             [ClamUdonKey] = "해감한 바지락을 국물에 넣고, 입이 벌어지면 바로 우동면을 넣는다.",
+            [FriedRiceKey] = "대파로 파기름을 내고 달걀과 밥을 볶은 뒤, 팬 한쪽에 간장을 둘러 눌린 향을 입힌다.",
             [FriedChickenKey] = "소금으로 밑간한 닭에 밀가루를 두 번 묻혀, 두 번 튀기면 바삭하다.",
             [SousVideBeefKey] = "소고기를 물속에서 낮은 온도로 오래 익힌 뒤, 팬에 겉만 빠르게 굽는다."
         };
@@ -457,7 +546,8 @@ namespace FantasyClinaryArk
                 PlayerPrefs.DeleteKey(WaitingPrefix + Menus[i].Key);
             }
 
-            foreach (string key in new[] { DayKey, PhaseKey, SaltKey, SeenKey, ReportKey, LastReportKey })
+            foreach (string key in new[] { DayKey, PhaseKey, SaltKey, SeenKey, ReportKey, LastReportKey, PendingStoryKey, FameKey,
+                         StoryDonePrefix + DunStory })
                 PlayerPrefs.DeleteKey(key);
             PlayerPrefs.Save();
         }
@@ -465,6 +555,21 @@ namespace FantasyClinaryArk
         // ------------------------------------------------------------------ outlook
 
         public static Outlook Today => OutlookFor(Day);
+
+        /// <summary>The shop's word of mouth so far; it only grows when a day closes, so a day's outlook holds.</summary>
+        public static float Fame => PlayerPrefs.GetFloat(FameKey, 0);
+
+        /// <summary>Guests a day the shop's name brings on top of the town's usual ones.</summary>
+        public static int ExtraGuests() => Mathf.Min(MaxExtraGuests, Mathf.FloorToInt(Fame / FamePerGuest));
+
+        /// <summary>How the word of mouth stands, for the outlook: "가게 소문 +5명", or null before any.</summary>
+        public static string FameText()
+        {
+            int extra = ExtraGuests();
+            if (extra <= 0)
+                return null;
+            return extra >= MaxExtraGuests ? $"가게 소문 +{extra}명 (최대)" : $"가게 소문 +{extra}명";
+        }
 
         public static Outlook OutlookFor(int day)
         {
@@ -486,7 +591,7 @@ namespace FantasyClinaryArk
                 outlook.News = PickNews(rng);
             }
 
-            float expected = BaseGuests * WeekdayGuests[(Mathf.Max(day, 1) - 1) % 7] *
+            float expected = (BaseGuests + ExtraGuests()) * WeekdayGuests[(Mathf.Max(day, 1) - 1) % 7] *
                              WeatherGuests[(int)outlook.Weather];
             foreach (News news in outlook.News)
                 expected *= news.Visitors;
@@ -517,7 +622,7 @@ namespace FantasyClinaryArk
             foreach (News news in Today.News)
                 if (news.PriceItem == item.Id)
                     scale *= news.PriceScale;
-            return Mathf.Max(1, Mathf.RoundToInt(item.Price * scale));
+            return Mathf.Max(1, Mathf.RoundToInt(Pantry.BasePrice(item) * scale));
         }
 
         /// <summary>How strongly each menu is wanted today, as a word for the outlook and the prep screen.</summary>
@@ -537,6 +642,36 @@ namespace FantasyClinaryArk
             }
 
             return words;
+        }
+
+        /// <summary>
+        /// A sensible plan for today, for the first day's tutorial: about as many servings of each menu as guests
+        /// will pick it first, trimmed to what the pantry and the cookware allow (one serving to each menu in turn).
+        /// </summary>
+        public static int[] Suggested()
+        {
+            var wanted = new int[Menus.Length];
+            foreach (Choice choice in Choices(Today))
+                if (choice.Score[choice.Order[0]] >= PickScore)
+                    wanted[choice.Order[0]]++;
+
+            var plan = new int[Menus.Length];
+            for (bool added = true; added;)
+            {
+                added = false;
+                for (int m = 0; m < Menus.Length; m++)
+                {
+                    if (plan[m] >= wanted[m] || !IsUnlocked(Menus[m]))
+                        continue;
+                    plan[m]++;
+                    if (CanMake(plan))
+                        added = true;
+                    else
+                        plan[m]--;
+                }
+            }
+
+            return plan;
         }
 
         // ------------------------------------------------------------------ cooking
@@ -662,10 +797,17 @@ namespace FantasyClinaryArk
             public int leftNoMatch;
             public int revenue;
             public int cost;
+            /// <summary>The day's running costs: a day's share of the rent, burner fuel, and 전기·수도.</summary>
+            public int rent;
+            public int fuel;
+            public int utility;
+            /// <summary>Running costs the purse could not cover (the landlord let it go this once).</summary>
+            public int unpaid;
             public string comment;
             public Line[] lines;
 
-            public int Profit => revenue - cost;
+            public int Upkeep => rent + fuel + utility;
+            public int Profit => revenue - cost - Upkeep;
             public int Made => Sum(l => l.made);
             public int Sold => Sum(l => l.sold);
 
@@ -750,19 +892,48 @@ namespace FantasyClinaryArk
                 report.cost += line.cost;
             }
 
+            // Running costs come out of the takings; what the purse cannot cover is let go.
+            report.rent = Rent();
+            report.fuel = Fuel();
+            report.utility = Utility(report.visitors);
+            Pantry.AddGold(report.revenue);
+            int paid = Mathf.Min(report.Upkeep, Pantry.Gold);
+            Pantry.AddGold(-paid);
+            report.unpaid = report.Upkeep - paid;
+
             report.comment = Comment(report, outlook);
             PlayerPrefs.SetString(ReportKey, JsonUtility.ToJson(report));
-            Pantry.AddGold(report.revenue);
             PlayerPrefs.SetInt(PhaseKey, (int)Phase.Sold);
             PlayerPrefs.Save();
             return report;
         }
+
+        // ------------------------------------------------------------------ running costs
+
+        // Paid every day out of the takings, and a little more as the shop grows: the rent goes up as the shop gets
+        // known, every burner burns fuel, and more guests use more 전기·수도. About 55 G a day at the start, about
+        // 110 G with five burners and a full house.
+        private const int BaseRent = 30, RentStep = 5, RentStepGuests = 8, FuelPerBurner = 7;
+        private const float UtilityPerGuest = 0.3f;
+
+        /// <summary>A day's share of the rent: the landlord raises it a little each time the shop gets better known.</summary>
+        public static int Rent() => BaseRent + RentStep * (ExtraGuests() / RentStepGuests);
+
+        public static int Fuel() => FuelPerBurner * Burners();
+
+        public static int Utility(int visitors) => Mathf.RoundToInt(visitors * UtilityPerGuest);
 
         /// <summary>Closes the shop: leftovers are cleared, the ledger is kept as yesterday's, the next day starts.</summary>
         public static void CloseDay()
         {
             if (!IsOpen || Current != Phase.Sold)
                 return;
+            int closed = Day;
+
+            // The day's guests talk about the shop: the fed ones well, the ones sent away by a sold-out dish less so.
+            Report report = TodayReport;
+            if (report != null)
+                PlayerPrefs.SetFloat(FameKey, Mathf.Max(0, Fame + report.buyers - report.leftSoldOut * SoldOutFame));
 
             PlayerPrefs.SetString(LastReportKey, PlayerPrefs.GetString(ReportKey, ""));
             PlayerPrefs.DeleteKey(ReportKey);
@@ -774,6 +945,31 @@ namespace FantasyClinaryArk
 
             PlayerPrefs.SetInt(DayKey, Day + 1);
             PlayerPrefs.SetInt(PhaseKey, (int)Phase.Preparation);
+            // A story after the closing waits until it has been played (quitting mid-story replays it).
+            string story = StoryAfter(closed);
+            if (story != null && PlayerPrefs.GetInt(StoryDonePrefix + story, 0) == 0)
+                PlayerPrefs.SetString(PendingStoryKey, story);
+            PlayerPrefs.Save();
+        }
+
+        // ------------------------------------------------------------------ story after closing
+
+        /// <summary>개업 3일차 마감: 에이미 brings 던, who challenges Harts to a duel and gets 계란볶음밥 instead.</summary>
+        public const string DunStory = "DunVisit";
+        private const string PendingStoryKey = "Story.Pending", StoryDonePrefix = "Story.Done.";
+
+        /// <summary>The story to play before the next day, or "" when there is none.</summary>
+        public static string PendingStory => PlayerPrefs.GetString(PendingStoryKey, "");
+
+        private static string StoryAfter(int closedDay) => closedDay == 3 ? DunStory : null;
+
+        /// <summary>The story was played to the end: it is not shown again, and what it gives is given.</summary>
+        public static void FinishStory(string story)
+        {
+            PlayerPrefs.SetInt(StoryDonePrefix + story, 1);
+            PlayerPrefs.DeleteKey(PendingStoryKey);
+            if (story == DunStory)
+                PlayerPrefs.SetInt(FriedRiceKey, 1);
             PlayerPrefs.Save();
         }
 
@@ -793,6 +989,8 @@ namespace FantasyClinaryArk
                 _ => ""
             };
 
+            if (report.unpaid > 0)
+                return $"운영비를 {report.unpaid} G 못 냈어. 집주인이 이번만 봐준다고 했지만, 내일은 꼭 벌어야 해.";
             if (report.Made == 0)
                 return "오늘은 만들어 둔 게 없어서 손님을 다 그냥 보냈네. 내일은 꼭 준비하자.";
 

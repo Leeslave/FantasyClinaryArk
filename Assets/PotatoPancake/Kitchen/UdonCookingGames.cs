@@ -51,7 +51,7 @@ namespace FantasyClinaryArk
         public static PixelSprite PepperShaker => shaker ??= ShakerSprite();
         public static PixelSprite NoodleBlock => block ??= BlockSprite();
         public static PixelSprite ArrowLeft => arrowLeft ??= Mirror(KitchenArt.ArrowRight);
-        private static PixelSprite PotSprite => pot ??= PotBody();
+        internal static PixelSprite PotSprite => pot ??= PotBody();
         private static PixelSprite BowlSprite => bowl ??= BowlBody();
 
         // ------------------------------------------------------------------ 대파

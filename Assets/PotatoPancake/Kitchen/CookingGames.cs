@@ -20,6 +20,7 @@ namespace FantasyClinaryArk
         public PixelSprite FinalPancake;
         public Batch Amounts = new Batch();
         public UdonBatch Udon = new UdonBatch();
+        public RiceBatch Rice = new RiceBatch();
 
         public bool ShowTool => Pointer.x > -50 && (PointerDown || Hovering);
         public void Play(Sfx effect) => Sound?.Play(effect);
