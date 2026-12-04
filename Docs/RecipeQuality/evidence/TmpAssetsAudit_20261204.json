@@ -1,0 +1,5284 @@
+{
+  "checked_on": "2026-12-04",
+  "source": "tmp/ScenarioStageQA/Assets",
+  "destination": "Assets",
+  "compared_files": 1050,
+  "identical_files": 1050,
+  "missing_or_different": [],
+  "extensions": {
+    ".asset": 4,
+    ".meta": 551,
+    ".inputactions": 1,
+    ".cs": 166,
+    ".png": 308,
+    ".txt": 13,
+    ".unity": 4,
+    ".scenetemplate": 1,
+    ".ttf": 2
+  },
+  "runtime_tmp_path_references": [],
+  "classifications": {
+    "tmp/ScenarioStageQA/Assets": "Unity game assets; all compared against main Assets",
+    "tmp/ScenarioStageQA/Library": "Unity generated cache; excluded from game assets",
+    "tmp/ScenarioStageQA/Logs": "Editor and verification logs",
+    "tmp/ScenarioStageQA/Packages": "Separate project package configuration; main Packages not changed",
+    "tmp/ScenarioStageQA/ProjectSettings": "Separate project settings; main settings not overwritten",
+    "tmp/AIStudioHistoryWork": "C:/AIStudio local chat-history UI work; unrelated to this Unity game",
+    "tmp/StashReview": "Copies, backups, and staging files used for stash recovery; not runtime inputs",
+    "tmp/*.py": "One-time code-editing, packaging and audit scripts; not runtime inputs",
+    "tmp/idle_inventory.txt": "Historical audit inventory"
+  },
+  "files": [
+    {
+      "path": "DefaultVolumeProfile.asset",
+      "same": true,
+      "bytes": 18729
+    },
+    {
+      "path": "DefaultVolumeProfile.asset.meta",
+      "same": true,
+      "bytes": 189
+    },
+    {
+      "path": "InputSystem_Actions.inputactions",
+      "same": true,
+      "bytes": 41005
+    },
+    {
+      "path": "InputSystem_Actions.inputactions.meta",
+      "same": true,
+      "bytes": 376
+    },
+    {
+      "path": "PotatoPancake/Kitchen/CookingGames.cs",
+      "same": true,
+      "bytes": 70868
+    },
+    {
+      "path": "PotatoPancake/Kitchen/CookingGames.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "PotatoPancake/Kitchen/FriedRiceCookingGames.cs",
+      "same": true,
+      "bytes": 39625
+    },
+    {
+      "path": "PotatoPancake/Kitchen/FriedRiceCookingGames.cs.meta",
+      "same": true,
+      "bytes": 60
+    },
+    {
+      "path": "PotatoPancake/Kitchen/KitchenArt.cs",
+      "same": true,
+      "bytes": 29529
+    },
+    {
+      "path": "PotatoPancake/Kitchen/KitchenArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "PotatoPancake/Kitchen/KitchenPixels.cs",
+      "same": true,
+      "bytes": 13195
+    },
+    {
+      "path": "PotatoPancake/Kitchen/KitchenPixels.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "PotatoPancake/Kitchen/KitchenSound.cs",
+      "same": true,
+      "bytes": 6059
+    },
+    {
+      "path": "PotatoPancake/Kitchen/KitchenSound.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "PotatoPancake/Kitchen/KitchenSurface.cs",
+      "same": true,
+      "bytes": 2368
+    },
+    {
+      "path": "PotatoPancake/Kitchen/KitchenSurface.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "PotatoPancake/Kitchen/PotatoKitchen.cs",
+      "same": true,
+      "bytes": 63279
+    },
+    {
+      "path": "PotatoPancake/Kitchen/PotatoKitchen.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "PotatoPancake/Kitchen/UdonCookingGames.cs",
+      "same": true,
+      "bytes": 61839
+    },
+    {
+      "path": "PotatoPancake/Kitchen/UdonCookingGames.cs.meta",
+      "same": true,
+      "bytes": 251
+    },
+    {
+      "path": "PotatoPancake/Kitchen.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "PotatoPancake/PotatoCookingArt.cs",
+      "same": true,
+      "bytes": 16406
+    },
+    {
+      "path": "PotatoPancake/PotatoCookingArt.cs.meta",
+      "same": true,
+      "bytes": 240
+    },
+    {
+      "path": "PotatoPancake/PotatoCookingBoard.cs",
+      "same": true,
+      "bytes": 13067
+    },
+    {
+      "path": "PotatoPancake/PotatoCookingBoard.cs.meta",
+      "same": true,
+      "bytes": 240
+    },
+    {
+      "path": "PotatoPancake/PotatoPancakeStage.cs",
+      "same": true,
+      "bytes": 25954
+    },
+    {
+      "path": "PotatoPancake/PotatoPancakeStage.cs.meta",
+      "same": true,
+      "bytes": 240
+    },
+    {
+      "path": "PotatoPancake/RecipeScenes.png",
+      "same": true,
+      "bytes": 7283
+    },
+    {
+      "path": "PotatoPancake/RecipeScenes.png.meta",
+      "same": true,
+      "bytes": 528
+    },
+    {
+      "path": "PotatoPancake.meta",
+      "same": true,
+      "bytes": 169
+    },
+    {
+      "path": "RecipeLab/Dishes/AjiFry.cs",
+      "same": true,
+      "bytes": 31388
+    },
+    {
+      "path": "RecipeLab/Dishes/AjiFry.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Alio.cs",
+      "same": true,
+      "bytes": 47355
+    },
+    {
+      "path": "RecipeLab/Dishes/Alio.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/AlioArt.cs",
+      "same": true,
+      "bytes": 17920
+    },
+    {
+      "path": "RecipeLab/Dishes/AlioArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Bacon.cs",
+      "same": true,
+      "bytes": 28836
+    },
+    {
+      "path": "RecipeLab/Dishes/Bacon.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Bibimguksu.cs",
+      "same": true,
+      "bytes": 66758
+    },
+    {
+      "path": "RecipeLab/Dishes/Bibimguksu.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Bolognese.cs",
+      "same": true,
+      "bytes": 60544
+    },
+    {
+      "path": "RecipeLab/Dishes/Bolognese.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Bossam.cs",
+      "same": true,
+      "bytes": 50637
+    },
+    {
+      "path": "RecipeLab/Dishes/Bossam.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/CaesarSalad.cs",
+      "same": true,
+      "bytes": 74882
+    },
+    {
+      "path": "RecipeLab/Dishes/CaesarSalad.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Canape.cs",
+      "same": true,
+      "bytes": 49707
+    },
+    {
+      "path": "RecipeLab/Dishes/Canape.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/ChadolJjamppong.cs",
+      "same": true,
+      "bytes": 51367
+    },
+    {
+      "path": "RecipeLab/Dishes/ChadolJjamppong.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/ChilledWatermelon.cs",
+      "same": true,
+      "bytes": 2011
+    },
+    {
+      "path": "RecipeLab/Dishes/ChilledWatermelon.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/ColdArt.cs",
+      "same": true,
+      "bytes": 24556
+    },
+    {
+      "path": "RecipeLab/Dishes/ColdArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/ColdCourse.cs",
+      "same": true,
+      "bytes": 6608
+    },
+    {
+      "path": "RecipeLab/Dishes/ColdCourse.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/CrabArt.cs",
+      "same": true,
+      "bytes": 7152
+    },
+    {
+      "path": "RecipeLab/Dishes/CrabArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/CrabPonzu.cs",
+      "same": true,
+      "bytes": 3309
+    },
+    {
+      "path": "RecipeLab/Dishes/CrabPonzu.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/DaikonTsuma.cs",
+      "same": true,
+      "bytes": 2789
+    },
+    {
+      "path": "RecipeLab/Dishes/DaikonTsuma.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/DetailedPrepArt.cs",
+      "same": true,
+      "bytes": 15786
+    },
+    {
+      "path": "RecipeLab/Dishes/DetailedPrepArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/DoenjangJjigae.cs",
+      "same": true,
+      "bytes": 44535
+    },
+    {
+      "path": "RecipeLab/Dishes/DoenjangJjigae.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/DongpoPork.cs",
+      "same": true,
+      "bytes": 86140
+    },
+    {
+      "path": "RecipeLab/Dishes/DongpoPork.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/DongpoPorkArt.cs",
+      "same": true,
+      "bytes": 29406
+    },
+    {
+      "path": "RecipeLab/Dishes/DongpoPorkArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/EggFriedRice.cs",
+      "same": true,
+      "bytes": 66275
+    },
+    {
+      "path": "RecipeLab/Dishes/EggFriedRice.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/EggFriedRiceArt.cs",
+      "same": true,
+      "bytes": 29131
+    },
+    {
+      "path": "RecipeLab/Dishes/EggFriedRiceArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/EggplantFry.cs",
+      "same": true,
+      "bytes": 56085
+    },
+    {
+      "path": "RecipeLab/Dishes/EggplantFry.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/EggplantFryArt.cs",
+      "same": true,
+      "bytes": 25710
+    },
+    {
+      "path": "RecipeLab/Dishes/EggplantFryArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/EggSandwich.cs",
+      "same": true,
+      "bytes": 61714
+    },
+    {
+      "path": "RecipeLab/Dishes/EggSandwich.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/FinalArt.cs",
+      "same": true,
+      "bytes": 3032
+    },
+    {
+      "path": "RecipeLab/Dishes/FinalArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/FinalCourse.cs",
+      "same": true,
+      "bytes": 4939
+    },
+    {
+      "path": "RecipeLab/Dishes/FinalCourse.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/FryArt.cs",
+      "same": true,
+      "bytes": 30849
+    },
+    {
+      "path": "RecipeLab/Dishes/FryArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/GangCutArt.cs",
+      "same": true,
+      "bytes": 12375
+    },
+    {
+      "path": "RecipeLab/Dishes/GangCutArt.cs.meta",
+      "same": true,
+      "bytes": 62
+    },
+    {
+      "path": "RecipeLab/Dishes/GangDoenjang.cs",
+      "same": true,
+      "bytes": 42528
+    },
+    {
+      "path": "RecipeLab/Dishes/GangDoenjang.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/GangDoenjangArt.cs",
+      "same": true,
+      "bytes": 29671
+    },
+    {
+      "path": "RecipeLab/Dishes/GangDoenjangArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/GangZucchiniArt.cs",
+      "same": true,
+      "bytes": 3343
+    },
+    {
+      "path": "RecipeLab/Dishes/GangZucchiniArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/GreenTeaChazuke.cs",
+      "same": true,
+      "bytes": 36521
+    },
+    {
+      "path": "RecipeLab/Dishes/GreenTeaChazuke.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/GrillArt.cs",
+      "same": true,
+      "bytes": 4789
+    },
+    {
+      "path": "RecipeLab/Dishes/GrillArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/GrilledNori.cs",
+      "same": true,
+      "bytes": 24842
+    },
+    {
+      "path": "RecipeLab/Dishes/GrilledNori.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Hiyajiru.cs",
+      "same": true,
+      "bytes": 4707
+    },
+    {
+      "path": "RecipeLab/Dishes/Hiyajiru.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/HouseBolognese.cs",
+      "same": true,
+      "bytes": 16188
+    },
+    {
+      "path": "RecipeLab/Dishes/HouseBolognese.cs.meta",
+      "same": true,
+      "bytes": 62
+    },
+    {
+      "path": "RecipeLab/Dishes/HouseBologneseArt.cs",
+      "same": true,
+      "bytes": 14728
+    },
+    {
+      "path": "RecipeLab/Dishes/HouseBologneseArt.cs.meta",
+      "same": true,
+      "bytes": 62
+    },
+    {
+      "path": "RecipeLab/Dishes/Jipkoba.cs",
+      "same": true,
+      "bytes": 61134
+    },
+    {
+      "path": "RecipeLab/Dishes/Jipkoba.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Jjajang.cs",
+      "same": true,
+      "bytes": 60355
+    },
+    {
+      "path": "RecipeLab/Dishes/Jjajang.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Jokbal.cs",
+      "same": true,
+      "bytes": 50687
+    },
+    {
+      "path": "RecipeLab/Dishes/Jokbal.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/JokbalArt.cs",
+      "same": true,
+      "bytes": 32195
+    },
+    {
+      "path": "RecipeLab/Dishes/JokbalArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/JokbalTaco.cs",
+      "same": true,
+      "bytes": 61807
+    },
+    {
+      "path": "RecipeLab/Dishes/JokbalTaco.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/JokbalTacoArt.cs",
+      "same": true,
+      "bytes": 35700
+    },
+    {
+      "path": "RecipeLab/Dishes/JokbalTacoArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/KatsuCurry.cs",
+      "same": true,
+      "bytes": 4066
+    },
+    {
+      "path": "RecipeLab/Dishes/KatsuCurry.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Katsudon.cs",
+      "same": true,
+      "bytes": 53098
+    },
+    {
+      "path": "RecipeLab/Dishes/Katsudon.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/KimchiJeon.cs",
+      "same": true,
+      "bytes": 53135
+    },
+    {
+      "path": "RecipeLab/Dishes/KimchiJeon.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/KimchiJeonArt.cs",
+      "same": true,
+      "bytes": 21487
+    },
+    {
+      "path": "RecipeLab/Dishes/KimchiJeonArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/LabGame.cs",
+      "same": true,
+      "bytes": 7757
+    },
+    {
+      "path": "RecipeLab/Dishes/LabGame.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/MapoArt.cs",
+      "same": true,
+      "bytes": 20512
+    },
+    {
+      "path": "RecipeLab/Dishes/MapoArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/MapoTofu.cs",
+      "same": true,
+      "bytes": 42770
+    },
+    {
+      "path": "RecipeLab/Dishes/MapoTofu.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/MashArt.cs",
+      "same": true,
+      "bytes": 21481
+    },
+    {
+      "path": "RecipeLab/Dishes/MashArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Melon.cs",
+      "same": true,
+      "bytes": 1738
+    },
+    {
+      "path": "RecipeLab/Dishes/Melon.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/MelonArt.cs",
+      "same": true,
+      "bytes": 5976
+    },
+    {
+      "path": "RecipeLab/Dishes/MelonArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Mentaiko.cs",
+      "same": true,
+      "bytes": 30379
+    },
+    {
+      "path": "RecipeLab/Dishes/Mentaiko.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Miyeokguk.cs",
+      "same": true,
+      "bytes": 46845
+    },
+    {
+      "path": "RecipeLab/Dishes/Miyeokguk.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Napolitan.cs",
+      "same": true,
+      "bytes": 52558
+    },
+    {
+      "path": "RecipeLab/Dishes/Napolitan.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Natto.cs",
+      "same": true,
+      "bytes": 29338
+    },
+    {
+      "path": "RecipeLab/Dishes/Natto.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/NekoMamma.cs",
+      "same": true,
+      "bytes": 19345
+    },
+    {
+      "path": "RecipeLab/Dishes/NekoMamma.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Nikujaga.cs",
+      "same": true,
+      "bytes": 3640
+    },
+    {
+      "path": "RecipeLab/Dishes/Nikujaga.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Nukazuke.cs",
+      "same": true,
+      "bytes": 2868
+    },
+    {
+      "path": "RecipeLab/Dishes/Nukazuke.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Ochazuke.cs",
+      "same": true,
+      "bytes": 52674
+    },
+    {
+      "path": "RecipeLab/Dishes/Ochazuke.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/OchazukeArt.cs",
+      "same": true,
+      "bytes": 24190
+    },
+    {
+      "path": "RecipeLab/Dishes/OchazukeArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Oden.cs",
+      "same": true,
+      "bytes": 4126
+    },
+    {
+      "path": "RecipeLab/Dishes/Oden.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/OnionRing.cs",
+      "same": true,
+      "bytes": 49870
+    },
+    {
+      "path": "RecipeLab/Dishes/OnionRing.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/OvenArt.cs",
+      "same": true,
+      "bytes": 8353
+    },
+    {
+      "path": "RecipeLab/Dishes/OvenArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/OysterFry.cs",
+      "same": true,
+      "bytes": 29950
+    },
+    {
+      "path": "RecipeLab/Dishes/OysterFry.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/PhaseGame.cs",
+      "same": true,
+      "bytes": 11672
+    },
+    {
+      "path": "RecipeLab/Dishes/PhaseGame.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Pizza.cs",
+      "same": true,
+      "bytes": 75009
+    },
+    {
+      "path": "RecipeLab/Dishes/Pizza.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/PizzaArt.cs",
+      "same": true,
+      "bytes": 23513
+    },
+    {
+      "path": "RecipeLab/Dishes/PizzaArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/PotatoSalad.cs",
+      "same": true,
+      "bytes": 77347
+    },
+    {
+      "path": "RecipeLab/Dishes/PotatoSalad.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Pudding.cs",
+      "same": true,
+      "bytes": 63787
+    },
+    {
+      "path": "RecipeLab/Dishes/Pudding.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/PuddingArt.cs",
+      "same": true,
+      "bytes": 24202
+    },
+    {
+      "path": "RecipeLab/Dishes/PuddingArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/PulledPork.cs",
+      "same": true,
+      "bytes": 52476
+    },
+    {
+      "path": "RecipeLab/Dishes/PulledPork.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/PulledPorkArt.cs",
+      "same": true,
+      "bytes": 28923
+    },
+    {
+      "path": "RecipeLab/Dishes/PulledPorkArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Ramen.cs",
+      "same": true,
+      "bytes": 43291
+    },
+    {
+      "path": "RecipeLab/Dishes/Ramen.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/RiceArt.cs",
+      "same": true,
+      "bytes": 14125
+    },
+    {
+      "path": "RecipeLab/Dishes/RiceArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Sanma.cs",
+      "same": true,
+      "bytes": 44244
+    },
+    {
+      "path": "RecipeLab/Dishes/Sanma.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Sausage.cs",
+      "same": true,
+      "bytes": 25758
+    },
+    {
+      "path": "RecipeLab/Dishes/Sausage.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/ScenarioCookingSprites.cs",
+      "same": true,
+      "bytes": 13344
+    },
+    {
+      "path": "RecipeLab/Dishes/ScenarioCookingSprites.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/ScenarioNextArt.cs",
+      "same": true,
+      "bytes": 5276
+    },
+    {
+      "path": "RecipeLab/Dishes/ScenarioNextArt.cs.meta",
+      "same": true,
+      "bytes": 62
+    },
+    {
+      "path": "RecipeLab/Dishes/ScenarioThirdArt.cs",
+      "same": true,
+      "bytes": 6399
+    },
+    {
+      "path": "RecipeLab/Dishes/ScenarioThirdArt.cs.meta",
+      "same": true,
+      "bytes": 62
+    },
+    {
+      "path": "RecipeLab/Dishes/Sotbap.cs",
+      "same": true,
+      "bytes": 53635
+    },
+    {
+      "path": "RecipeLab/Dishes/Sotbap.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/SotbapArt.cs",
+      "same": true,
+      "bytes": 19288
+    },
+    {
+      "path": "RecipeLab/Dishes/SotbapArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/SpamMayo.cs",
+      "same": true,
+      "bytes": 54614
+    },
+    {
+      "path": "RecipeLab/Dishes/SpamMayo.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/SpamMayoArt.cs",
+      "same": true,
+      "bytes": 22269
+    },
+    {
+      "path": "RecipeLab/Dishes/SpamMayoArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/StewArt.cs",
+      "same": true,
+      "bytes": 24021
+    },
+    {
+      "path": "RecipeLab/Dishes/StewArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/StewCourse.cs",
+      "same": true,
+      "bytes": 8415
+    },
+    {
+      "path": "RecipeLab/Dishes/StewCourse.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Sulbap.cs",
+      "same": true,
+      "bytes": 61226
+    },
+    {
+      "path": "RecipeLab/Dishes/Sulbap.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Tangsuyuk.cs",
+      "same": true,
+      "bytes": 63880
+    },
+    {
+      "path": "RecipeLab/Dishes/Tangsuyuk.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/TangsuyukArt.cs",
+      "same": true,
+      "bytes": 20846
+    },
+    {
+      "path": "RecipeLab/Dishes/TangsuyukArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Tiramisu.cs",
+      "same": true,
+      "bytes": 33235
+    },
+    {
+      "path": "RecipeLab/Dishes/Tiramisu.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/TiramisuArt.cs",
+      "same": true,
+      "bytes": 13597
+    },
+    {
+      "path": "RecipeLab/Dishes/TiramisuArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/ToastCookie.cs",
+      "same": true,
+      "bytes": 49070
+    },
+    {
+      "path": "RecipeLab/Dishes/ToastCookie.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/ToastCookieArt.cs",
+      "same": true,
+      "bytes": 20529
+    },
+    {
+      "path": "RecipeLab/Dishes/ToastCookieArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Tteokbokki.cs",
+      "same": true,
+      "bytes": 57677
+    },
+    {
+      "path": "RecipeLab/Dishes/Tteokbokki.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Tteokguk.cs",
+      "same": true,
+      "bytes": 50700
+    },
+    {
+      "path": "RecipeLab/Dishes/Tteokguk.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/TteokgukArt.cs",
+      "same": true,
+      "bytes": 21869
+    },
+    {
+      "path": "RecipeLab/Dishes/TteokgukArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/VegetablePreparation.cs",
+      "same": true,
+      "bytes": 24770
+    },
+    {
+      "path": "RecipeLab/Dishes/VegetablePreparation.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/VegetablePrepArt.cs",
+      "same": true,
+      "bytes": 17189
+    },
+    {
+      "path": "RecipeLab/Dishes/VegetablePrepArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/VegetablePrepLabels.cs",
+      "same": true,
+      "bytes": 4110
+    },
+    {
+      "path": "RecipeLab/Dishes/VegetablePrepLabels.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/VegetableSprites.cs",
+      "same": true,
+      "bytes": 1890
+    },
+    {
+      "path": "RecipeLab/Dishes/VegetableSprites.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/WhiteRagu.cs",
+      "same": true,
+      "bytes": 56573
+    },
+    {
+      "path": "RecipeLab/Dishes/WhiteRagu.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/YakiArt.cs",
+      "same": true,
+      "bytes": 6424
+    },
+    {
+      "path": "RecipeLab/Dishes/YakiArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Yakisoba.cs",
+      "same": true,
+      "bytes": 3541
+    },
+    {
+      "path": "RecipeLab/Dishes/Yakisoba.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/YesterdayCurry.cs",
+      "same": true,
+      "bytes": 4632
+    },
+    {
+      "path": "RecipeLab/Dishes/YesterdayCurry.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Yukhoe.cs",
+      "same": true,
+      "bytes": 35700
+    },
+    {
+      "path": "RecipeLab/Dishes/Yukhoe.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/YukhoeArt.cs",
+      "same": true,
+      "bytes": 25782
+    },
+    {
+      "path": "RecipeLab/Dishes/YukhoeArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/Yukjeon.cs",
+      "same": true,
+      "bytes": 55314
+    },
+    {
+      "path": "RecipeLab/Dishes/Yukjeon.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/YukjeonArt.cs",
+      "same": true,
+      "bytes": 16917
+    },
+    {
+      "path": "RecipeLab/Dishes/YukjeonArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes/YuzuSherbet.cs",
+      "same": true,
+      "bytes": 50315
+    },
+    {
+      "path": "RecipeLab/Dishes/YuzuSherbet.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Dishes.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "RecipeLab/Editor/DetailedPreparationAudit.cs",
+      "same": true,
+      "bytes": 8375
+    },
+    {
+      "path": "RecipeLab/Editor/DetailedPreparationAudit.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Editor/FriedRiceMenuArtPreview.cs",
+      "same": true,
+      "bytes": 7541
+    },
+    {
+      "path": "RecipeLab/Editor/FriedRiceMenuArtPreview.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Editor/GangContinuityAudit.cs",
+      "same": true,
+      "bytes": 11096
+    },
+    {
+      "path": "RecipeLab/Editor/GangContinuityAudit.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Editor/GangCutsAudit.cs",
+      "same": true,
+      "bytes": 13687
+    },
+    {
+      "path": "RecipeLab/Editor/GangCutsAudit.cs.meta",
+      "same": true,
+      "bytes": 62
+    },
+    {
+      "path": "RecipeLab/Editor/HouseBologneseAudit.cs",
+      "same": true,
+      "bytes": 13737
+    },
+    {
+      "path": "RecipeLab/Editor/HouseBologneseAudit.cs.meta",
+      "same": true,
+      "bytes": 62
+    },
+    {
+      "path": "RecipeLab/Editor/InteractionFlowAudit.cs",
+      "same": true,
+      "bytes": 12982
+    },
+    {
+      "path": "RecipeLab/Editor/InteractionFlowAudit.cs.meta",
+      "same": true,
+      "bytes": 62
+    },
+    {
+      "path": "RecipeLab/Editor/NoIdleFlowAudit.cs",
+      "same": true,
+      "bytes": 11046
+    },
+    {
+      "path": "RecipeLab/Editor/NoIdleFlowAudit.cs.meta",
+      "same": true,
+      "bytes": 62
+    },
+    {
+      "path": "RecipeLab/Editor/RecipeAudit.cs",
+      "same": true,
+      "bytes": 9551
+    },
+    {
+      "path": "RecipeLab/Editor/RecipeAudit.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Editor/RecipeLabSceneBuilder.cs",
+      "same": true,
+      "bytes": 22981
+    },
+    {
+      "path": "RecipeLab/Editor/RecipeLabSceneBuilder.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Editor/RecipePreviewAudit.cs",
+      "same": true,
+      "bytes": 4371
+    },
+    {
+      "path": "RecipeLab/Editor/RecipePreviewAudit.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Editor/RecipeRevisionAudit.cs",
+      "same": true,
+      "bytes": 4928
+    },
+    {
+      "path": "RecipeLab/Editor/RecipeRevisionAudit.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Editor/RecipeTextLayoutAudit.cs",
+      "same": true,
+      "bytes": 13027
+    },
+    {
+      "path": "RecipeLab/Editor/RecipeTextLayoutAudit.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Editor/ScenarioNextStageAudit.cs",
+      "same": true,
+      "bytes": 9014
+    },
+    {
+      "path": "RecipeLab/Editor/ScenarioNextStageAudit.cs.meta",
+      "same": true,
+      "bytes": 62
+    },
+    {
+      "path": "RecipeLab/Editor/ScenarioStageAudit.cs",
+      "same": true,
+      "bytes": 8171
+    },
+    {
+      "path": "RecipeLab/Editor/ScenarioStageAudit.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Editor/ScenarioStageImporter.cs",
+      "same": true,
+      "bytes": 732
+    },
+    {
+      "path": "RecipeLab/Editor/ScenarioStageImporter.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Editor/ScenarioThirdStageAudit.cs",
+      "same": true,
+      "bytes": 9018
+    },
+    {
+      "path": "RecipeLab/Editor/ScenarioThirdStageAudit.cs.meta",
+      "same": true,
+      "bytes": 62
+    },
+    {
+      "path": "RecipeLab/Editor/VegetablePreparationAudit.cs",
+      "same": true,
+      "bytes": 5997
+    },
+    {
+      "path": "RecipeLab/Editor/VegetablePreparationAudit.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Editor/VegetableSpriteImporter.cs",
+      "same": true,
+      "bytes": 773
+    },
+    {
+      "path": "RecipeLab/Editor/VegetableSpriteImporter.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Editor/VegetableSpriteScreenPreview.cs",
+      "same": true,
+      "bytes": 7248
+    },
+    {
+      "path": "RecipeLab/Editor/VegetableSpriteScreenPreview.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Editor.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "RecipeLab/HartsRecipes.txt",
+      "same": true,
+      "bytes": 79346
+    },
+    {
+      "path": "RecipeLab/HartsRecipes.txt.meta",
+      "same": true,
+      "bytes": 158
+    },
+    {
+      "path": "RecipeLab/RecipeArt.cs",
+      "same": true,
+      "bytes": 18322
+    },
+    {
+      "path": "RecipeLab/RecipeArt.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/RecipeBook.cs",
+      "same": true,
+      "bytes": 11086
+    },
+    {
+      "path": "RecipeLab/RecipeBook.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/RecipeCourse.cs",
+      "same": true,
+      "bytes": 24925
+    },
+    {
+      "path": "RecipeLab/RecipeCourse.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/RecipeFailurePilot.cs",
+      "same": true,
+      "bytes": 3952
+    },
+    {
+      "path": "RecipeLab/RecipeFailurePilot.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/RecipeFlow.cs",
+      "same": true,
+      "bytes": 10892
+    },
+    {
+      "path": "RecipeLab/RecipeFlow.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/RecipeFlowConfirm.cs",
+      "same": true,
+      "bytes": 2372
+    },
+    {
+      "path": "RecipeLab/RecipeFlowConfirm.cs.meta",
+      "same": true,
+      "bytes": 62
+    },
+    {
+      "path": "RecipeLab/RecipeLab.cs",
+      "same": true,
+      "bytes": 41174
+    },
+    {
+      "path": "RecipeLab/RecipeLab.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/RecipeLabAutoplay.cs",
+      "same": true,
+      "bytes": 4765
+    },
+    {
+      "path": "RecipeLab/RecipeLabAutoplay.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/RecipeLabPreview.cs",
+      "same": true,
+      "bytes": 6580
+    },
+    {
+      "path": "RecipeLab/RecipeLabPreview.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/RecipeLabTextLayout.cs",
+      "same": true,
+      "bytes": 10000
+    },
+    {
+      "path": "RecipeLab/RecipeLabTextLayout.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/RecipeMinigames.cs",
+      "same": true,
+      "bytes": 43052
+    },
+    {
+      "path": "RecipeLab/RecipeMinigames.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/RecipePilot.cs",
+      "same": true,
+      "bytes": 4726
+    },
+    {
+      "path": "RecipeLab/RecipePilot.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/RecipePlay.cs",
+      "same": true,
+      "bytes": 12591
+    },
+    {
+      "path": "RecipeLab/RecipePlay.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "RecipeLab/Resources/HartsRecipesRevised.txt",
+      "same": true,
+      "bytes": 115345
+    },
+    {
+      "path": "RecipeLab/Resources/HartsRecipesRevised.txt.meta",
+      "same": true,
+      "bytes": 158
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/01_eggplant_whole.png",
+      "same": true,
+      "bytes": 2023
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/01_eggplant_whole.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/02_eggplant_trimmed.png",
+      "same": true,
+      "bytes": 1871
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/02_eggplant_trimmed.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/03_eggplant_cut.png",
+      "same": true,
+      "bytes": 3029
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/03_eggplant_cut.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/04_eggplant_round.png",
+      "same": true,
+      "bytes": 2270
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/04_eggplant_round.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/05_eggplant_sweating.png",
+      "same": true,
+      "bytes": 3105
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/05_eggplant_sweating.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/06_eggplant_starch.png",
+      "same": true,
+      "bytes": 3673
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/06_eggplant_starch.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/07_starch_slurry.png",
+      "same": true,
+      "bytes": 3153
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/07_starch_slurry.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/08_pan_oil.png",
+      "same": true,
+      "bytes": 3038
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/08_pan_oil.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/09_pan_raw.png",
+      "same": true,
+      "bytes": 3956
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/09_pan_raw.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/10_pan_frying.png",
+      "same": true,
+      "bytes": 4054
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/10_pan_frying.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/11_pan_crisp.png",
+      "same": true,
+      "bytes": 4197
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/11_pan_crisp.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/12_eggplant_fried.png",
+      "same": true,
+      "bytes": 4067
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/12_eggplant_fried.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/13_eggplant_under.png",
+      "same": true,
+      "bytes": 3597
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/13_eggplant_under.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/14_eggplant_over.png",
+      "same": true,
+      "bytes": 4392
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/14_eggplant_over.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/15_draining_rack.png",
+      "same": true,
+      "bytes": 6163
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/15_draining_rack.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/16_served.png",
+      "same": true,
+      "bytes": 5993
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01/16_served.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A01.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/01_potato_whole.png",
+      "same": true,
+      "bytes": 3467
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/01_potato_whole.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/02_potato_peeled.png",
+      "same": true,
+      "bytes": 3083
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/02_potato_peeled.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/03_peelings.png",
+      "same": true,
+      "bytes": 3908
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/03_peelings.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/04_grater.png",
+      "same": true,
+      "bytes": 4450
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/04_grater.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/05_grated_potato.png",
+      "same": true,
+      "bytes": 5961
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/05_grated_potato.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/06_strainer.png",
+      "same": true,
+      "bytes": 6407
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/06_strainer.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/07_sediment.png",
+      "same": true,
+      "bytes": 3991
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/07_sediment.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/08_starch.png",
+      "same": true,
+      "bytes": 3198
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/08_starch.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/09_batter.png",
+      "same": true,
+      "bytes": 6069
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/09_batter.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/10_pan_raw.png",
+      "same": true,
+      "bytes": 4384
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/10_pan_raw.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/11_pan_edges.png",
+      "same": true,
+      "bytes": 4421
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/11_pan_edges.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/12_pan_golden.png",
+      "same": true,
+      "bytes": 4452
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/12_pan_golden.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/13_pancake_under.png",
+      "same": true,
+      "bytes": 4679
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/13_pancake_under.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/14_pancake_over.png",
+      "same": true,
+      "bytes": 5135
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/14_pancake_over.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/15_spatula.png",
+      "same": true,
+      "bytes": 3581
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/15_spatula.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/16_served.png",
+      "same": true,
+      "bytes": 6010
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02/16_served.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A02.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/01_zucchini_whole.png",
+      "same": true,
+      "bytes": 2705
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/01_zucchini_whole.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/02_zucchini_cut.png",
+      "same": true,
+      "bytes": 4935
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/02_zucchini_cut.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/03_chili_whole.png",
+      "same": true,
+      "bytes": 1444
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/03_chili_whole.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/04_chili_rings.png",
+      "same": true,
+      "bytes": 2079
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/04_chili_rings.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/05_onion_diced.png",
+      "same": true,
+      "bytes": 4248
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/05_onion_diced.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/06_scallion_rings.png",
+      "same": true,
+      "bytes": 3739
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/06_scallion_rings.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/07_tofu.png",
+      "same": true,
+      "bytes": 4001
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/07_tofu.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/08_pork_raw.png",
+      "same": true,
+      "bytes": 5118
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/08_pork_raw.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/09_pastes.png",
+      "same": true,
+      "bytes": 3136
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/09_pastes.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/10_pot_pork.png",
+      "same": true,
+      "bytes": 5472
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/10_pot_pork.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/11_pot_vegetables.png",
+      "same": true,
+      "bytes": 5566
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/11_pot_vegetables.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/12_pot_pastes.png",
+      "same": true,
+      "bytes": 5508
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/12_pot_pastes.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/13_pot_water.png",
+      "same": true,
+      "bytes": 5465
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/13_pot_water.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/14_pot_tofu.png",
+      "same": true,
+      "bytes": 5573
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/14_pot_tofu.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/15_pot_finished.png",
+      "same": true,
+      "bytes": 5587
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/15_pot_finished.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/16_spoon.png",
+      "same": true,
+      "bytes": 3548
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03/16_spoon.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03Fix/01_zucchini_whole.png",
+      "same": true,
+      "bytes": 2202
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03Fix/01_zucchini_whole.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03Fix/02_zucchini_section.png",
+      "same": true,
+      "bytes": 1511
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03Fix/02_zucchini_section.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03Fix/03_zucchini_half_face.png",
+      "same": true,
+      "bytes": 1435
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03Fix/03_zucchini_half_face.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03Fix/04_zucchini_half_down.png",
+      "same": true,
+      "bytes": 1259
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03Fix/04_zucchini_half_down.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03Fix/05_zucchini_plank.png",
+      "same": true,
+      "bytes": 1293
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03Fix/05_zucchini_plank.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03Fix/06_zucchini_stick.png",
+      "same": true,
+      "bytes": 634
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03Fix/06_zucchini_stick.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03Fix/07_zucchini_dice.png",
+      "same": true,
+      "bytes": 449
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03Fix/07_zucchini_dice.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03Fix/08_pot_empty.png",
+      "same": true,
+      "bytes": 3496
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03Fix/08_pot_empty.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A03Fix.meta",
+      "same": true,
+      "bytes": 80
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/01_scallion_whole.png",
+      "same": true,
+      "bytes": 1959
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/01_scallion_whole.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/02_scallion_trimmed.png",
+      "same": true,
+      "bytes": 1810
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/02_scallion_trimmed.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/03_scallion_sections.png",
+      "same": true,
+      "bytes": 2819
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/03_scallion_sections.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/04_scallion_roasted.png",
+      "same": true,
+      "bytes": 3008
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/04_scallion_roasted.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/05_udon_block.png",
+      "same": true,
+      "bytes": 4315
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/05_udon_block.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/06_udon_loose.png",
+      "same": true,
+      "bytes": 4554
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/06_udon_loose.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/07_water_jug.png",
+      "same": true,
+      "bytes": 4148
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/07_water_jug.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/08_tsuyu.png",
+      "same": true,
+      "bytes": 2853
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/08_tsuyu.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/09_pepper.png",
+      "same": true,
+      "bytes": 2356
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/09_pepper.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/10_pan_dry.png",
+      "same": true,
+      "bytes": 4330
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/10_pan_dry.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/11_pan_roast.png",
+      "same": true,
+      "bytes": 4398
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/11_pan_roast.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/12_pan_water.png",
+      "same": true,
+      "bytes": 4827
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/12_pan_water.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/13_pan_broth.png",
+      "same": true,
+      "bytes": 4729
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/13_pan_broth.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/14_pan_noodles.png",
+      "same": true,
+      "bytes": 5163
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/14_pan_noodles.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/15_chopsticks.png",
+      "same": true,
+      "bytes": 1765
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/15_chopsticks.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/16_served.png",
+      "same": true,
+      "bytes": 6594
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04/16_served.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A04.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/01_scallion_whole.png",
+      "same": true,
+      "bytes": 1784
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/01_scallion_whole.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/02_scallion_trimmed.png",
+      "same": true,
+      "bytes": 1665
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/02_scallion_trimmed.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/03_scallion_cut.png",
+      "same": true,
+      "bytes": 2250
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/03_scallion_cut.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/04_eggs_whole.png",
+      "same": true,
+      "bytes": 3134
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/04_eggs_whole.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/05_eggs_cracked.png",
+      "same": true,
+      "bytes": 4077
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/05_eggs_cracked.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/06_rice.png",
+      "same": true,
+      "bytes": 4441
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/06_rice.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/07_soy.png",
+      "same": true,
+      "bytes": 1780
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/07_soy.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/08_oil.png",
+      "same": true,
+      "bytes": 3370
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/08_oil.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/09_wok_oil.png",
+      "same": true,
+      "bytes": 4032
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/09_wok_oil.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/10_wok_scallion.png",
+      "same": true,
+      "bytes": 4564
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/10_wok_scallion.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/11_wok_eggs.png",
+      "same": true,
+      "bytes": 4666
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/11_wok_eggs.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/12_wok_scramble.png",
+      "same": true,
+      "bytes": 4640
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/12_wok_scramble.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/13_wok_rice.png",
+      "same": true,
+      "bytes": 4996
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/13_wok_rice.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/14_wok_soy.png",
+      "same": true,
+      "bytes": 5138
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/14_wok_soy.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/15_wok_finished.png",
+      "same": true,
+      "bytes": 4958
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/15_wok_finished.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/16_served.png",
+      "same": true,
+      "bytes": 5435
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05/16_served.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A05.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A06/01_kimchi_whole.png",
+      "same": true,
+      "bytes": 3583
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A06/01_kimchi_whole.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A06/02_kimchi_chopped.png",
+      "same": true,
+      "bytes": 2733
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A06/02_kimchi_chopped.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A06/03_kimchi_coarse_piece.png",
+      "same": true,
+      "bytes": 2286
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A06/03_kimchi_coarse_piece.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A06/04_kimchi_fine_piece.png",
+      "same": true,
+      "bytes": 1318
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A06/04_kimchi_fine_piece.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A06/05_flour_bag.png",
+      "same": true,
+      "bytes": 4130
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A06/05_flour_bag.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A06/06_juice_bowl.png",
+      "same": true,
+      "bytes": 2970
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A06/06_juice_bowl.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A06/07_batter_texture.png",
+      "same": true,
+      "bytes": 3024
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A06/07_batter_texture.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A06/08_pancake_texture.png",
+      "same": true,
+      "bytes": 3939
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A06/08_pancake_texture.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A06.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A07/01_pork_raw.png",
+      "same": true,
+      "bytes": 3657
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A07/01_pork_raw.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A07/02_pork_blanched.png",
+      "same": true,
+      "bytes": 3582
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A07/02_pork_blanched.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A07/03_pork_seared_up.png",
+      "same": true,
+      "bytes": 3764
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A07/03_pork_seared_up.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A07/04_pork_seared_down.png",
+      "same": true,
+      "bytes": 3777
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A07/04_pork_seared_down.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A07/05_pork_braised_up.png",
+      "same": true,
+      "bytes": 3582
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A07/05_pork_braised_up.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A07/06_pork_braised_down.png",
+      "same": true,
+      "bytes": 3721
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A07/06_pork_braised_down.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A07/07_ginger.png",
+      "same": true,
+      "bytes": 2489
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A07/07_ginger.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A07/08_anise.png",
+      "same": true,
+      "bytes": 1997
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A07/08_anise.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A07.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A08/01_beef_raw.png",
+      "same": true,
+      "bytes": 2607
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A08/01_beef_raw.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A08/02_beef_cooked.png",
+      "same": true,
+      "bytes": 2611
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A08/02_beef_cooked.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A08/03_zucchini_raw.png",
+      "same": true,
+      "bytes": 1940
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A08/03_zucchini_raw.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A08/04_zucchini_cooked.png",
+      "same": true,
+      "bytes": 1965
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A08/04_zucchini_cooked.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A08/05_tofu.png",
+      "same": true,
+      "bytes": 1946
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A08/05_tofu.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A08/06_onion.png",
+      "same": true,
+      "bytes": 1806
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A08/06_onion.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A08/07_egg_raw.png",
+      "same": true,
+      "bytes": 2123
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A08/07_egg_raw.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A08/08_egg_cooked.png",
+      "same": true,
+      "bytes": 2446
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A08/08_egg_cooked.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A08.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A09/01_zucchini_raw.png",
+      "same": true,
+      "bytes": 2104
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A09/01_zucchini_raw.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A09/02_zucchini_cooked.png",
+      "same": true,
+      "bytes": 2196
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A09/02_zucchini_cooked.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A09/03_onion_raw.png",
+      "same": true,
+      "bytes": 2018
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A09/03_onion_raw.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A09/04_onion_cooked.png",
+      "same": true,
+      "bytes": 2104
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A09/04_onion_cooked.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A09/05_tofu.png",
+      "same": true,
+      "bytes": 2202
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A09/05_tofu.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A09/06_potato_raw.png",
+      "same": true,
+      "bytes": 2032
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A09/06_potato_raw.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A09/07_potato_cooked.png",
+      "same": true,
+      "bytes": 2434
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A09/07_potato_cooked.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A09/08_paste.png",
+      "same": true,
+      "bytes": 2692
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A09/08_paste.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A09.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A10/01_tteok_dry.png",
+      "same": true,
+      "bytes": 1621
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A10/01_tteok_dry.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A10/02_tteok_wet.png",
+      "same": true,
+      "bytes": 1829
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A10/02_tteok_wet.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A10/03_beef_raw.png",
+      "same": true,
+      "bytes": 1819
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A10/03_beef_raw.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A10/04_beef_cooked.png",
+      "same": true,
+      "bytes": 1828
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A10/04_beef_cooked.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A10/05_egg_fold.png",
+      "same": true,
+      "bytes": 2836
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A10/05_egg_fold.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A10/06_egg_shreds.png",
+      "same": true,
+      "bytes": 2194
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A10/06_egg_shreds.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A10/07_soy_bottle.png",
+      "same": true,
+      "bytes": 2572
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A10/07_soy_bottle.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A10/08_tteok_bag.png",
+      "same": true,
+      "bytes": 4460
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A10/08_tteok_bag.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A10.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A11/01_tofu_plain.png",
+      "same": true,
+      "bytes": 2288
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A11/01_tofu_plain.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A11/02_tofu_soaked.png",
+      "same": true,
+      "bytes": 2717
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A11/02_tofu_soaked.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A11/03_tofu_broken.png",
+      "same": true,
+      "bytes": 2782
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A11/03_tofu_broken.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A11/04_pork_raw.png",
+      "same": true,
+      "bytes": 1852
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A11/04_pork_raw.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A11/05_pork_cooked.png",
+      "same": true,
+      "bytes": 1904
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A11/05_pork_cooked.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A11/06_garlic.png",
+      "same": true,
+      "bytes": 1596
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A11/06_garlic.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A11/07_ginger.png",
+      "same": true,
+      "bytes": 1111
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A11/07_ginger.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A11/08_bean_paste.png",
+      "same": true,
+      "bytes": 1965
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A11/08_bean_paste.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A11.meta",
+      "same": true,
+      "bytes": 80
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A12/01_wakame_dry.png",
+      "same": true,
+      "bytes": 949
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A12/01_wakame_dry.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A12/02_wakame_soaked.png",
+      "same": true,
+      "bytes": 2410
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A12/02_wakame_soaked.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A12/03_wakame_cooked.png",
+      "same": true,
+      "bytes": 2359
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A12/03_wakame_cooked.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A12/04_wakame_squeezed.png",
+      "same": true,
+      "bytes": 1914
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A12/04_wakame_squeezed.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A12/05_beef_raw.png",
+      "same": true,
+      "bytes": 2358
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A12/05_beef_raw.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A12/06_beef_cooked.png",
+      "same": true,
+      "bytes": 2343
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A12/06_beef_cooked.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A12/07_sesame_oil.png",
+      "same": true,
+      "bytes": 1918
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A12/07_sesame_oil.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A12/08_soy_bottle.png",
+      "same": true,
+      "bytes": 1800
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A12/08_soy_bottle.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A12.meta",
+      "same": true,
+      "bytes": 80
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A13/01_pork_raw.png",
+      "same": true,
+      "bytes": 3853
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A13/01_pork_raw.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A13/02_pork_cooked.png",
+      "same": true,
+      "bytes": 3809
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A13/02_pork_cooked.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A13/03_slice_raw.png",
+      "same": true,
+      "bytes": 2642
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A13/03_slice_raw.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A13/04_slice_cooked.png",
+      "same": true,
+      "bytes": 2620
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A13/04_slice_cooked.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A13/05_onion_raw.png",
+      "same": true,
+      "bytes": 3687
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A13/05_onion_raw.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A13/06_onion_cooked.png",
+      "same": true,
+      "bytes": 3730
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A13/06_onion_cooked.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A13/07_garlic.png",
+      "same": true,
+      "bytes": 1780
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A13/07_garlic.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A13/08_shrimp.png",
+      "same": true,
+      "bytes": 1312
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A13/08_shrimp.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A13.meta",
+      "same": true,
+      "bytes": 80
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14/01_broccoli.png",
+      "same": true,
+      "bytes": 3406
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14/01_broccoli.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14/02_olive.png",
+      "same": true,
+      "bytes": 1903
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14/02_olive.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14/03_cheese_wedge.png",
+      "same": true,
+      "bytes": 2972
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14/03_cheese_wedge.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14/04_cheese_flake.png",
+      "same": true,
+      "bytes": 1175
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14/04_cheese_flake.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14/05_cheese_melted.png",
+      "same": true,
+      "bytes": 1982
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14/05_cheese_melted.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14/06_cheese_toasted.png",
+      "same": true,
+      "bytes": 2185
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14/06_cheese_toasted.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14/07_sauce_texture.png",
+      "same": true,
+      "bytes": 3165
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14/07_sauce_texture.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14/08_pasta_texture.png",
+      "same": true,
+      "bytes": 1228
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14/08_pasta_texture.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14.meta",
+      "same": true,
+      "bytes": 80
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14House/01_beef_raw.png",
+      "same": true,
+      "bytes": 6539
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14House/01_beef_raw.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14House/02_beef_browned.png",
+      "same": true,
+      "bytes": 6317
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14House/02_beef_browned.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14House/03_garlic_clove.png",
+      "same": true,
+      "bytes": 6017
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14House/03_garlic_clove.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14House/04_garlic_minced.png",
+      "same": true,
+      "bytes": 5545
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14House/04_garlic_minced.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14House/05_tomato_whole.png",
+      "same": true,
+      "bytes": 5088
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14House/05_tomato_whole.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14House/06_tomato_crushed.png",
+      "same": true,
+      "bytes": 5250
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14House/06_tomato_crushed.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14House/07_wine_pitcher.png",
+      "same": true,
+      "bytes": 6724
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14House/07_wine_pitcher.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14House/08_olive_oil.png",
+      "same": true,
+      "bytes": 4806
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14House/08_olive_oil.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A14House.meta",
+      "same": true,
+      "bytes": 80
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A15/01_cucumber_whole.png",
+      "same": true,
+      "bytes": 1712
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A15/01_cucumber_whole.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A15/02_cucumber_half.png",
+      "same": true,
+      "bytes": 1850
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A15/02_cucumber_half.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A15/03_cucumber_strip.png",
+      "same": true,
+      "bytes": 575
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A15/03_cucumber_strip.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A15/04_egg_whole.png",
+      "same": true,
+      "bytes": 1692
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A15/04_egg_whole.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A15/05_egg_half.png",
+      "same": true,
+      "bytes": 2031
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A15/05_egg_half.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A15/06_somen_bundle.png",
+      "same": true,
+      "bytes": 1851
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A15/06_somen_bundle.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A15/07_noodle_texture.png",
+      "same": true,
+      "bytes": 749
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A15/07_noodle_texture.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A15/08_sauce_texture.png",
+      "same": true,
+      "bytes": 2171
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A15/08_sauce_texture.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages/A15.meta",
+      "same": true,
+      "bytes": 80
+    },
+    {
+      "path": "RecipeLab/Resources/ScenarioStages.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/OnionChunk.png",
+      "same": true,
+      "bytes": 206
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/OnionChunk.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/OnionDice.png",
+      "same": true,
+      "bytes": 152
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/OnionDice.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/OnionDicePile.png",
+      "same": true,
+      "bytes": 978
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/OnionDicePile.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/OnionFace.png",
+      "same": true,
+      "bytes": 1390
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/OnionFace.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/OnionHalf.png",
+      "same": true,
+      "bytes": 1733
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/OnionHalf.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/OnionPeeled.png",
+      "same": true,
+      "bytes": 3511
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/OnionPeeled.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/OnionQuarter.png",
+      "same": true,
+      "bytes": 1102
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/OnionQuarter.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/OnionSlice.png",
+      "same": true,
+      "bytes": 247
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/OnionSlice.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/OnionWhole.png",
+      "same": true,
+      "bytes": 3729
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/OnionWhole.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/ScallionGreenBias.png",
+      "same": true,
+      "bytes": 262
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/ScallionGreenBias.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/ScallionGreenRing.png",
+      "same": true,
+      "bytes": 210
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/ScallionGreenRing.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/ScallionGreenTube.png",
+      "same": true,
+      "bytes": 295
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/ScallionGreenTube.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/ScallionTrimmed.png",
+      "same": true,
+      "bytes": 3462
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/ScallionTrimmed.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/ScallionWhiteBias.png",
+      "same": true,
+      "bytes": 281
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/ScallionWhiteBias.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/ScallionWhiteRing.png",
+      "same": true,
+      "bytes": 187
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/ScallionWhiteRing.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/ScallionWhiteTube.png",
+      "same": true,
+      "bytes": 319
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/ScallionWhiteTube.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/ScallionWhole.png",
+      "same": true,
+      "bytes": 4717
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables/ScallionWhole.png.meta",
+      "same": true,
+      "bytes": 3364
+    },
+    {
+      "path": "RecipeLab/Resources/Vegetables.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "RecipeLab/Resources.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "RecipeLab.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources/Business/Menus/EggFriedRice.png",
+      "same": true,
+      "bytes": 113715
+    },
+    {
+      "path": "Resources/Business/Menus/EggFriedRice.png.meta",
+      "same": true,
+      "bytes": 3976
+    },
+    {
+      "path": "Resources/Business/Menus/GenrokuBeefUdon.png",
+      "same": true,
+      "bytes": 108975
+    },
+    {
+      "path": "Resources/Business/Menus/GenrokuBeefUdon.png.meta",
+      "same": true,
+      "bytes": 3980
+    },
+    {
+      "path": "Resources/Business/Menus/GenrokuUdon.png",
+      "same": true,
+      "bytes": 96850
+    },
+    {
+      "path": "Resources/Business/Menus/GenrokuUdon.png.meta",
+      "same": true,
+      "bytes": 3968
+    },
+    {
+      "path": "Resources/Business/Menus/GoldenPotatoPancake.png",
+      "same": true,
+      "bytes": 95824
+    },
+    {
+      "path": "Resources/Business/Menus/GoldenPotatoPancake.png.meta",
+      "same": true,
+      "bytes": 3992
+    },
+    {
+      "path": "Resources/Business/Menus.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources/Business/ShopAtWork.png",
+      "same": true,
+      "bytes": 2334579
+    },
+    {
+      "path": "Resources/Business/ShopAtWork.png.meta",
+      "same": true,
+      "bytes": 3967
+    },
+    {
+      "path": "Resources/Business/ShopEvening.png",
+      "same": true,
+      "bytes": 2063910
+    },
+    {
+      "path": "Resources/Business/ShopEvening.png.meta",
+      "same": true,
+      "bytes": 3970
+    },
+    {
+      "path": "Resources/Business/ShopOpen.png",
+      "same": true,
+      "bytes": 1813525
+    },
+    {
+      "path": "Resources/Business/ShopOpen.png.meta",
+      "same": true,
+      "bytes": 3961
+    },
+    {
+      "path": "Resources/Business/Weather/Clear.png",
+      "same": true,
+      "bytes": 8575
+    },
+    {
+      "path": "Resources/Business/Weather/Clear.png.meta",
+      "same": true,
+      "bytes": 3950
+    },
+    {
+      "path": "Resources/Business/Weather/Cloudy.png",
+      "same": true,
+      "bytes": 7570
+    },
+    {
+      "path": "Resources/Business/Weather/Cloudy.png.meta",
+      "same": true,
+      "bytes": 3953
+    },
+    {
+      "path": "Resources/Business/Weather/Rain.png",
+      "same": true,
+      "bytes": 9528
+    },
+    {
+      "path": "Resources/Business/Weather/Rain.png.meta",
+      "same": true,
+      "bytes": 3944
+    },
+    {
+      "path": "Resources/Business/Weather/Snow.png",
+      "same": true,
+      "bytes": 10668
+    },
+    {
+      "path": "Resources/Business/Weather/Snow.png.meta",
+      "same": true,
+      "bytes": 3947
+    },
+    {
+      "path": "Resources/Business/Weather.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources/Business.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources/Cutscenes/AmyVisit/01.png",
+      "same": true,
+      "bytes": 1977055
+    },
+    {
+      "path": "Resources/Cutscenes/AmyVisit/01.png.meta",
+      "same": true,
+      "bytes": 3945
+    },
+    {
+      "path": "Resources/Cutscenes/AmyVisit/02.png",
+      "same": true,
+      "bytes": 2066662
+    },
+    {
+      "path": "Resources/Cutscenes/AmyVisit/02.png.meta",
+      "same": true,
+      "bytes": 3945
+    },
+    {
+      "path": "Resources/Cutscenes/AmyVisit/03.png",
+      "same": true,
+      "bytes": 1887195
+    },
+    {
+      "path": "Resources/Cutscenes/AmyVisit/03.png.meta",
+      "same": true,
+      "bytes": 3942
+    },
+    {
+      "path": "Resources/Cutscenes/AmyVisit/04.png",
+      "same": true,
+      "bytes": 2039099
+    },
+    {
+      "path": "Resources/Cutscenes/AmyVisit/04.png.meta",
+      "same": true,
+      "bytes": 3942
+    },
+    {
+      "path": "Resources/Cutscenes/AmyVisit/05.png",
+      "same": true,
+      "bytes": 1736576
+    },
+    {
+      "path": "Resources/Cutscenes/AmyVisit/05.png.meta",
+      "same": true,
+      "bytes": 3944
+    },
+    {
+      "path": "Resources/Cutscenes/AmyVisit.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources/Cutscenes/AmyVisit.txt",
+      "same": true,
+      "bytes": 1303
+    },
+    {
+      "path": "Resources/Cutscenes/AmyVisit.txt.meta",
+      "same": true,
+      "bytes": 158
+    },
+    {
+      "path": "Resources/Cutscenes/BeefUdonTasting/04.png",
+      "same": true,
+      "bytes": 1690403
+    },
+    {
+      "path": "Resources/Cutscenes/BeefUdonTasting/04.png.meta",
+      "same": true,
+      "bytes": 3941
+    },
+    {
+      "path": "Resources/Cutscenes/BeefUdonTasting/05.png",
+      "same": true,
+      "bytes": 1754129
+    },
+    {
+      "path": "Resources/Cutscenes/BeefUdonTasting/05.png.meta",
+      "same": true,
+      "bytes": 3944
+    },
+    {
+      "path": "Resources/Cutscenes/BeefUdonTasting/06.png",
+      "same": true,
+      "bytes": 1702734
+    },
+    {
+      "path": "Resources/Cutscenes/BeefUdonTasting/06.png.meta",
+      "same": true,
+      "bytes": 3938
+    },
+    {
+      "path": "Resources/Cutscenes/BeefUdonTasting.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources/Cutscenes/BeefUdonTasting.txt",
+      "same": true,
+      "bytes": 1321
+    },
+    {
+      "path": "Resources/Cutscenes/BeefUdonTasting.txt.meta",
+      "same": true,
+      "bytes": 158
+    },
+    {
+      "path": "Resources/Cutscenes/BeefUdonVisit/01.png",
+      "same": true,
+      "bytes": 1821624
+    },
+    {
+      "path": "Resources/Cutscenes/BeefUdonVisit/01.png.meta",
+      "same": true,
+      "bytes": 3944
+    },
+    {
+      "path": "Resources/Cutscenes/BeefUdonVisit/02.png",
+      "same": true,
+      "bytes": 1724118
+    },
+    {
+      "path": "Resources/Cutscenes/BeefUdonVisit/02.png.meta",
+      "same": true,
+      "bytes": 3944
+    },
+    {
+      "path": "Resources/Cutscenes/BeefUdonVisit/03.png",
+      "same": true,
+      "bytes": 1706322
+    },
+    {
+      "path": "Resources/Cutscenes/BeefUdonVisit/03.png.meta",
+      "same": true,
+      "bytes": 3941
+    },
+    {
+      "path": "Resources/Cutscenes/BeefUdonVisit.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources/Cutscenes/BeefUdonVisit.txt",
+      "same": true,
+      "bytes": 1517
+    },
+    {
+      "path": "Resources/Cutscenes/BeefUdonVisit.txt.meta",
+      "same": true,
+      "bytes": 158
+    },
+    {
+      "path": "Resources/Cutscenes/DunTasting/06.png",
+      "same": true,
+      "bytes": 1975330
+    },
+    {
+      "path": "Resources/Cutscenes/DunTasting/06.png.meta",
+      "same": true,
+      "bytes": 3944
+    },
+    {
+      "path": "Resources/Cutscenes/DunTasting.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources/Cutscenes/DunTasting.txt",
+      "same": true,
+      "bytes": 1573
+    },
+    {
+      "path": "Resources/Cutscenes/DunTasting.txt.meta",
+      "same": true,
+      "bytes": 158
+    },
+    {
+      "path": "Resources/Cutscenes/DunVisit/01.png",
+      "same": true,
+      "bytes": 1851133
+    },
+    {
+      "path": "Resources/Cutscenes/DunVisit/01.png.meta",
+      "same": true,
+      "bytes": 3944
+    },
+    {
+      "path": "Resources/Cutscenes/DunVisit/02.png",
+      "same": true,
+      "bytes": 1921176
+    },
+    {
+      "path": "Resources/Cutscenes/DunVisit/02.png.meta",
+      "same": true,
+      "bytes": 3944
+    },
+    {
+      "path": "Resources/Cutscenes/DunVisit/03.png",
+      "same": true,
+      "bytes": 1959928
+    },
+    {
+      "path": "Resources/Cutscenes/DunVisit/03.png.meta",
+      "same": true,
+      "bytes": 3944
+    },
+    {
+      "path": "Resources/Cutscenes/DunVisit/04.png",
+      "same": true,
+      "bytes": 1961687
+    },
+    {
+      "path": "Resources/Cutscenes/DunVisit/04.png.meta",
+      "same": true,
+      "bytes": 3944
+    },
+    {
+      "path": "Resources/Cutscenes/DunVisit/05.png",
+      "same": true,
+      "bytes": 1865763
+    },
+    {
+      "path": "Resources/Cutscenes/DunVisit/05.png.meta",
+      "same": true,
+      "bytes": 3944
+    },
+    {
+      "path": "Resources/Cutscenes/DunVisit.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources/Cutscenes/DunVisit.txt",
+      "same": true,
+      "bytes": 4238
+    },
+    {
+      "path": "Resources/Cutscenes/DunVisit.txt.meta",
+      "same": true,
+      "bytes": 158
+    },
+    {
+      "path": "Resources/Cutscenes/Intro/01.png",
+      "same": true,
+      "bytes": 1585648
+    },
+    {
+      "path": "Resources/Cutscenes/Intro/01.png.meta",
+      "same": true,
+      "bytes": 3945
+    },
+    {
+      "path": "Resources/Cutscenes/Intro/02.png",
+      "same": true,
+      "bytes": 1479310
+    },
+    {
+      "path": "Resources/Cutscenes/Intro/02.png.meta",
+      "same": true,
+      "bytes": 3945
+    },
+    {
+      "path": "Resources/Cutscenes/Intro/03.png",
+      "same": true,
+      "bytes": 1639721
+    },
+    {
+      "path": "Resources/Cutscenes/Intro/03.png.meta",
+      "same": true,
+      "bytes": 3942
+    },
+    {
+      "path": "Resources/Cutscenes/Intro/04.png",
+      "same": true,
+      "bytes": 1715436
+    },
+    {
+      "path": "Resources/Cutscenes/Intro/04.png.meta",
+      "same": true,
+      "bytes": 3942
+    },
+    {
+      "path": "Resources/Cutscenes/Intro/05.png",
+      "same": true,
+      "bytes": 1433556
+    },
+    {
+      "path": "Resources/Cutscenes/Intro/05.png.meta",
+      "same": true,
+      "bytes": 3945
+    },
+    {
+      "path": "Resources/Cutscenes/Intro/06.png",
+      "same": true,
+      "bytes": 1117004
+    },
+    {
+      "path": "Resources/Cutscenes/Intro/06.png.meta",
+      "same": true,
+      "bytes": 3939
+    },
+    {
+      "path": "Resources/Cutscenes/Intro/07.png",
+      "same": true,
+      "bytes": 1580459
+    },
+    {
+      "path": "Resources/Cutscenes/Intro/07.png.meta",
+      "same": true,
+      "bytes": 3942
+    },
+    {
+      "path": "Resources/Cutscenes/Intro/08.png",
+      "same": true,
+      "bytes": 1469019
+    },
+    {
+      "path": "Resources/Cutscenes/Intro/08.png.meta",
+      "same": true,
+      "bytes": 3942
+    },
+    {
+      "path": "Resources/Cutscenes/Intro/09.png",
+      "same": true,
+      "bytes": 1713577
+    },
+    {
+      "path": "Resources/Cutscenes/Intro/09.png.meta",
+      "same": true,
+      "bytes": 3945
+    },
+    {
+      "path": "Resources/Cutscenes/Intro.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources/Cutscenes/Intro.txt",
+      "same": true,
+      "bytes": 2441
+    },
+    {
+      "path": "Resources/Cutscenes/Intro.txt.meta",
+      "same": true,
+      "bytes": 158
+    },
+    {
+      "path": "Resources/Cutscenes/PotatoTasting/01.png",
+      "same": true,
+      "bytes": 1567210
+    },
+    {
+      "path": "Resources/Cutscenes/PotatoTasting/01.png.meta",
+      "same": true,
+      "bytes": 3944
+    },
+    {
+      "path": "Resources/Cutscenes/PotatoTasting/02.png",
+      "same": true,
+      "bytes": 1559094
+    },
+    {
+      "path": "Resources/Cutscenes/PotatoTasting/02.png.meta",
+      "same": true,
+      "bytes": 3944
+    },
+    {
+      "path": "Resources/Cutscenes/PotatoTasting/03.png",
+      "same": true,
+      "bytes": 1536028
+    },
+    {
+      "path": "Resources/Cutscenes/PotatoTasting/03.png.meta",
+      "same": true,
+      "bytes": 3941
+    },
+    {
+      "path": "Resources/Cutscenes/PotatoTasting/04.png",
+      "same": true,
+      "bytes": 1557569
+    },
+    {
+      "path": "Resources/Cutscenes/PotatoTasting/04.png.meta",
+      "same": true,
+      "bytes": 3941
+    },
+    {
+      "path": "Resources/Cutscenes/PotatoTasting/05.png",
+      "same": true,
+      "bytes": 1655328
+    },
+    {
+      "path": "Resources/Cutscenes/PotatoTasting/05.png.meta",
+      "same": true,
+      "bytes": 3944
+    },
+    {
+      "path": "Resources/Cutscenes/PotatoTasting/06.png",
+      "same": true,
+      "bytes": 1556428
+    },
+    {
+      "path": "Resources/Cutscenes/PotatoTasting/06.png.meta",
+      "same": true,
+      "bytes": 3938
+    },
+    {
+      "path": "Resources/Cutscenes/PotatoTasting.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources/Cutscenes/PotatoTasting.txt",
+      "same": true,
+      "bytes": 2002
+    },
+    {
+      "path": "Resources/Cutscenes/PotatoTasting.txt.meta",
+      "same": true,
+      "bytes": 158
+    },
+    {
+      "path": "Resources/Cutscenes/WilterTasting/06.png",
+      "same": true,
+      "bytes": 1679240
+    },
+    {
+      "path": "Resources/Cutscenes/WilterTasting/06.png.meta",
+      "same": true,
+      "bytes": 3938
+    },
+    {
+      "path": "Resources/Cutscenes/WilterTasting.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources/Cutscenes/WilterTasting.txt",
+      "same": true,
+      "bytes": 902
+    },
+    {
+      "path": "Resources/Cutscenes/WilterTasting.txt.meta",
+      "same": true,
+      "bytes": 158
+    },
+    {
+      "path": "Resources/Cutscenes/WilterVisit/01.png",
+      "same": true,
+      "bytes": 2103303
+    },
+    {
+      "path": "Resources/Cutscenes/WilterVisit/01.png.meta",
+      "same": true,
+      "bytes": 3944
+    },
+    {
+      "path": "Resources/Cutscenes/WilterVisit/02.png",
+      "same": true,
+      "bytes": 1831985
+    },
+    {
+      "path": "Resources/Cutscenes/WilterVisit/02.png.meta",
+      "same": true,
+      "bytes": 3944
+    },
+    {
+      "path": "Resources/Cutscenes/WilterVisit/03.png",
+      "same": true,
+      "bytes": 1907185
+    },
+    {
+      "path": "Resources/Cutscenes/WilterVisit/03.png.meta",
+      "same": true,
+      "bytes": 3941
+    },
+    {
+      "path": "Resources/Cutscenes/WilterVisit/04.png",
+      "same": true,
+      "bytes": 1774351
+    },
+    {
+      "path": "Resources/Cutscenes/WilterVisit/04.png.meta",
+      "same": true,
+      "bytes": 3941
+    },
+    {
+      "path": "Resources/Cutscenes/WilterVisit/05.png",
+      "same": true,
+      "bytes": 1669694
+    },
+    {
+      "path": "Resources/Cutscenes/WilterVisit/05.png.meta",
+      "same": true,
+      "bytes": 3944
+    },
+    {
+      "path": "Resources/Cutscenes/WilterVisit.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources/Cutscenes/WilterVisit.txt",
+      "same": true,
+      "bytes": 2171
+    },
+    {
+      "path": "Resources/Cutscenes/WilterVisit.txt.meta",
+      "same": true,
+      "bytes": 158
+    },
+    {
+      "path": "Resources/Cutscenes.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources/Market/HartzWalk.png",
+      "same": true,
+      "bytes": 39882
+    },
+    {
+      "path": "Resources/Market/HartzWalk.png.meta",
+      "same": true,
+      "bytes": 3964
+    },
+    {
+      "path": "Resources/Market/Icons/beef.png",
+      "same": true,
+      "bytes": 14370
+    },
+    {
+      "path": "Resources/Market/Icons/beef.png.meta",
+      "same": true,
+      "bytes": 3946
+    },
+    {
+      "path": "Resources/Market/Icons/board.png",
+      "same": true,
+      "bytes": 14737
+    },
+    {
+      "path": "Resources/Market/Icons/board.png.meta",
+      "same": true,
+      "bytes": 3949
+    },
+    {
+      "path": "Resources/Market/Icons/carrot.png",
+      "same": true,
+      "bytes": 19023
+    },
+    {
+      "path": "Resources/Market/Icons/carrot.png.meta",
+      "same": true,
+      "bytes": 3952
+    },
+    {
+      "path": "Resources/Market/Icons/chicken.png",
+      "same": true,
+      "bytes": 15524
+    },
+    {
+      "path": "Resources/Market/Icons/chicken.png.meta",
+      "same": true,
+      "bytes": 3955
+    },
+    {
+      "path": "Resources/Market/Icons/clam.png",
+      "same": true,
+      "bytes": 16106
+    },
+    {
+      "path": "Resources/Market/Icons/clam.png.meta",
+      "same": true,
+      "bytes": 3946
+    },
+    {
+      "path": "Resources/Market/Icons/flour.png",
+      "same": true,
+      "bytes": 13179
+    },
+    {
+      "path": "Resources/Market/Icons/flour.png.meta",
+      "same": true,
+      "bytes": 3948
+    },
+    {
+      "path": "Resources/Market/Icons/kelp.png",
+      "same": true,
+      "bytes": 18919
+    },
+    {
+      "path": "Resources/Market/Icons/kelp.png.meta",
+      "same": true,
+      "bytes": 3949
+    },
+    {
+      "path": "Resources/Market/Icons/ladle.png",
+      "same": true,
+      "bytes": 12102
+    },
+    {
+      "path": "Resources/Market/Icons/ladle.png.meta",
+      "same": true,
+      "bytes": 3948
+    },
+    {
+      "path": "Resources/Market/Icons/mackerel.png",
+      "same": true,
+      "bytes": 17204
+    },
+    {
+      "path": "Resources/Market/Icons/mackerel.png.meta",
+      "same": true,
+      "bytes": 3958
+    },
+    {
+      "path": "Resources/Market/Icons/mince.png",
+      "same": true,
+      "bytes": 17324
+    },
+    {
+      "path": "Resources/Market/Icons/mince.png.meta",
+      "same": true,
+      "bytes": 3952
+    },
+    {
+      "path": "Resources/Market/Icons/noodle.png",
+      "same": true,
+      "bytes": 15405
+    },
+    {
+      "path": "Resources/Market/Icons/noodle.png.meta",
+      "same": true,
+      "bytes": 3952
+    },
+    {
+      "path": "Resources/Market/Icons/oil.png",
+      "same": true,
+      "bytes": 11386
+    },
+    {
+      "path": "Resources/Market/Icons/oil.png.meta",
+      "same": true,
+      "bytes": 3945
+    },
+    {
+      "path": "Resources/Market/Icons/onion.png",
+      "same": true,
+      "bytes": 16751
+    },
+    {
+      "path": "Resources/Market/Icons/onion.png.meta",
+      "same": true,
+      "bytes": 3952
+    },
+    {
+      "path": "Resources/Market/Icons/pan.png",
+      "same": true,
+      "bytes": 13570
+    },
+    {
+      "path": "Resources/Market/Icons/pan.png.meta",
+      "same": true,
+      "bytes": 3943
+    },
+    {
+      "path": "Resources/Market/Icons/pepper.png",
+      "same": true,
+      "bytes": 7030
+    },
+    {
+      "path": "Resources/Market/Icons/pepper.png.meta",
+      "same": true,
+      "bytes": 3951
+    },
+    {
+      "path": "Resources/Market/Icons/pork.png",
+      "same": true,
+      "bytes": 15065
+    },
+    {
+      "path": "Resources/Market/Icons/pork.png.meta",
+      "same": true,
+      "bytes": 3946
+    },
+    {
+      "path": "Resources/Market/Icons/pot.png",
+      "same": true,
+      "bytes": 13919
+    },
+    {
+      "path": "Resources/Market/Icons/pot.png.meta",
+      "same": true,
+      "bytes": 3943
+    },
+    {
+      "path": "Resources/Market/Icons/potato.png",
+      "same": true,
+      "bytes": 13888
+    },
+    {
+      "path": "Resources/Market/Icons/potato.png.meta",
+      "same": true,
+      "bytes": 3952
+    },
+    {
+      "path": "Resources/Market/Icons/salt.png",
+      "same": true,
+      "bytes": 13326
+    },
+    {
+      "path": "Resources/Market/Icons/salt.png.meta",
+      "same": true,
+      "bytes": 3948
+    },
+    {
+      "path": "Resources/Market/Icons/scallion.png",
+      "same": true,
+      "bytes": 16458
+    },
+    {
+      "path": "Resources/Market/Icons/scallion.png.meta",
+      "same": true,
+      "bytes": 3961
+    },
+    {
+      "path": "Resources/Market/Icons/shrimp.png",
+      "same": true,
+      "bytes": 18140
+    },
+    {
+      "path": "Resources/Market/Icons/shrimp.png.meta",
+      "same": true,
+      "bytes": 3955
+    },
+    {
+      "path": "Resources/Market/Icons/soy.png",
+      "same": true,
+      "bytes": 8140
+    },
+    {
+      "path": "Resources/Market/Icons/soy.png.meta",
+      "same": true,
+      "bytes": 3945
+    },
+    {
+      "path": "Resources/Market/Icons/tsuyu.png",
+      "same": true,
+      "bytes": 6690
+    },
+    {
+      "path": "Resources/Market/Icons/tsuyu.png.meta",
+      "same": true,
+      "bytes": 3948
+    },
+    {
+      "path": "Resources/Market/Icons.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources/Market/RowNormal.png",
+      "same": true,
+      "bytes": 110416
+    },
+    {
+      "path": "Resources/Market/RowNormal.png.meta",
+      "same": true,
+      "bytes": 3958
+    },
+    {
+      "path": "Resources/Market/RowPicked.png",
+      "same": true,
+      "bytes": 128534
+    },
+    {
+      "path": "Resources/Market/RowPicked.png.meta",
+      "same": true,
+      "bytes": 3964
+    },
+    {
+      "path": "Resources/Market/Street.png",
+      "same": true,
+      "bytes": 3672830
+    },
+    {
+      "path": "Resources/Market/Street.png.meta",
+      "same": true,
+      "bytes": 3954
+    },
+    {
+      "path": "Resources/Market/Windows/butcher.png",
+      "same": true,
+      "bytes": 1843587
+    },
+    {
+      "path": "Resources/Market/Windows/butcher.png.meta",
+      "same": true,
+      "bytes": 3960
+    },
+    {
+      "path": "Resources/Market/Windows/cookware.png",
+      "same": true,
+      "bytes": 1785695
+    },
+    {
+      "path": "Resources/Market/Windows/cookware.png.meta",
+      "same": true,
+      "bytes": 3960
+    },
+    {
+      "path": "Resources/Market/Windows/general.png",
+      "same": true,
+      "bytes": 1830130
+    },
+    {
+      "path": "Resources/Market/Windows/general.png.meta",
+      "same": true,
+      "bytes": 3960
+    },
+    {
+      "path": "Resources/Market/Windows/produce.png",
+      "same": true,
+      "bytes": 1766639
+    },
+    {
+      "path": "Resources/Market/Windows/produce.png.meta",
+      "same": true,
+      "bytes": 3957
+    },
+    {
+      "path": "Resources/Market/Windows/seafood.png",
+      "same": true,
+      "bytes": 1854413
+    },
+    {
+      "path": "Resources/Market/Windows/seafood.png.meta",
+      "same": true,
+      "bytes": 3960
+    },
+    {
+      "path": "Resources/Market/Windows.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources/Market.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources/Title/Background.png",
+      "same": true,
+      "bytes": 987999
+    },
+    {
+      "path": "Resources/Title/Background.png.meta",
+      "same": true,
+      "bytes": 501
+    },
+    {
+      "path": "Resources/Title/Continue.png",
+      "same": true,
+      "bytes": 603
+    },
+    {
+      "path": "Resources/Title/Continue.png.meta",
+      "same": true,
+      "bytes": 501
+    },
+    {
+      "path": "Resources/Title/Divider.png",
+      "same": true,
+      "bytes": 4123
+    },
+    {
+      "path": "Resources/Title/Divider.png.meta",
+      "same": true,
+      "bytes": 501
+    },
+    {
+      "path": "Resources/Title/NewGame.png",
+      "same": true,
+      "bytes": 562
+    },
+    {
+      "path": "Resources/Title/NewGame.png.meta",
+      "same": true,
+      "bytes": 501
+    },
+    {
+      "path": "Resources/Title/Quit.png",
+      "same": true,
+      "bytes": 480
+    },
+    {
+      "path": "Resources/Title/Quit.png.meta",
+      "same": true,
+      "bytes": 501
+    },
+    {
+      "path": "Resources/Title/Settings.png",
+      "same": true,
+      "bytes": 498
+    },
+    {
+      "path": "Resources/Title/Settings.png.meta",
+      "same": true,
+      "bytes": 501
+    },
+    {
+      "path": "Resources/Title/Subtitle.png",
+      "same": true,
+      "bytes": 25138
+    },
+    {
+      "path": "Resources/Title/Subtitle.png.meta",
+      "same": true,
+      "bytes": 501
+    },
+    {
+      "path": "Resources/Title/Title.png",
+      "same": true,
+      "bytes": 32804
+    },
+    {
+      "path": "Resources/Title/Title.png.meta",
+      "same": true,
+      "bytes": 501
+    },
+    {
+      "path": "Resources/Title.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources/Town/GuildInside.png",
+      "same": true,
+      "bytes": 2144752
+    },
+    {
+      "path": "Resources/Town/GuildInside.png.meta",
+      "same": true,
+      "bytes": 3970
+    },
+    {
+      "path": "Resources/Town/HomeGold.png",
+      "same": true,
+      "bytes": 45769
+    },
+    {
+      "path": "Resources/Town/HomeGold.png.meta",
+      "same": true,
+      "bytes": 5798
+    },
+    {
+      "path": "Resources/Town/MarketGold.png",
+      "same": true,
+      "bytes": 29593
+    },
+    {
+      "path": "Resources/Town/MarketGold.png.meta",
+      "same": true,
+      "bytes": 5798
+    },
+    {
+      "path": "Resources/Town/Plaques/Dock.png",
+      "same": true,
+      "bytes": 25438
+    },
+    {
+      "path": "Resources/Town/Plaques/Dock.png.meta",
+      "same": true,
+      "bytes": 5798
+    },
+    {
+      "path": "Resources/Town/Plaques/Guild.png",
+      "same": true,
+      "bytes": 20452
+    },
+    {
+      "path": "Resources/Town/Plaques/Guild.png.meta",
+      "same": true,
+      "bytes": 5798
+    },
+    {
+      "path": "Resources/Town/Plaques/Home.png",
+      "same": true,
+      "bytes": 20729
+    },
+    {
+      "path": "Resources/Town/Plaques/Home.png.meta",
+      "same": true,
+      "bytes": 5798
+    },
+    {
+      "path": "Resources/Town/Plaques/Market.png",
+      "same": true,
+      "bytes": 24233
+    },
+    {
+      "path": "Resources/Town/Plaques/Market.png.meta",
+      "same": true,
+      "bytes": 5798
+    },
+    {
+      "path": "Resources/Town/Plaques.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources/Town/ShopMorning.png",
+      "same": true,
+      "bytes": 1739971
+    },
+    {
+      "path": "Resources/Town/ShopMorning.png.meta",
+      "same": true,
+      "bytes": 3972
+    },
+    {
+      "path": "Resources/Town/TownMap.png",
+      "same": true,
+      "bytes": 1988958
+    },
+    {
+      "path": "Resources/Town/TownMap.png.meta",
+      "same": true,
+      "bytes": 3954
+    },
+    {
+      "path": "Resources/Town.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Resources.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Scenes/RecipeLab.unity",
+      "same": true,
+      "bytes": 7495
+    },
+    {
+      "path": "Scenes/RecipeLab.unity.meta",
+      "same": true,
+      "bytes": 155
+    },
+    {
+      "path": "Scenes/SampleScene.unity",
+      "same": true,
+      "bytes": 9947
+    },
+    {
+      "path": "Scenes/SampleScene.unity.meta",
+      "same": true,
+      "bytes": 155
+    },
+    {
+      "path": "Scenes/Title.unity",
+      "same": true,
+      "bytes": 130553
+    },
+    {
+      "path": "Scenes/Title.unity.meta",
+      "same": true,
+      "bytes": 155
+    },
+    {
+      "path": "Scenes.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Settings/Lit2DSceneTemplate.scenetemplate",
+      "same": true,
+      "bytes": 3942809
+    },
+    {
+      "path": "Settings/Lit2DSceneTemplate.scenetemplate.meta",
+      "same": true,
+      "bytes": 189
+    },
+    {
+      "path": "Settings/Renderer2D.asset",
+      "same": true,
+      "bytes": 3629
+    },
+    {
+      "path": "Settings/Renderer2D.asset.meta",
+      "same": true,
+      "bytes": 189
+    },
+    {
+      "path": "Settings/Scenes/URP2DSceneTemplate.unity",
+      "same": true,
+      "bytes": 9881
+    },
+    {
+      "path": "Settings/Scenes/URP2DSceneTemplate.unity.meta",
+      "same": true,
+      "bytes": 155
+    },
+    {
+      "path": "Settings/Scenes.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Settings/UniversalRP.asset",
+      "same": true,
+      "bytes": 4590
+    },
+    {
+      "path": "Settings/UniversalRP.asset.meta",
+      "same": true,
+      "bytes": 189
+    },
+    {
+      "path": "Settings.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "TitleScreen/Art/AdjustScarf1.png",
+      "same": true,
+      "bytes": 187968
+    },
+    {
+      "path": "TitleScreen/Art/AdjustScarf1.png.meta",
+      "same": true,
+      "bytes": 3976
+    },
+    {
+      "path": "TitleScreen/Art/AdjustScarf2.png",
+      "same": true,
+      "bytes": 176488
+    },
+    {
+      "path": "TitleScreen/Art/AdjustScarf2.png.meta",
+      "same": true,
+      "bytes": 3976
+    },
+    {
+      "path": "TitleScreen/Art/AdjustScarf3.png",
+      "same": true,
+      "bytes": 182663
+    },
+    {
+      "path": "TitleScreen/Art/AdjustScarf3.png.meta",
+      "same": true,
+      "bytes": 3973
+    },
+    {
+      "path": "TitleScreen/Art/AdjustScarfLoop.png",
+      "same": true,
+      "bytes": 2888586
+    },
+    {
+      "path": "TitleScreen/Art/AdjustScarfLoop.png.meta",
+      "same": true,
+      "bytes": 580
+    },
+    {
+      "path": "TitleScreen/Art/CounterForeground.png",
+      "same": true,
+      "bytes": 88326
+    },
+    {
+      "path": "TitleScreen/Art/CounterForeground.png.meta",
+      "same": true,
+      "bytes": 3988
+    },
+    {
+      "path": "TitleScreen/Art/MenuDivider.png",
+      "same": true,
+      "bytes": 611
+    },
+    {
+      "path": "TitleScreen/Art/MenuDivider.png.meta",
+      "same": true,
+      "bytes": 756
+    },
+    {
+      "path": "TitleScreen/Art/MenuSelection.png",
+      "same": true,
+      "bytes": 50879
+    },
+    {
+      "path": "TitleScreen/Art/MenuSelection.png.meta",
+      "same": true,
+      "bytes": 756
+    },
+    {
+      "path": "TitleScreen/Art/PourTea1.png",
+      "same": true,
+      "bytes": 181921
+    },
+    {
+      "path": "TitleScreen/Art/PourTea1.png.meta",
+      "same": true,
+      "bytes": 3961
+    },
+    {
+      "path": "TitleScreen/Art/PourTea2.png",
+      "same": true,
+      "bytes": 183301
+    },
+    {
+      "path": "TitleScreen/Art/PourTea2.png.meta",
+      "same": true,
+      "bytes": 3960
+    },
+    {
+      "path": "TitleScreen/Art/PourTea3.png",
+      "same": true,
+      "bytes": 180522
+    },
+    {
+      "path": "TitleScreen/Art/PourTea3.png.meta",
+      "same": true,
+      "bytes": 3961
+    },
+    {
+      "path": "TitleScreen/Art/PourTeaLoop.png",
+      "same": true,
+      "bytes": 3611530
+    },
+    {
+      "path": "TitleScreen/Art/PourTeaLoop.png.meta",
+      "same": true,
+      "bytes": 580
+    },
+    {
+      "path": "TitleScreen/Art/Restaurant.png",
+      "same": true,
+      "bytes": 2239454
+    },
+    {
+      "path": "TitleScreen/Art/Restaurant.png.meta",
+      "same": true,
+      "bytes": 3969
+    },
+    {
+      "path": "TitleScreen/Art/ServeTofu1.png",
+      "same": true,
+      "bytes": 179922
+    },
+    {
+      "path": "TitleScreen/Art/ServeTofu1.png.meta",
+      "same": true,
+      "bytes": 3964
+    },
+    {
+      "path": "TitleScreen/Art/ServeTofu2.png",
+      "same": true,
+      "bytes": 169811
+    },
+    {
+      "path": "TitleScreen/Art/ServeTofu2.png.meta",
+      "same": true,
+      "bytes": 3967
+    },
+    {
+      "path": "TitleScreen/Art/ServeTofu3.png",
+      "same": true,
+      "bytes": 179269
+    },
+    {
+      "path": "TitleScreen/Art/ServeTofu3.png.meta",
+      "same": true,
+      "bytes": 3967
+    },
+    {
+      "path": "TitleScreen/Art/ServeTofuLoop.png",
+      "same": true,
+      "bytes": 3226880
+    },
+    {
+      "path": "TitleScreen/Art/ServeTofuLoop.png.meta",
+      "same": true,
+      "bytes": 580
+    },
+    {
+      "path": "TitleScreen/Art.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "TitleScreen/CutscenePlayer.cs",
+      "same": true,
+      "bytes": 23910
+    },
+    {
+      "path": "TitleScreen/CutscenePlayer.cs.meta",
+      "same": true,
+      "bytes": 60
+    },
+    {
+      "path": "TitleScreen/Fonts/NanumMyeongjo-ExtraBold.ttf",
+      "same": true,
+      "bytes": 3180888
+    },
+    {
+      "path": "TitleScreen/Fonts/NanumMyeongjo-ExtraBold.ttf.meta",
+      "same": true,
+      "bytes": 329
+    },
+    {
+      "path": "TitleScreen/Fonts/NanumMyeongjo-OFL.txt",
+      "same": true,
+      "bytes": 4497
+    },
+    {
+      "path": "TitleScreen/Fonts/NanumMyeongjo-OFL.txt.meta",
+      "same": true,
+      "bytes": 158
+    },
+    {
+      "path": "TitleScreen/Fonts/NotoSansKR.ttf",
+      "same": true,
+      "bytes": 10415532
+    },
+    {
+      "path": "TitleScreen/Fonts/NotoSansKR.ttf.meta",
+      "same": true,
+      "bytes": 477
+    },
+    {
+      "path": "TitleScreen/Fonts/OFL.txt",
+      "same": true,
+      "bytes": 4388
+    },
+    {
+      "path": "TitleScreen/Fonts/OFL.txt.meta",
+      "same": true,
+      "bytes": 158
+    },
+    {
+      "path": "TitleScreen/Fonts.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "TitleScreen/TitleMenuButton.cs",
+      "same": true,
+      "bytes": 519
+    },
+    {
+      "path": "TitleScreen/TitleMenuButton.cs.meta",
+      "same": true,
+      "bytes": 195
+    },
+    {
+      "path": "TitleScreen/TitleScreen.cs",
+      "same": true,
+      "bytes": 15059
+    },
+    {
+      "path": "TitleScreen/TitleScreen.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "TitleScreen.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "Town/Business.cs",
+      "same": true,
+      "bytes": 49673
+    },
+    {
+      "path": "Town/Business.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "Town/BusinessDesk.cs",
+      "same": true,
+      "bytes": 31443
+    },
+    {
+      "path": "Town/BusinessDesk.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "Town/BusinessDesk.Notebook.cs",
+      "same": true,
+      "bytes": 26613
+    },
+    {
+      "path": "Town/BusinessDesk.Notebook.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "Town/BusinessDesk.Prep.cs",
+      "same": true,
+      "bytes": 30223
+    },
+    {
+      "path": "Town/BusinessDesk.Prep.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "Town/MarketStreet.cs",
+      "same": true,
+      "bytes": 54470
+    },
+    {
+      "path": "Town/MarketStreet.cs.meta",
+      "same": true,
+      "bytes": 60
+    },
+    {
+      "path": "Town/MarketStreet.Inventory.cs",
+      "same": true,
+      "bytes": 23042
+    },
+    {
+      "path": "Town/MarketStreet.Inventory.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "Town/OpeningDay.cs",
+      "same": true,
+      "bytes": 34722
+    },
+    {
+      "path": "Town/OpeningDay.cs.meta",
+      "same": true,
+      "bytes": 60
+    },
+    {
+      "path": "Town/OpeningDay.Tutorial.cs",
+      "same": true,
+      "bytes": 34114
+    },
+    {
+      "path": "Town/OpeningDay.Tutorial.cs.meta",
+      "same": true,
+      "bytes": 59
+    },
+    {
+      "path": "Town/Pantry.cs",
+      "same": true,
+      "bytes": 24392
+    },
+    {
+      "path": "Town/Pantry.cs.meta",
+      "same": true,
+      "bytes": 60
+    },
+    {
+      "path": "Town.meta",
+      "same": true,
+      "bytes": 172
+    },
+    {
+      "path": "UniversalRenderPipelineGlobalSettings.asset",
+      "same": true,
+      "bytes": 22593
+    },
+    {
+      "path": "UniversalRenderPipelineGlobalSettings.asset.meta",
+      "same": true,
+      "bytes": 189
+    }
+  ],
+  "limits": "File/hash and runtime source path inspection only. No new full playthrough or WebGL build."
+}

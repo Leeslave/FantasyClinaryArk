@@ -1,0 +1,46 @@
+{
+  "status": "implemented; editor UI and automatic input verified; human/web/audio/independent review unverified",
+  "recipe_id": "A14",
+  "recipe_count": 64,
+  "stages": 10,
+  "normal_score": 100,
+  "whole_course_no_input": 0,
+  "mashing_0_15s": 79,
+  "slow_1_6s": 82,
+  "cooking_no_input_with_preparation_automatic": 10,
+  "full_simulation": {
+    "stages": 407,
+    "failures": 0,
+    "card_overflows": 0
+  },
+  "source": "https://app.notion.com/p/4282c768d7e48110a2d8c703e45a49d7",
+  "amounts_status": "test recommendations, not confirmed shop proportions",
+  "scenario": {
+    "model": "model_openai-gpt-image-2-5-sunburst",
+    "reference_asset_id": "asset_RpR58sh7PE8pHH68ohujvuMh",
+    "asset_id": "asset_576JxpnvcGf1wpwKsftJofff",
+    "job_id": "job_fgJJgkwP15iUpGBWXtABdeE7",
+    "collection_id": "col_8dQjFDySkoLP3Qh4gTBeZHDU",
+    "cu_cost": 12,
+    "sprites": [
+      "Assets\\RecipeLab\\Resources\\ScenarioStages\\A14House\\01_beef_raw.png",
+      "Assets\\RecipeLab\\Resources\\ScenarioStages\\A14House\\02_beef_browned.png",
+      "Assets\\RecipeLab\\Resources\\ScenarioStages\\A14House\\03_garlic_clove.png",
+      "Assets\\RecipeLab\\Resources\\ScenarioStages\\A14House\\04_garlic_minced.png",
+      "Assets\\RecipeLab\\Resources\\ScenarioStages\\A14House\\05_tomato_whole.png",
+      "Assets\\RecipeLab\\Resources\\ScenarioStages\\A14House\\06_tomato_crushed.png",
+      "Assets\\RecipeLab\\Resources\\ScenarioStages\\A14House\\07_wine_pitcher.png",
+      "Assets\\RecipeLab\\Resources\\ScenarioStages\\A14House\\08_olive_oil.png"
+    ]
+  },
+  "protected": {
+    "Assets/PotatoPancake/Kitchen/PotatoKitchen.cs": true,
+    "Assets/PotatoPancake/Kitchen/CookingGames.cs": true,
+    "Assets/PotatoPancake/Kitchen/UdonCookingGames.cs": true,
+    "Assets/PotatoPancake/Kitchen/FriedRiceCookingGames.cs": true,
+    "Assets/PotatoPancake/Kitchen/KitchenArt.cs": true,
+    "Assets/RecipeLab/RecipePilot.cs": true,
+    "Assets/RecipeLab/HartsRecipes.txt": true,
+    "ProjectSettings/ProjectSettings.asset": true
+  }
+}

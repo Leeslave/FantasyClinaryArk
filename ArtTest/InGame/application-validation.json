@@ -1,0 +1,24 @@
+{
+  "source_equals_imported_png": true,
+  "references": [
+    {
+      "path": "Assets\\Resources\\Business\\Menus\\GoldenPotatoPancake.png",
+      "unchanged": true
+    },
+    {
+      "path": "Assets\\Resources\\Business\\Menus\\GenrokuUdon.png",
+      "unchanged": true
+    },
+    {
+      "path": "Assets\\Resources\\Business\\Menus\\GenrokuBeefUdon.png",
+      "unchanged": true
+    }
+  ],
+  "screenshots": [
+    "ArtTest/InGame/EggFriedRice_MenuList.png",
+    "ArtTest/InGame/EggFriedRice_MenuDetail.png"
+  ],
+  "capture_mode": "Unity editor isolated preview scene using actual BusinessDesk UI; not a full playthrough",
+  "extra_generation": 0,
+  "extra_credits": 0
+}

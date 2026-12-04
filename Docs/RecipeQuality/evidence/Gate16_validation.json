@@ -1,0 +1,64 @@
+{
+  "baselineCommit": "b7baf32",
+  "branch": "feature/intro-cutscene",
+  "simulation": {
+    "recipes": 64,
+    "steps": 388,
+    "failures": 0,
+    "resultCardOverflows": 0
+  },
+  "dedicatedCourses": 62,
+  "referenceCourses": 2,
+  "recordings": {
+    "B07": {
+      "file": "Recordings/recipes/B07_멜론.mp4",
+      "durationSeconds": 37.033333,
+      "minimumRecordedFps": 59.4,
+      "bytes": 1130080,
+      "scoreVisuallyConfirmed": 100,
+      "build": "final compressed WebGL"
+    },
+    "C24": {
+      "file": "Recordings/recipes/C24_소스_야키소바.mp4",
+      "durationSeconds": 82.5,
+      "minimumRecordedFps": 59.5,
+      "bytes": 3053465,
+      "scoreVisuallyConfirmed": 100,
+      "build": "final compressed WebGL"
+    },
+    "C25": {
+      "file": "Recordings/recipes/C25_게찜과_폰즈.mp4",
+      "durationSeconds": 58.3,
+      "minimumRecordedFps": 59.5,
+      "bytes": 1984706,
+      "scoreVisuallyConfirmed": 100,
+      "build": "final compressed WebGL"
+    }
+  },
+  "sourceSha256": {
+    "Assets/RecipeLab/Dishes/FinalCourse.cs": "8243bd02f88f511d64ed0ea4fb61aa5c3a9bef8e33ae7b1787ea3ab4ce9d40ff",
+    "Assets/RecipeLab/Dishes/FinalArt.cs": "b91efba4cb69b0627b79868312527c7209647234e285ed0dd502eed9cd117077",
+    "Assets/RecipeLab/Dishes/Melon.cs": "05b4029edf361b7a74aa02e56536aa7964de1ecdacb7c12cabd00c7fe12f0395",
+    "Assets/RecipeLab/Dishes/MelonArt.cs": "b3a7f3a90f2142f2a1b91a50a628e83a0aad5ba1ae567c846d6f4512d2be5c6c",
+    "Assets/RecipeLab/Dishes/Yakisoba.cs": "e9b9275dfe169c64d2dac5cc5e364e5c0a8f61d7add3104240f5ccc44d157ba7",
+    "Assets/RecipeLab/Dishes/YakiArt.cs": "894ab25c11ae5b38a05857bb2b777e172057abc91ea7df55c982ce66c28707bc",
+    "Assets/RecipeLab/Dishes/CrabPonzu.cs": "c691989a0a042f2a076a8c40fa9fc4e5b6fee00c2def01763f5234c8a4cd8d02",
+    "Assets/RecipeLab/Dishes/CrabArt.cs": "7940b10ec5d31f561c0e981f4ff45e701b92566b4b55e21178dbe0390a7cc0e0",
+    "Assets/RecipeLab/Dishes/EggFriedRice.cs": "5440509fb26b469eb0d64332d8541b78fc101015c2d902522d383f563c944be7"
+  },
+  "compressedBuildSha256": {
+    "Builds/RecipeLabWeb/Build/RecipeLabWeb.data.br": "5aca19359861e20f77f5361c0d8761a09766dd3c5321bc8bebb2dca4445aef46",
+    "Builds/RecipeLabWeb/Build/RecipeLabWeb.framework.js.br": "d06d7f4a4de4e942ba665407c21a7e5580e97514afc19587b0e9b2a59b28a2c4",
+    "Builds/RecipeLabWeb/Build/RecipeLabWeb.loader.js": "796de71d3c56ee20cdbaa67b291bd2cecfedad823d4d0c7fa7621b54c13cd792",
+    "Builds/RecipeLabWeb/Build/RecipeLabWeb.wasm.br": "cf0f2b7dca61f5c110627a44f009b90d73733508a691a15176093c26a160014a"
+  },
+  "unverified": [
+    "human direct play",
+    "independent blind dish identification",
+    "sound review",
+    "optional ingredient full human play paths",
+    "fun and difficulty evaluation"
+  ],
+  "editorTargetAfterValidation": "Win64",
+  "nativeEditorExitCode": 0
+}

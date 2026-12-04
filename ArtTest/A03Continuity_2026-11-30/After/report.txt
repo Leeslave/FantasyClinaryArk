@@ -1,0 +1,36 @@
+Scenario stage audit issues 0
+imported PNGs 168; importer issues 0
+cook4-to5 vessel body changed pixels 0; fixed zucchini pieces 24; fixed onion pieces 26
+A03 baseline step1 재료 손질 · 양파·애호박·대파: 100, changedPixels 0
+A03 baseline step2 참기름에 고기 먼저 볶기: 100, changedPixels 0
+A03 baseline step3 양파 · 애호박 넣어 함께 볶기: 100, changedPixels 0
+A03 baseline step4 된장 · 고추장 넣고 약불에서 1분: 100, changedPixels 0
+A03 baseline step5 물 200ml 붓고 풀어 다진마늘: 100, changedPixels 0
+A03 baseline step6 두부 으깨 넣고 중약불 자작하게: 100, changedPixels 0
+A03 baseline step7 대파 · 청양고추 넣고 2분 더: 100, changedPixels 0
+A03 baseline step8 되직하게 졸이기: 100, changedPixels 0
+A03 normal step1 재료 손질 · 양파·애호박·대파: 100, changedPixels 0
+A03 normal step2 참기름에 고기 먼저 볶기: 100, changedPixels 2108
+veg_added0_stir0: onion=0, zucchini=0, meatCook=0.428, vegCook=0.000, water=0
+veg_added1_stir0: onion=1, zucchini=0, meatCook=0.428, vegCook=0.000, water=0
+veg_added2_stir0: onion=1, zucchini=1, meatCook=0.428, vegCook=0.000, water=0
+veg_added2_stir1: onion=1, zucchini=1, meatCook=0.488, vegCook=0.167, water=0
+veg_added2_stir2: onion=1, zucchini=1, meatCook=0.548, vegCook=0.333, water=0
+veg_added2_stir3: onion=1, zucchini=1, meatCook=0.608, vegCook=0.500, water=0
+veg_added2_stir4: onion=1, zucchini=1, meatCook=0.668, vegCook=0.667, water=0
+veg_added2_stir5: onion=1, zucchini=1, meatCook=0.728, vegCook=0.833, water=0
+A03 normal step3 양파 · 애호박 넣어 함께 볶기: 100, changedPixels 2556
+A03 normal step4 된장 · 고추장 넣고 약불에서 1분: 100, changedPixels 2602
+A03 normal step5 물 200ml 붓고 풀어 다진마늘: 100, changedPixels 2533
+A03 normal step6 두부 으깨 넣고 중약불 자작하게: 100, changedPixels 2581
+A03 normal step7 대파 · 청양고추 넣고 2분 더: 100, changedPixels 2470
+A03 normal step8 되직하게 졸이기: 100, changedPixels 2392
+A03 cooking-no-input (prep automatic) step1 재료 손질 · 양파·애호박·대파: 100, changedPixels 0
+A03 cooking-no-input (prep automatic) step2 참기름에 고기 먼저 볶기: 0, changedPixels 0
+A03 cooking-no-input (prep automatic) step3 양파 · 애호박 넣어 함께 볶기: 10, changedPixels 0
+A03 cooking-no-input (prep automatic) step4 된장 · 고추장 넣고 약불에서 1분: 0, changedPixels 0
+A03 cooking-no-input (prep automatic) step5 물 200ml 붓고 풀어 다진마늘: 0, changedPixels 0
+A03 cooking-no-input (prep automatic) step6 두부 으깨 넣고 중약불 자작하게: 0, changedPixels 0
+A03 cooking-no-input (prep automatic) step7 대파 · 청양고추 넣고 2분 더: 0, changedPixels 0
+A03 cooking-no-input (prep automatic) step8 되직하게 졸이기: 10, changedPixels 0
+SUMMARY A03: normal 100, no-input 15

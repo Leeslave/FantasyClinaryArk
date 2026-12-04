@@ -1,0 +1,27 @@
+{
+  "parameters": {
+    "prompt": "Edit the FIRST reference image, a1536x1536 4x4 transparent pixel-art sprite atlas. Preserve its16 cells, item layout, all tools and vegetables, palette, lighting, camera, transparency and coarse pixel-art style. The SECOND reference is the actual game art style reference. Make ONLY this cooking-accuracy correction: every depiction of MINCED PORK must be loose finely minced irregular meat flakes/short torn shreds, NOT round meatballs, spheres, pink pearls, peas or neat cubes. In cell8 (row2 col4), replace the pink ball-like mound on the plate with loose irregular pink minced-pork shreds and a little white fat. In cell10 (row3 col2), replace all small pink/brown spheres in the pot with partly browned irregular minced pork flakes, keeping some pink. In cells11,12,13,14,15,16, replace round tan meat spheres with irregular browned MINCED pork flakes among the existing vegetables/tofu; preserve actual hollow scallion/chili rings and vegetable chunks. No meatballs anywhere. Preserve exactly one half block tofu and crumbles in cell7. Keep16 isolated items on alpha, no words/numbers/UI/grid. Each sprite needs at least16px clear gap from neighboring sprites. Do not introduce extra ingredients or rearrange the atlas.",
+    "referenceImages": [
+      "asset_oSjKtJAHRVvmkeh6WnLGVA24",
+      "asset_RpR58sh7PE8pHH68ohujvuMh"
+    ],
+    "width": 1536,
+    "height": 1536,
+    "quality": "high",
+    "background": "transparent",
+    "numOutputs": 1
+  },
+  "quote": {
+    "dry_run": true,
+    "model_id": "model_openai-gpt-image-2-5-sunburst",
+    "job": {},
+    "creativeUnitsCost": 14,
+    "creativeUnitsDiscount": 0
+  },
+  "job": {
+    "model_id": "model_openai-gpt-image-2-5-sunburst",
+    "job_id": "job_a2y3Sw3hj3as7DRNs7Zdfymr",
+    "status": "in-progress",
+    "message": "Job started (status 'in-progress'); no outputs yet. When you need them, call jobs_wait with job_ids including 'job_a2y3Sw3hj3as7DRNs7Zdfymr' (one call waits on up to 32 jobs)."
+  }
+}

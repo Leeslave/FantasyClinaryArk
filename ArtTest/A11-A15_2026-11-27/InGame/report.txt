@@ -1,0 +1,118 @@
+Scenario stage audit issues 0
+imported PNGs 160; importer issues 0
+A11 baseline step1 재료 손질 · 대파: 100, changedPixels 0
+A11 baseline step2 식용유 넉넉하게 두르기: 100, changedPixels 0
+A11 baseline step3 고추기름 2큰술 더하기: 100, changedPixels 0
+A11 baseline step4 대파 · 생강 · 마늘 · 고기 볶기: 100, changedPixels 0
+A11 baseline step5 두반장 1.5큰술 · 스톡 0.5국자: 100, changedPixels 0
+A11 baseline step6 두부 넣고 중약불에 팬 돌리기: 100, changedPixels 0
+A11 baseline step7 전분물로 꾸덕하게: 100, changedPixels 0
+A11 baseline step8 참기름 · 후추 한 바퀴: 100, changedPixels 0
+A11 baseline step9 접시에 담기: 100, changedPixels 0
+A11 normal step1 재료 손질 · 대파: 100, changedPixels 0
+A11 normal step2 식용유 넉넉하게 두르기: 100, changedPixels 0
+A11 normal step3 고추기름 2큰술 더하기: 100, changedPixels 0
+A11 normal step4 대파 · 생강 · 마늘 · 고기 볶기: 100, changedPixels 99
+A11 normal step5 두반장 1.5큰술 · 스톡 0.5국자: 100, changedPixels 777
+A11 normal step6 두부 넣고 중약불에 팬 돌리기: 100, changedPixels 1623
+A11 normal step7 전분물로 꾸덕하게: 100, changedPixels 1626
+A11 normal step8 참기름 · 후추 한 바퀴: 100, changedPixels 1604
+A11 normal step9 접시에 담기: 100, changedPixels 1506
+A11 cooking-no-input (prep automatic) step1 재료 손질 · 대파: 100, changedPixels 0
+A11 cooking-no-input (prep automatic) step2 식용유 넉넉하게 두르기: 10, changedPixels 0
+A11 cooking-no-input (prep automatic) step3 고추기름 2큰술 더하기: 10, changedPixels 0
+A11 cooking-no-input (prep automatic) step4 대파 · 생강 · 마늘 · 고기 볶기: 0, changedPixels 0
+A11 cooking-no-input (prep automatic) step5 두반장 1.5큰술 · 스톡 0.5국자: 10, changedPixels 0
+A11 cooking-no-input (prep automatic) step6 두부 넣고 중약불에 팬 돌리기: 10, changedPixels 0
+A11 cooking-no-input (prep automatic) step7 전분물로 꾸덕하게: 10, changedPixels 0
+A11 cooking-no-input (prep automatic) step8 참기름 · 후추 한 바퀴: 10, changedPixels 0
+A11 cooking-no-input (prep automatic) step9 접시에 담기: 10, changedPixels 0
+SUMMARY A11: normal 100, no-input 19
+A12 baseline step1 미역 찬물에 10분 불려 씻고 짜기: 100, changedPixels 0
+A12 baseline step2 참기름에 소고기 볶기: 100, changedPixels 0
+A12 baseline step3 미역 넣고 2~3분 볶기: 100, changedPixels 0
+A12 baseline step4 국간장 넣고 한 번 더 볶기: 100, changedPixels 0
+A12 baseline step5 물 1L 붓고 센불: 100, changedPixels 0
+A12 baseline step6 끓으면 중약불 · 마늘, 20분 이상: 100, changedPixels 0
+A12 baseline step7 간 보고 소금으로 맞추기: 100, changedPixels 0
+A12 normal step1 미역 찬물에 10분 불려 씻고 짜기: 100, changedPixels 149
+A12 normal step2 참기름에 소고기 볶기: 100, changedPixels 772
+A12 normal step3 미역 넣고 2~3분 볶기: 100, changedPixels 566
+A12 normal step4 국간장 넣고 한 번 더 볶기: 100, changedPixels 1085
+A12 normal step5 물 1L 붓고 센불: 100, changedPixels 590
+A12 normal step6 끓으면 중약불 · 마늘, 20분 이상: 100, changedPixels 797
+A12 normal step7 간 보고 소금으로 맞추기: 100, changedPixels 801
+A12 cooking-no-input (prep automatic) step1 미역 찬물에 10분 불려 씻고 짜기: 0, changedPixels 0
+A12 cooking-no-input (prep automatic) step2 참기름에 소고기 볶기: 0, changedPixels 0
+A12 cooking-no-input (prep automatic) step3 미역 넣고 2~3분 볶기: 0, changedPixels 0
+A12 cooking-no-input (prep automatic) step4 국간장 넣고 한 번 더 볶기: 0, changedPixels 0
+A12 cooking-no-input (prep automatic) step5 물 1L 붓고 센불: 0, changedPixels 0
+A12 cooking-no-input (prep automatic) step6 끓으면 중약불 · 마늘, 20분 이상: 10, changedPixels 0
+A12 cooking-no-input (prep automatic) step7 간 보고 소금으로 맞추기: 0, changedPixels 0
+SUMMARY A12: normal 100, no-input 1
+A13 baseline step1 재료 손질 · 양파·대파: 100, changedPixels 0
+A13 baseline step2 물 붓고 된장 풀기: 100, changedPixels 0
+A13 baseline step3 향채 · 맛술 넣고 끓이기: 100, changedPixels 0
+A13 baseline step4 끓으면 고기 넣고 다시 끓이기: 100, changedPixels 0
+A13 baseline step5 중약불로 줄여 40~50분: 100, changedPixels 0
+A13 baseline step6 젓가락으로 찔러 보고 불 끄기: 100, changedPixels 0
+A13 baseline step7 건져서 5~10분 식히기: 100, changedPixels 0
+A13 baseline step8 썰어 김치 · 새우젓 · 쌈장과: 100, changedPixels 0
+A13 normal step1 재료 손질 · 양파·대파: 100, changedPixels 0
+A13 normal step2 물 붓고 된장 풀기: 100, changedPixels 0
+A13 normal step3 향채 · 맛술 넣고 끓이기: 100, changedPixels 148
+A13 normal step4 끓으면 고기 넣고 다시 끓이기: 100, changedPixels 572
+A13 normal step5 중약불로 줄여 40~50분: 100, changedPixels 566
+A13 normal step6 젓가락으로 찔러 보고 불 끄기: 100, changedPixels 550
+A13 normal step7 건져서 5~10분 식히기: 100, changedPixels 1043
+A13 normal step8 썰어 김치 · 새우젓 · 쌈장과: 100, changedPixels 1624
+A13 cooking-no-input (prep automatic) step1 재료 손질 · 양파·대파: 100, changedPixels 0
+A13 cooking-no-input (prep automatic) step2 물 붓고 된장 풀기: 0, changedPixels 0
+A13 cooking-no-input (prep automatic) step3 향채 · 맛술 넣고 끓이기: 0, changedPixels 0
+A13 cooking-no-input (prep automatic) step4 끓으면 고기 넣고 다시 끓이기: 0, changedPixels 0
+A13 cooking-no-input (prep automatic) step5 중약불로 줄여 40~50분: 0, changedPixels 0
+A13 cooking-no-input (prep automatic) step6 젓가락으로 찔러 보고 불 끄기: 0, changedPixels 0
+A13 cooking-no-input (prep automatic) step7 건져서 5~10분 식히기: 35, changedPixels 0
+A13 cooking-no-input (prep automatic) step8 썰어 김치 · 새우젓 · 쌈장과: 0, changedPixels 0
+SUMMARY A13: normal 100, no-input 17
+A14 baseline step1 파스타 면 미리 삶기: 100, changedPixels 0
+A14 baseline step2 팬에 소스 · 면수 · 채소 담기: 100, changedPixels 0
+A14 baseline step3 끓어오르면 면 넣기: 100, changedPixels 0
+A14 baseline step4 1~2분 섞으며 졸이기: 100, changedPixels 0
+A14 baseline step5 접시에 담고 치즈 갈기: 100, changedPixels 0
+A14 baseline step6 토치로 치즈 녹이기: 100, changedPixels 0
+A14 baseline step7 파슬리 · 후추 뿌리기: 100, changedPixels 0
+A14 normal step1 파스타 면 미리 삶기: 100, changedPixels 353
+A14 normal step2 팬에 소스 · 면수 · 채소 담기: 100, changedPixels 2056
+A14 normal step3 끓어오르면 면 넣기: 100, changedPixels 2410
+A14 normal step4 1~2분 섞으며 졸이기: 100, changedPixels 1456
+A14 normal step5 접시에 담고 치즈 갈기: 100, changedPixels 3147
+A14 normal step6 토치로 치즈 녹이기: 100, changedPixels 2568
+A14 normal step7 파슬리 · 후추 뿌리기: 100, changedPixels 2570
+A14 cooking-no-input (prep automatic) step1 파스타 면 미리 삶기: 0, changedPixels 0
+A14 cooking-no-input (prep automatic) step2 팬에 소스 · 면수 · 채소 담기: 0, changedPixels 0
+A14 cooking-no-input (prep automatic) step3 끓어오르면 면 넣기: 0, changedPixels 0
+A14 cooking-no-input (prep automatic) step4 1~2분 섞으며 졸이기: 0, changedPixels 0
+A14 cooking-no-input (prep automatic) step5 접시에 담고 치즈 갈기: 20, changedPixels 0
+A14 cooking-no-input (prep automatic) step6 토치로 치즈 녹이기: 0, changedPixels 0
+A14 cooking-no-input (prep automatic) step7 파슬리 · 후추 뿌리기: 0, changedPixels 0
+SUMMARY A14: normal 100, no-input 3
+A15 baseline step1 고추장 · 가루 양념 담기: 100, changedPixels 0
+A15 baseline step2 액체 양념 넣고 섞기: 100, changedPixels 0
+A15 baseline step3 소면 3분 삶기: 100, changedPixels 0
+A15 baseline step4 찬물에 헹궈 물기 빼기: 100, changedPixels 0
+A15 baseline step5 오이 채 · 달걀 반 자르기: 100, changedPixels 0
+A15 baseline step6 양념장에 버무려 올리기: 100, changedPixels 0
+A15 normal step1 고추장 · 가루 양념 담기: 100, changedPixels 0
+A15 normal step2 액체 양념 넣고 섞기: 100, changedPixels 64
+A15 normal step3 소면 3분 삶기: 100, changedPixels 560
+A15 normal step4 찬물에 헹궈 물기 빼기: 100, changedPixels 171
+A15 normal step5 오이 채 · 달걀 반 자르기: 100, changedPixels 1514
+A15 normal step6 양념장에 버무려 올리기: 100, changedPixels 869
+A15 cooking-no-input (prep automatic) step1 고추장 · 가루 양념 담기: 0, changedPixels 0
+A15 cooking-no-input (prep automatic) step2 액체 양념 넣고 섞기: 0, changedPixels 0
+A15 cooking-no-input (prep automatic) step3 소면 3분 삶기: 0, changedPixels 0
+A15 cooking-no-input (prep automatic) step4 찬물에 헹궈 물기 빼기: 27, changedPixels 0
+A15 cooking-no-input (prep automatic) step5 오이 채 · 달걀 반 자르기: 0, changedPixels 0
+A15 cooking-no-input (prep automatic) step6 양념장에 버무려 올리기: 0, changedPixels 0
+SUMMARY A15: normal 100, no-input 4

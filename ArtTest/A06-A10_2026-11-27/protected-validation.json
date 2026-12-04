@@ -1,0 +1,10 @@
+{
+  "Assets/PotatoPancake/Kitchen/PotatoKitchen.cs": true,
+  "Assets/PotatoPancake/Kitchen/CookingGames.cs": true,
+  "Assets/PotatoPancake/Kitchen/UdonCookingGames.cs": true,
+  "Assets/PotatoPancake/Kitchen/FriedRiceCookingGames.cs": true,
+  "Assets/PotatoPancake/Kitchen/KitchenArt.cs": true,
+  "Assets/RecipeLab/RecipePilot.cs": true,
+  "Assets/RecipeLab/HartsRecipes.txt": true,
+  "ProjectSettings/ProjectSettings.asset": true
+}

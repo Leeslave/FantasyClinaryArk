@@ -1,0 +1,222 @@
+<div id="harts-cutting-study" aria-label="강된장 채소 손질 시안">
+  <style>
+    #harts-cutting-study { --ink:#2a1719; --paper:#f3dfb7; --warm:#ffd17b; color:var(--paper); font-family:system-ui,'Malgun Gothic',sans-serif; }
+    #harts-cutting-study * { box-sizing:border-box; }
+    #harts-cutting-study .kitchen { background:#291e24; border:3px solid #79503c; }
+    #harts-cutting-study header { padding:16px 18px; border-bottom:2px solid #79503c; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    #harts-cutting-study .eyebrow { color:#d3ac81; font-size:13px; }
+    #harts-cutting-study h2 { font-size:20px; font-weight:500; margin:0; }
+    #harts-cutting-study .ingredients { display:flex; gap:8px; margin-left:auto; flex-wrap:wrap; }
+    #harts-cutting-study button { font:inherit; color:var(--paper); background:#463039; border:2px solid #a87856; padding:9px 14px; min-height:44px; }
+    #harts-cutting-study button[aria-pressed="true"], #harts-cutting-study .main-action { color:#2a1719; background:#ffd17b; border-color:#ffe5af; }
+    #harts-cutting-study button:disabled { opacity:.45; }
+    #harts-cutting-study .stage { padding:14px 18px 6px; }
+    #harts-cutting-study .steps { display:flex; gap:6px; flex-wrap:wrap; padding:0 18px 12px; }
+    #harts-cutting-study .steps button { padding:5px 9px; font-size:13px; min-height:38px; }
+    #harts-cutting-study .canvas-wrap { background:#20191e; overflow:hidden; display:flex; justify-content:center; }
+    #harts-cutting-study canvas { display:block; image-rendering:pixelated; width:320px; height:180px; max-width:none; }
+    #harts-cutting-study .instruction { margin:0; padding:16px 18px 8px; font-size:18px; line-height:1.55; }
+    #harts-cutting-study .detail { margin:0; color:#dbbc99; padding:0 18px 12px; line-height:1.6; font-size:14px; }
+    #harts-cutting-study .controls { padding:0 18px 18px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    #harts-cutting-study .position { margin-left:auto; font-size:14px; color:#ffd17b; }
+    #harts-cutting-study .caption { margin:0; padding:12px 18px; background:#38252a; color:#d9b798; font-size:13px; line-height:1.6; }
+    @media(max-width:480px) { #harts-cutting-study .kitchen{border:0;} #harts-cutting-study header {padding:12px;} #harts-cutting-study .ingredients{margin-left:0;} #harts-cutting-study .controls{padding:0 12px 12px;} #harts-cutting-study .position{margin-left:0;width:100%;} }
+  </style>
+  <section class="kitchen">
+    <header><div><div class="eyebrow">하츠의 식당 · 강된장</div><h2>채소 손질 연습</h2></div><div class="ingredients" aria-label="손질할 채소"></div></header>
+    <div class="stage" aria-live="polite"></div>
+    <nav class="steps" aria-label="손질 순서"></nav>
+    <div class="canvas-wrap"><canvas width="320" height="180" role="img" aria-label="도마 위 채소, 잡는 손, 칼의 경로와 잘린 조각을 보여주는 손질 시안"></canvas></div>
+    <p class="instruction" aria-live="polite"></p><p class="detail"></p>
+    <div class="controls"><button type="button" class="one main-action cursor-interaction">한 번 자르기</button><button type="button" class="slow cursor-interaction">천천히 이어 보기</button><button type="button" class="next cursor-interaction">다음 순서 →</button><span class="position" aria-live="polite"></span></div>
+    <p class="caption">시안의 써는 크기: 양파 약 3mm · 애호박 약 5mm · 고추 약 2~3mm. 원문에 없어 정한 예시입니다. 실제 칼질은 어른과 함께해요.</p>
+  </section>
+</div>
+<script>
+(() => {
+  const root=document.getElementById('harts-cutting-study'), $=s=>root.querySelector(s);
+  const canvas=$('canvas'), c=canvas.getContext('2d'); c.imageSmoothingEnabled=false;
+  const P={out:'#2a1719',wood:'#ab7047',grain:'#ba8050',pale:'#e9c18a',light:'#ffe3ad',shadow:'#805039',skin:'#db996e',skinL:'#f8c797',skinD:'#ae6c56',onion:'#f8efd3',layer:'#c7bc8b',green:'#4b7537',greenD:'#294a2d',greenL:'#9fb75e',flesh:'#e4e2ac',seed:'#f8eab6',steel:'#a6b2bd',steelL:'#e6edf1',steelD:'#65717f',blue:'#34576c',blueL:'#688e9b',guide:'#82d9db',gold:'#ffcf6d'};
+  const plans={
+    onion:{name:'양파 ½개',steps:[
+      ['씻기','양파 겉의 흙을 씻어요.','껍질 벗기기 전 겉의 흙을 씻고, 벗긴 뒤 한 번 더 헹궈요.','wash',1],
+      ['윗부분','뾰족한 윗부분만 잘라요.','잔뿌리가 모인 쪽은 아직 남겨요. 그쪽이 양파 층을 잡아 줘요.','trim',1],
+      ['껍질','갈색 껍질을 벗겨요.','마른 갈색 껍질과 상한 겉층만 벗기고, 씻어 물기를 닦아요.','peel',1],
+      ['반 가르기','뿌리와 윗부분을 잇는 방향으로 반 갈라요.','이 요리에는 반 개만 써요. 남은 반 개는 옆에 따로 두어요.','halve',1],
+      ['잡는 손','평평한 면을 아래에 놓고 손끝을 안으로 접어요.','엄지도 안으로 넣어요. 칼 옆면은 접은 손가락의 마디 옆에 있고, 손끝은 칼날 뒤에 있어요.','flat',1],
+      ['길게 칼집','뿌리 쪽 1cm는 남기고 길게 나란히 잘라요.','칼은 뿌리 앞에서 멈춰요. 한 선을 자를 때마다 실제 칼집 하나가 생겨요. 손 아래로 수평 칼집을 넣지 않는 초보자용 방법이에요.','length',10],
+      ['가로 썰기','방향을 바꿔 약 3mm씩 가로로 썰어요.','끝쪽부터 뿌리 쪽으로 조금씩 가요. 긴 양파 층이 작은 조각으로 나뉘고, 잡는 손은 칼에서 멀어지는 쪽으로 물러나요.','cross',18],
+      ['뿌리','마지막 뿌리 덩어리는 따로 치워요.','작아진 뿌리를 억지로 잡고 끝까지 자르지 않아요. 다진 양파와 구분해 버려요.','root',1],
+      ['그릇','칼의 넓은 옆면으로 모아 그릇에 옮겨요.','칼날을 손가락으로 쓸지 않아요. 옮긴 양만큼 도마가 비고, 준비 그릇에 양파가 남아요.','collect',1]
+    ]},
+    zucchini:{name:'애호박 ⅓개',steps:[
+      ['씻기','껍질을 흐르는 물에 씻어요.','애호박의 연한 껍질은 먹어요. 상한 곳과 단단한 꼭지 끝을 정리해요.','wash',1],
+      ['분량','꼭지 끝을 떼고 애호박 ⅓개를 준비해요.','나머지 ⅔개는 옆에 두어요. 써는 동안 분량이 늘어나지 않아요.','portion',1],
+      ['반 가르기','길게 반 갈라 평평한 면을 아래로 놓아요.','둥근 면으로 놓으면 굴러요. 잘린 평평한 면이 도마에 닿아야 해요.','flat',1],
+      ['넓적하게','약 5mm 두께의 넓적한 판으로 썰어요.','접은 손끝은 칼 뒤에 두고, 껍질과 연한 속이 함께 보이게 썰어요.','slab',4],
+      ['막대','판을 가지런히 놓고 약 5mm 폭의 막대로 잘라요.','높이 쌓지 않아요. 넓은 판이 길쭉한 막대로 바뀌는 순서를 보여줘요.','stick',5],
+      ['방향 바꾸기','막대들을 옆으로 돌려 가지런히 모아요.','길게 난 선을 가로질러 자를 수 있도록 방향을 90도 바꿔요.','turn',1],
+      ['작은 네모','약 5mm 간격으로 잘라 작은 네모를 만들어요.','껍질이 붙은 가장자리 조각과 연한 속 조각이 함께 남아요.','cross',10],
+      ['그릇','애호박을 따로 담아 두어요.','강된장에서 양파와 함께 볶을 준비예요. 이미 담은 양파도 그대로 남아요.','collect',1]
+    ]},
+    chili:{name:'청양고추 1개',steps:[
+      ['씻기','고추를 씻어 물기를 닦아요.','매운 고추를 만질 때는 장갑을 끼고, 손으로 눈과 얼굴을 만지지 않아요.','wash',1],
+      ['꼭지','단단한 꼭지를 잘라 따로 두어요.','씨는 이 시안에서는 남겨요. 씨를 없애도 맵지 않은 고추가 되는 것은 아니에요.','trim',1],
+      ['잡는 손','굴러가지 않게 잡고 손끝을 안으로 접어요.','장갑 낀 엄지도 안쪽으로 넣어요. 칼날이 손끝 쪽으로 들어오지 않게 해요.','flat',1],
+      ['송송','끝부터 약 2~3mm 간격으로 송송 썰어요.','잘린 단면은 초록 테두리, 빈 속, 연한 씨로 보여요. 마지막 작은 끝은 포크로 눌러 잡아요.','rings',24],
+      ['그릇','고추를 따로 담아 두어요.','강된장에서는 대파와 함께 나중에 넣어요. 양파·애호박을 볶을 때 먼저 넣지 않아요.','collect',1]
+    ]}
+  };
+  const saved=window.openai?.widgetState;
+  let key=plans[saved?.modelContent?.vegetable]?saved.modelContent.vegetable:'onion';
+  const states={onion:{step:5,done:0},zucchini:{step:0,done:0},chili:{step:0,done:0}};
+  let anim=null,auto=false,last=0;
+  const st=()=>states[key], spec=()=>plans[key].steps[st().step];
+  const rect=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));};
+  function poly(points,col){c.fillStyle=col;const ys=points.map(p=>p[1]);for(let y=Math.ceil(Math.min(...ys));y<=Math.max(...ys);y++){const xs=[];for(let i=0,j=points.length-1;i<points.length;j=i++){const a=points[i],b=points[j];if((a[1]>y)!=(b[1]>y))xs.push(a[0]+(y-a[1])*(b[0]-a[0])/(b[1]-a[1]));}xs.sort((a,b)=>a-b);for(let i=0;i<xs.length;i+=2)c.fillRect(Math.ceil(xs[i]),y,Math.floor(xs[i+1])-Math.ceil(xs[i])+1,1);}}
+  function ellipse(x,y,rx,ry,col){c.fillStyle=col;for(let v=-Math.ceil(ry);v<=ry;v++){const w=Math.floor(rx*Math.sqrt(Math.max(0,1-v*v/(ry*ry))));c.fillRect(Math.round(x)-w,Math.round(y)+v,2*w+1,1);}}
+  function line(x1,y1,x2,y2,col){x1=Math.round(x1);y1=Math.round(y1);x2=Math.round(x2);y2=Math.round(y2);let dx=Math.abs(x2-x1),sx=x1<x2?1:-1,dy=-Math.abs(y2-y1),sy=y1<y2?1:-1,e=dx+dy;for(let n=0;n<600;n++){rect(x1,y1,1,1,col);if(x1===x2&&y1===y2)break;const e2=2*e;if(e2>=dy){e+=dy;x1+=sx;}if(e2<=dx){e+=dx;y1+=sy;}}}
+  function dashed(x1,y1,x2,y2,col){const d=Math.max(Math.abs(x2-x1),Math.abs(y2-y1));for(let i=0;i<=d;i+=6)line(Math.round(x1+(x2-x1)*i/d),Math.round(y1+(y2-y1)*i/d),Math.round(x1+(x2-x1)*Math.min(d,i+2)/d),Math.round(y1+(y2-y1)*Math.min(d,i+2)/d),col);}
+  function arrow(x,y,dx,dy,col=P.gold){line(x,y,x+dx,y+dy,col);const a=Math.atan2(dy,dx);for(const q of [-.6,.6])line(x+dx,y+dy,Math.round(x+dx-6*Math.cos(a+q)),Math.round(y+dy-6*Math.sin(a+q)),col);}
+  function bowl(x,y,kind,filled){ellipse(x,y+8,28,8,P.out);ellipse(x,y+5,27,10,P.blue);ellipse(x,y,29,10,P.blueL);ellipse(x,y-1,25,7,'#1e3544');if(filled){if(kind==='onion')for(let i=0;i<48;i++)chip(x-19+i%12*3,y-4+Math.floor(i/12)*2,3,2,P.onion,P.layer);if(kind==='zucchini')for(let i=0;i<22;i++)chip(x-19+i%8*5,y-5+Math.floor(i/8)*3,4,3,P.flesh,i%3===0?P.green:P.greenL);if(kind==='chili')for(let i=0;i<24;i++)ring(x-18+i%8*5,y-4+Math.floor(i/8)*3,i);}}
+  function chip(x,y,w,h,color,edge){poly([[x,y],[x+w-1,y],[x+w,y+1],[x+w,y+h],[x+1,y+h+1],[x,y+h]],edge);rect(x+1,y,w-1,h,color);rect(x+1,y,w-2,1,'#fff3cb');}
+  function ring(x,y,n){ellipse(x,y,3,2,P.greenD);ellipse(x,y-1,2,1,P.greenL);rect(x,y,2,1,P.wood);if(n%3!==0)rect(x-1,y,1,1,P.seed);}
+  function claw(x,y,glove=false){
+    const a=glove?'#d5e3db':P.skin,b=glove?'#f5f1dd':P.skinL,d=glove?'#9eb7b0':P.skinD;
+    poly([[8,y+37],[8,y+12],[x-27,y-3],[x-14,y-10],[x-2,y-10],[x+7,y-6],[x+11,y+1],[x+11,y+24],[x+4,y+31],[x-16,y+25],[x-25,y+30]],P.out);
+    poly([[9,y+33],[9,y+14],[x-26,y],[x-14,y-8],[x-1,y-8],[x+6,y-4],[x+9,y+2],[x+9,y+22],[x+3,y+28],[x-15,y+22],[x-25,y+27]],a);
+    poly([[11,y+13],[x-24,y-1],[x-13,y-7],[x-2,y-7],[x+3,y-4],[x-13,y-1],[x-27,y+9],[11,y+25]],b);
+    // Four curled fingers; the fifth digit (thumb) is tucked below the palm.
+    for(let i=0;i<4;i++){const yy=y-2+i*7,xx=x+7-(i===3?3:0);ellipse(xx,yy,5,4,P.out);ellipse(xx-1,yy-1,4,3,a);rect(xx-1,yy-3,3,1,b);line(xx-3,yy+2,xx+1,yy+2,d);}
+    poly([[x-14,y+14],[x-4,y+13],[x+1,y+17],[x,y+22],[x-5,y+24],[x-14,y+20]],d);
+    poly([[x-13,y+14],[x-5,y+15],[x-1,y+18],[x-2,y+21],[x-6,y+22],[x-13,y+18]],a);
+    rect(8,y+16,9,23,P.out);rect(8,y+16,7,20,'#763f42');rect(9,y+17,2,17,'#b56856');
+  }
+  function knife(x,y,horizontal=false,progress=0){
+    const lift=anim?Math.round((1-Math.sin(Math.PI*progress))*12):12;
+    if(horizontal){poly([[108,y-3-lift],[192,y-3-lift],[204,y+2-lift],[108,y+3-lift]],P.out);rect(109,y-2-lift,81,4,P.steel);rect(111,y-2-lift,76,1,P.steelL);rect(192,y-2-lift,24,5,P.out);rect(194,y-1-lift,20,3,'#75434b');
+      poly([[234,y-27-lift],[214,y-12-lift],[202,y-10-lift],[198,y-5-lift],[198,y+2-lift],[204,y+7-lift],[213,y+5-lift],[217,y-3-lift],[242,y-17-lift]],P.out);
+      poly([[234,y-25-lift],[215,y-10-lift],[203,y-8-lift],[200,y-4-lift],[200,y+1-lift],[205,y+5-lift],[211,y+3-lift],[215,y-5-lift],[240,y-18-lift]],P.skin);
+      rect(202,y-7-lift,10,2,P.skinL);for(let i=0;i<3;i++)rect(201+i*3,y-3-lift,1,6,P.skinD);
+    }
+    else{poly([[x-3,y-31-lift],[x+3,y-31-lift],[x+3,y+18-lift],[x-1,y+25-lift],[x-4,y+23-lift]],P.out);rect(x-2,y-30-lift,4,50,P.steel);rect(x-2,y-29-lift,1,49,P.steelL);rect(x+1,y-30-lift,1,47,P.steelD);rect(x-3,y-53-lift,7,22,P.out);rect(x-2,y-52-lift,5,20,'#824d50');rect(x-1,y-48-lift,1,1,P.steelL);rect(x-1,y-39-lift,1,1,P.steelL);
+      // Right hand grips the handle above the blade; no fingers on the edge.
+      poly([[x+24,y-65-lift],[x+5,y-57-lift],[x-5,y-55-lift],[x-7,y-49-lift],[x-5,y-37-lift],[x+1,y-33-lift],[x+7,y-35-lift],[x+11,y-46-lift],[x+29,y-52-lift]],P.out);
+      poly([[x+24,y-63-lift],[x+6,y-55-lift],[x-3,y-53-lift],[x-5,y-48-lift],[x-3,y-39-lift],[x+1,y-36-lift],[x+5,y-37-lift],[x+10,y-47-lift],[x+28,y-53-lift]],P.skin);rect(x-3,y-50-lift,8,3,P.skinL);for(let i=0;i<3;i++)rect(x-3,y-45-lift+i*3,7,1,P.skinD);}
+  }
+  function environment(){
+    rect(0,0,320,180,'#4c3740');for(let y=0;y<40;y+=9)for(let x=-12;x<320;x+=30){rect(x+(y%18?15:0),y,28,7,y<18?'#66515b':'#5a434c');rect(x+(y%18?15:0),y,28,1,'#7a6168');}
+    rect(0,39,320,141,'#5a3425');for(let y=43;y<180;y+=14){rect(0,y,320,1,'#41291f');for(let x=0;x<320;x+=37)rect(x+(y%3)*5,y+6,23,1,'#784a30');}
+    poly([[18,48],[224,48],[232,53],[232,161],[224,168],[18,168],[11,161],[11,55]],P.out);rect(14,52,215,111,P.wood);rect(17,53,209,106,P.pale);rect(18,54,207,3,P.light);rect(19,158,205,3,'#bf8c59');
+    for(let y=62;y<155;y+=9){rect(23,y,197,1,'#d4a66e');for(let x=25;x<220;x+=31)rect(x+(y%4),y+3,16,1,'#dfb780');}
+    const keys=['onion','zucchini','chili'];keys.forEach((k,i)=>bowl(278,71+i*39,k,states[k].step===plans[k].steps.length-1&&states[k].done>=1));
+    // Prepared portion and food waste are separate, above the preparation bowls.
+    if(key==='onion'&&st().step>=3){ellipse(271,35,28,7,'#c8bba4');ellipse(271,34,25,5,'#eee1c3');ellipse(271,31,17,9,P.layer);ellipse(270,30,15,8,P.onion);for(let i=0;i<4;i++)ellipse(270,30,12-i*3,6-i,P.layer);ellipse(270,30,8,4,P.onion);}
+    if(key==='zucchini'&&st().step>=1){rect(249,21,48,13,P.greenD);rect(250,21,47,9,P.green);rect(251,22,45,2,P.greenL);ellipse(297,27,4,6,P.flesh);}
+  }
+  function onionPieces(n){for(let col=0;col<n;col++)for(let row=0;row<11;row++){
+    const x=184-col*4,y=82+row*4;
+    if(((x-146)/48)**2+((y-103)/27)**2>.9)continue;
+    chip(x+3+Math.floor((18-col)/6)+(row%2),y+(row%3===0?1:0)+(col%2),2+(col+row)%2,2+(col*2+row)%2,P.onion,P.layer);
+  }}
+  function onionShape(peeled,half,n=0,cross=false){
+    const centerY=103;
+    for(let y=76;y<=130;y++)for(let x=96;x<=198;x++){
+      const dy=(y-centerY)/27,dx=(x-146)/49;
+      if(dx*dx+dy*dy>1)continue;
+      const boundary=dx*dx+dy*dy>.92;
+      let color=peeled?(boundary?P.layer:(y<98?'#fff4d9':P.onion)):(boundary?'#78472b':y<100?'#d7a15c':'#af723f');
+      if(peeled&&half){
+        // The cut face rests on the board. Show a curved outer dome, not face-up concentric rings.
+        const seam=Math.round(103+Math.sin((x-99)/94*Math.PI)*(y<103?-1:1)*Math.abs(y-103));
+        if((x+y*2)%47===0&&seam>85&&seam<123)color='#e0d6aa';
+        if(y>118)color='#d9cda2';
+      }
+      else if(!peeled&&(Math.floor((x-145)*.27+(y-centerY)*.08)%5===0))color='#e2b371';
+      if(cross&&x>186-n*4)continue;
+      rect(x,y,1,1,color);
+    }
+    if(peeled&&n>0&&!cross)for(let i=0;i<n;i++)line(109,83+i*4,184-Math.abs(5-i),83+i*4,'#b5aa7c');
+    if(cross){onionPieces(n);for(let i=0;i<10;i++)line(109,83+i*4,Math.max(109,186-n*4),83+i*4,'#b5aa7c');}
+    poly([[98,98],[92,97],[89,101],[94,103],[89,107],[96,107],[99,111],[102,106],[102,100]],peeled?'#b99a68':'#795334');
+    if(st().step<2)poly([[193,99],[201,96],[199,102],[203,105],[195,108]],'#a17241');
+  }
+  function onionDraw(t){
+    const s=st(),a=spec()[3],d=s.done,after=d>=spec()[4],contact=anim?.contact;
+    if(a==='collect'&&after)return;
+    if(a==='root'&&after||a==='collect'){onionPieces(18);rect(245,15,9,5,'#a68b58');return;}
+    onionShape(s.step>=3||a==='peel'&&after,s.step>=4||a==='halve'&&after,a==='length'?d:a==='cross'?d:s.step>6?18:s.step>5?10:0,a==='cross'||s.step>6);
+    if(a==='wash'&&anim)for(let i=0;i<8;i++)rect(115+i*8,55+(i%3)*4+Math.round(t*18),1,13,P.guide);
+    if(s.step>=2||a==='trim'&&after){rect(202,133,8,3,'#ab713e');rect(206,132,2,1,'#deb77e');}
+    if(s.step>=3||a==='peel'&&after){for(let i=0;i<4;i++)poly([[195+i*5,140],[202+i*4,144],[199+i*4,151],[190+i*5,148]],i%2?'#c28c50':'#87532f');}
+    if(a==='trim'){dashed(190,82,190,124,P.gold);if(!after)knife(192,104,false,t);}
+    if(a==='halve'){dashed(101,103,190,103,P.gold);if(!after)knife(150,103,true,t);}
+    if(a==='flat'){claw(87,85);arrow(112,65,0,14);}
+    if(a==='length'){
+      for(let i=d;i<10;i++)dashed(110,83+i*4,185-Math.abs(5-i),83+i*4,i===d?P.gold:P.guide);
+      claw(87,84);if(d<10||anim)knife(150,83+(anim?anim.before:d)*4,true,t);arrow(113,68,65,0);
+    }
+    if(a==='cross'){
+      const x=186-Math.min(anim?anim.before:d,17)*4;
+      if(d<18||anim){dashed(x,78,x,128,P.gold);claw(x-30,83);knife(x,104,false,t);arrow(184,143,-50,0);}
+    }
+  }
+  function squashWhole(x,y,w=107){poly([[x,y-8],[x+w-8,y-9],[x+w,y-5],[x+w+2,y+5],[x+w-5,y+10],[x,y+9]],P.greenD);rect(x+2,y-7,w-7,14,P.green);rect(x+2,y-6,w-8,3,P.greenL);for(let i=0;i<8;i++)rect(x+5+i*12,y+(i%3),2,1,'#b2bd78');ellipse(x,y,7,8,P.flesh);ellipse(x-1,y-1,4,6,'#f4e8b9');for(let i=0;i<3;i++)rect(x-3+i*2,y-2+i,1,2,P.seed);}
+  function zucchiniDraw(t){
+    const s=st(),a=spec()[3],n=s.done,done=n>=spec()[4];if(a==='collect'&&done)return;
+    if(s.step<2){squashWhole(80,104,111);if(a==='wash'&&anim)for(let i=0;i<7;i++)rect(93+i*12,64+Math.round(t*22),1,15,P.guide);if(a==='portion'){dashed(140,83,140,125,P.gold);knife(140,104,false,t);}return;}
+    if(s.step<=3){
+      const total=a==='slab'?Math.min(n,4):0;
+      if(total<5){poly([[96,91],[105,86],[180,87],[187,91],[187,120-total*6],[96,120-total*6]],P.greenD);rect(98,91,87,Math.max(0,27-total*6),P.flesh);rect(99,91,86,2,P.greenL);for(let i=0;i<5&&total<3;i++)rect(113+i*12,100,2,3,P.seed);}
+      for(let i=0;i<total;i++){const yy=120-i*6+2*(5-i);rect(98,yy,87,6,P.greenD);rect(99,yy,85,4,P.flesh);rect(100,yy,84,1,P.greenL);}
+      claw(78,75);if(a==='slab'&&(n<4||anim)){const yy=114-(anim?anim.before:n)*6;dashed(100,yy,185,yy,P.gold);knife(150,yy,true,t);}return;
+    }
+    if(a==='stick'||a==='turn'){
+      const cut=a==='turn'?5:n;const rotation=a==='turn'&&done;
+      if(!rotation&&cut<6){const yy=83+cut*7;rect(111,yy,77,(6-cut)*7,P.greenD);rect(112,yy+1,75,(6-cut)*7-2,P.flesh);rect(113,yy+1,73,1,P.greenL);for(let i=0;i<3;i++)rect(130+i*12,yy+3,2,2,P.seed);}
+      for(let row=0;row<6;row++){
+        const yy=83+row*7;
+        if(row<cut){if(rotation){rect(111+row*10,81,6,43,P.greenD);rect(112+row*10,82,4,41,P.flesh);rect(112+row*10,82,1,40,P.greenL);}else{rect(111,yy,77,5,P.greenD);rect(112,yy,75,3,P.flesh);rect(112,yy,75,1,P.greenL);}}
+        else if(rotation){rect(111+row*10,81,6,43,P.greenD);rect(112+row*10,82,4,41,P.flesh);}
+      }
+      if(a==='stick'&&(n<5||anim)){const yy=90+(anim?anim.before:n)*7;claw(86,83);dashed(111,yy,188,yy,P.gold);knife(153,yy,true,t);}if(a==='turn')arrow(185,132,-35,0);return;
+    }
+    const cut=a==='cross'?n:10;
+    for(let col=0;col<6;col++){
+      const x=111+col*10;
+      if(cut<10){rect(x,81,6,43-cut*4,P.greenD);rect(x+1,82,4,41-cut*4,P.flesh);rect(x+1,82,1,40-cut*4,P.greenL);}
+      for(let row=0;row<cut;row++)chip(x+Math.floor(row/4),124-row*4+3,5,3,P.flesh,col===0||col===5?P.green:P.greenL);
+    }
+    if(a==='cross'&&n<10){claw(85,81);dashed(108,123-n*4,173,123-n*4,P.gold);knife(146,123-n*4,true,t);arrow(195,121,0,-28);}
+  }
+  function chiliDraw(t){
+    const s=st(),a=spec()[3],n=s.done,done=n>=spec()[4];if(a==='collect'&&done)return;
+    const cut=a==='rings'?n:s.step>3?24:0;const end=191-cut*(92/24);
+    if(cut<24){poly([[99,96],[119,91],[150,94],[Math.max(120,end-8),101],[end,108],[end-5,113],[149,106],[119,105],[100,109]],P.greenD);poly([[101,96],[119,93],[150,96],[Math.max(120,end-8),103],[end-3,107],[151,100],[119,97],[101,101]],P.green);line(104,97,Math.max(105,end-8),104,P.greenL);}
+    if(s.step<2){rect(92,99,10,4,'#6c8140');rect(89,94,4,8,'#8b9250');}else{rect(208,143,9,4,'#738249');rect(215,139,3,7,'#8b9250');}
+    for(let i=0;i<cut;i++)ring(193-i*3.8+(i%3),115+(i%4)*5,i);
+    if(a==='wash'&&anim)for(let i=0;i<6;i++)rect(105+i*12,66+Math.round(t*18),1,16,P.guide);
+    if(a==='trim'){dashed(100,87,100,119,P.gold);if(!done)knife(100,103,false,t);}
+    if(a==='flat'){claw(83,82,true);arrow(127,71,0,16);}
+    if(a==='rings'&&(n<24||anim)){const edge=191-(anim?anim.before:n)*(92/24);if(edge<118){claw(56,81,true);rect(65,101,30,2,P.steelD);for(let i=0;i<3;i++)rect(91,98+i*3,8,1,P.steelL);}else claw(Math.min(82,edge-26),80,true);knife(Math.round(edge),102,false,t);dashed(Math.round(edge),90,Math.round(edge),119,P.gold);arrow(184,145,-42,0);}
+  }
+  function draw(t=0){environment();if(key==='onion')onionDraw(t);else if(key==='zucchini')zucchiniDraw(t);else chiliDraw(t);if(anim&&anim.contact){const x=key==='onion'?spec()[3]==='cross'?186-Math.max(0,st().done-1)*4:150:key==='chili'?191-Math.max(0,st().done-1)*3:150;rect(x+6,110,2,2,P.gold);}}
+  function persist(){window.openai?.setWidgetState?.({modelContent:{vegetable:key,step:spec()[0]},privateContent:null})?.catch(()=>{});}
+  function stop(){anim=null;auto=false;last=0;}
+  function ui(){
+    const s=st(),p=spec();$('.stage').textContent=(s.step+1)+' / '+plans[key].steps.length+' · '+p[0];$('.instruction').textContent=p[1];$('.detail').textContent=p[2];$('.position').textContent=s.done+' / '+p[4]+'회';
+    $('.one').textContent=['length','cross','rings','stick','slab','trim','halve'].includes(p[3])?'한 번 자르기':'동작 보기';$('.one').disabled=!!anim||s.done>=p[4];$('.slow').textContent=auto?'멈추기':'천천히 이어 보기';$('.next').disabled=s.step===plans[key].steps.length-1;
+    $('.ingredients').replaceChildren(...Object.entries(plans).map(([k,v])=>{const b=document.createElement('button');b.type='button';b.className='cursor-interaction';b.textContent=v.name;b.setAttribute('aria-pressed',String(k===key));b.onclick=()=>{stop();key=k;ui();draw();persist();};return b;}));
+    $('.steps').replaceChildren(...plans[key].steps.map((p,i)=>{const b=document.createElement('button');b.type='button';b.className='cursor-interaction';b.textContent=p[0];b.setAttribute('aria-pressed',String(i===s.step));b.onclick=()=>{stop();s.step=i;s.done=0;ui();draw();persist();};return b;}));
+  }
+  function action(now=performance.now()) {if(anim||st().done>=spec()[4])return;anim={start:now,before:st().done,contact:false};ui();}
+  $('.one').onclick=()=>action();$('.slow').onclick=()=>{auto=!auto;if(auto)action();ui();};$('.next').onclick=()=>{stop();if(st().step<plans[key].steps.length-1){st().step++;st().done=0;}ui();draw();persist();};
+  function frame(now){
+    if(anim){const t=Math.min(1,(now-anim.start)/850);if(t>=.62&&!anim.contact){anim.contact=true;st().done=Math.min(spec()[4],st().done+1);$('.position').textContent=st().done+' / '+spec()[4]+'회';}draw(t);if(t>=1){anim=null;last=now;ui();draw();if(st().done>=spec()[4]){auto=false;ui();}persist();}}
+    else if(auto&&now-last>350)action(now);
+    requestAnimationFrame(frame);
+  }
+  function fit(){const w=$('.canvas-wrap').clientWidth;const scale=Math.max(1,Math.floor(w/320));canvas.style.width=320*scale+'px';canvas.style.height=180*scale+'px';}
+  new ResizeObserver(fit).observe($('.canvas-wrap'));ui();draw();fit();requestAnimationFrame(frame);
+})();
+</script>

@@ -1,0 +1,136 @@
+Scenario stage audit issues 0
+imported PNGs 120; importer issues 0
+A06 baseline step1 재료 손질 · 대파: 100, changedPixels 0
+A06 baseline step2 김치 잘게 썰어 1컵: 100, changedPixels 0
+A06 baseline step3 부침가루 · 물 · 김치국물 섞기: 100, changedPixels 0
+A06 baseline step4 김치 · 대파 · 설탕 넣기: 100, changedPixels 0
+A06 baseline step5 식용유 넉넉히, 중강불 예열: 100, changedPixels 0
+A06 baseline step6 얇게 펴서 가장자리 바삭하게: 100, changedPixels 0
+A06 baseline step7 뒤집어 반대쪽도 노릇하게: 100, changedPixels 0
+A06 baseline step8 불 올려 앞뒤로 짧게 더 굽기: 100, changedPixels 0
+A06 normal step1 재료 손질 · 대파: 100, changedPixels 0
+A06 normal step2 김치 잘게 썰어 1컵: 100, changedPixels 4608
+A06 normal step3 부침가루 · 물 · 김치국물 섞기: 100, changedPixels 3174
+A06 normal step4 김치 · 대파 · 설탕 넣기: 100, changedPixels 3422
+A06 normal step5 식용유 넉넉히, 중강불 예열: 100, changedPixels 0
+A06 normal step6 얇게 펴서 가장자리 바삭하게: 100, changedPixels 1009
+A06 normal step7 뒤집어 반대쪽도 노릇하게: 100, changedPixels 3363
+A06 normal step8 불 올려 앞뒤로 짧게 더 굽기: 100, changedPixels 3362
+A06 cooking-no-input (prep automatic) step1 재료 손질 · 대파: 100, changedPixels 0
+A06 cooking-no-input (prep automatic) step2 김치 잘게 썰어 1컵: 10, changedPixels 0
+A06 cooking-no-input (prep automatic) step3 부침가루 · 물 · 김치국물 섞기: 0, changedPixels 0
+A06 cooking-no-input (prep automatic) step4 김치 · 대파 · 설탕 넣기: 0, changedPixels 0
+A06 cooking-no-input (prep automatic) step5 식용유 넉넉히, 중강불 예열: 0, changedPixels 0
+A06 cooking-no-input (prep automatic) step6 얇게 펴서 가장자리 바삭하게: 15, changedPixels 0
+A06 cooking-no-input (prep automatic) step7 뒤집어 반대쪽도 노릇하게: 10, changedPixels 0
+A06 cooking-no-input (prep automatic) step8 불 올려 앞뒤로 짧게 더 굽기: 15, changedPixels 0
+SUMMARY A06: normal 100, no-input 19
+A07 baseline step1 재료 손질 · 대파: 100, changedPixels 0
+A07 baseline step2 통삼겹살 큼직하게 썰기: 100, changedPixels 0
+A07 baseline step3 끓는 물에 5분 데치기: 100, changedPixels 0
+A07 baseline step4 데친 고기 씻기: 100, changedPixels 0
+A07 baseline step5 껍질·겉면 굽고 기름 빼기: 100, changedPixels 0
+A07 baseline step6 냄비에 고기·대파·생강·팔각: 100, changedPixels 0
+A07 baseline step7 간장·노추·설탕·맛술·물: 100, changedPixels 0
+A07 baseline step8 약불로 1시간 졸이며 뒤집기: 100, changedPixels 0
+A07 baseline step9 뚜껑 열고 걸쭉하게 졸이기: 100, changedPixels 0
+A07 baseline step10 담고 삶은계란 곁들이기: 100, changedPixels 0
+A07 normal step1 재료 손질 · 대파: 100, changedPixels 0
+A07 normal step2 통삼겹살 큼직하게 썰기: 100, changedPixels 4046
+A07 normal step3 끓는 물에 5분 데치기: 100, changedPixels 726
+A07 normal step4 데친 고기 씻기: 100, changedPixels 3707
+A07 normal step5 껍질·겉면 굽고 기름 빼기: 100, changedPixels 1877
+A07 normal step6 냄비에 고기·대파·생강·팔각: 100, changedPixels 1924
+A07 normal step7 간장·노추·설탕·맛술·물: 100, changedPixels 1520
+A07 normal step8 약불로 1시간 졸이며 뒤집기: 100, changedPixels 1643
+A07 normal step9 뚜껑 열고 걸쭉하게 졸이기: 100, changedPixels 1669
+A07 normal step10 담고 삶은계란 곁들이기: 100, changedPixels 1079
+A07 cooking-no-input (prep automatic) step1 재료 손질 · 대파: 100, changedPixels 0
+A07 cooking-no-input (prep automatic) step2 통삼겹살 큼직하게 썰기: 0, changedPixels 0
+A07 cooking-no-input (prep automatic) step3 끓는 물에 5분 데치기: 0, changedPixels 0
+A07 cooking-no-input (prep automatic) step4 데친 고기 씻기: 30, changedPixels 0
+A07 cooking-no-input (prep automatic) step5 껍질·겉면 굽고 기름 빼기: 15, changedPixels 0
+A07 cooking-no-input (prep automatic) step6 냄비에 고기·대파·생강·팔각: 20, changedPixels 0
+A07 cooking-no-input (prep automatic) step7 간장·노추·설탕·맛술·물: 15, changedPixels 0
+A07 cooking-no-input (prep automatic) step8 약불로 1시간 졸이며 뒤집기: 10, changedPixels 0
+A07 cooking-no-input (prep automatic) step9 뚜껑 열고 걸쭉하게 졸이기: 42, changedPixels 0
+A07 cooking-no-input (prep automatic) step10 담고 삶은계란 곁들이기: 20, changedPixels 0
+SUMMARY A07: normal 100, no-input 25
+A08 baseline step1 재료 손질 · 양파·대파: 100, changedPixels 0
+A08 baseline step2 냄비 달구고 우삼겹 기름 내기: 100, changedPixels 0
+A08 baseline step3 우삼겹 기름에 대파 · 양파: 100, changedPixels 0
+A08 baseline step4 약불에서 된장 · 고추장 짧게: 100, changedPixels 0
+A08 baseline step5 물 붓고 애호박 · 두부 · 고추: 100, changedPixels 0
+A08 baseline step6 된장찌개보다 진하게 끓이기: 100, changedPixels 0
+A08 baseline step7 밥 넣고 저어 가며 끓이기: 100, changedPixels 0
+A08 baseline step8 계란 풀어 넣고 살살 익히기: 100, changedPixels 0
+A08 baseline step9 불 끄고 대파 · 청양고추 올리기: 100, changedPixels 0
+A08 normal step1 재료 손질 · 양파·대파: 100, changedPixels 0
+A08 normal step2 냄비 달구고 우삼겹 기름 내기: 100, changedPixels 526
+A08 normal step3 우삼겹 기름에 대파 · 양파: 100, changedPixels 802
+A08 normal step4 약불에서 된장 · 고추장 짧게: 100, changedPixels 624
+A08 normal step5 물 붓고 애호박 · 두부 · 고추: 100, changedPixels 1443
+A08 normal step6 된장찌개보다 진하게 끓이기: 100, changedPixels 1021
+A08 normal step7 밥 넣고 저어 가며 끓이기: 100, changedPixels 712
+A08 normal step8 계란 풀어 넣고 살살 익히기: 100, changedPixels 723
+A08 normal step9 불 끄고 대파 · 청양고추 올리기: 100, changedPixels 966
+A08 cooking-no-input (prep automatic) step1 재료 손질 · 양파·대파: 100, changedPixels 0
+A08 cooking-no-input (prep automatic) step2 냄비 달구고 우삼겹 기름 내기: 13, changedPixels 0
+A08 cooking-no-input (prep automatic) step3 우삼겹 기름에 대파 · 양파: 0, changedPixels 0
+A08 cooking-no-input (prep automatic) step4 약불에서 된장 · 고추장 짧게: 0, changedPixels 0
+A08 cooking-no-input (prep automatic) step5 물 붓고 애호박 · 두부 · 고추: 0, changedPixels 0
+A08 cooking-no-input (prep automatic) step6 된장찌개보다 진하게 끓이기: 0, changedPixels 0
+A08 cooking-no-input (prep automatic) step7 밥 넣고 저어 가며 끓이기: 0, changedPixels 0
+A08 cooking-no-input (prep automatic) step8 계란 풀어 넣고 살살 익히기: 0, changedPixels 0
+A08 cooking-no-input (prep automatic) step9 불 끄고 대파 · 청양고추 올리기: 0, changedPixels 0
+SUMMARY A08: normal 100, no-input 13
+A09 baseline step1 재료 손질 · 양파·대파: 100, changedPixels 0
+A09 baseline step2 물에 된장 · 고추장 풀기: 100, changedPixels 0
+A09 baseline step3 감자 먼저 넣고 5분: 100, changedPixels 0
+A09 baseline step4 양파 · 애호박 넣고 중불: 100, changedPixels 0
+A09 baseline step5 두부 · 다진마늘 넣기: 100, changedPixels 0
+A09 baseline step6 대파 · 청양고추 넣고 2~3분: 100, changedPixels 0
+A09 baseline step7 간 보고 싱거우면 된장 조금 더: 100, changedPixels 0
+A09 normal step1 재료 손질 · 양파·대파: 100, changedPixels 0
+A09 normal step2 물에 된장 · 고추장 풀기: 100, changedPixels 0
+A09 normal step3 감자 먼저 넣고 5분: 100, changedPixels 505
+A09 normal step4 양파 · 애호박 넣고 중불: 100, changedPixels 1010
+A09 normal step5 두부 · 다진마늘 넣기: 100, changedPixels 1113
+A09 normal step6 대파 · 청양고추 넣고 2~3분: 100, changedPixels 1030
+A09 normal step7 간 보고 싱거우면 된장 조금 더: 100, changedPixels 989
+A09 cooking-no-input (prep automatic) step1 재료 손질 · 양파·대파: 100, changedPixels 0
+A09 cooking-no-input (prep automatic) step2 물에 된장 · 고추장 풀기: 0, changedPixels 0
+A09 cooking-no-input (prep automatic) step3 감자 먼저 넣고 5분: 0, changedPixels 0
+A09 cooking-no-input (prep automatic) step4 양파 · 애호박 넣고 중불: 0, changedPixels 0
+A09 cooking-no-input (prep automatic) step5 두부 · 다진마늘 넣기: 0, changedPixels 0
+A09 cooking-no-input (prep automatic) step6 대파 · 청양고추 넣고 2~3분: 0, changedPixels 0
+A09 cooking-no-input (prep automatic) step7 간 보고 싱거우면 된장 조금 더: 0, changedPixels 0
+SUMMARY A09: normal 100, no-input 14
+A10 baseline step1 재료 손질 · 대파: 100, changedPixels 0
+A10 baseline step2 떡국떡 200g 찬물에 한 번 씻기: 100, changedPixels 0
+A10 baseline step3 참기름에 소고기 볶기: 100, changedPixels 0
+A10 baseline step4 물 600ml 붓기: 100, changedPixels 0
+A10 baseline step5 국간장 · 다진마늘 넣기: 100, changedPixels 0
+A10 baseline step6 끓으면 떡 넣고 떠오를 때까지: 100, changedPixels 0
+A10 baseline step7 계란 둘러 넣고 한두 번만 젓기: 100, changedPixels 0
+A10 baseline step8 대파 넣고 소금으로 간 맞추기: 100, changedPixels 0
+A10 baseline step9 그릇에 담고 김가루 올리기: 100, changedPixels 0
+A10 normal step1 재료 손질 · 대파: 100, changedPixels 0
+A10 normal step2 떡국떡 200g 찬물에 한 번 씻기: 100, changedPixels 789
+A10 normal step3 참기름에 소고기 볶기: 100, changedPixels 264
+A10 normal step4 물 600ml 붓기: 100, changedPixels 437
+A10 normal step5 국간장 · 다진마늘 넣기: 100, changedPixels 990
+A10 normal step6 끓으면 떡 넣고 떠오를 때까지: 100, changedPixels 920
+A10 normal step7 계란 둘러 넣고 한두 번만 젓기: 100, changedPixels 1361
+A10 normal step8 대파 넣고 소금으로 간 맞추기: 100, changedPixels 1306
+A10 normal step9 그릇에 담고 김가루 올리기: 100, changedPixels 1778
+A10 cooking-no-input (prep automatic) step1 재료 손질 · 대파: 100, changedPixels 0
+A10 cooking-no-input (prep automatic) step2 떡국떡 200g 찬물에 한 번 씻기: 0, changedPixels 0
+A10 cooking-no-input (prep automatic) step3 참기름에 소고기 볶기: 0, changedPixels 0
+A10 cooking-no-input (prep automatic) step4 물 600ml 붓기: 10, changedPixels 0
+A10 cooking-no-input (prep automatic) step5 국간장 · 다진마늘 넣기: 10, changedPixels 0
+A10 cooking-no-input (prep automatic) step6 끓으면 떡 넣고 떠오를 때까지: 35, changedPixels 0
+A10 cooking-no-input (prep automatic) step7 계란 둘러 넣고 한두 번만 젓기: 10, changedPixels 0
+A10 cooking-no-input (prep automatic) step8 대파 넣고 소금으로 간 맞추기: 10, changedPixels 0
+A10 cooking-no-input (prep automatic) step9 그릇에 담고 김가루 올리기: 10, changedPixels 0
+SUMMARY A10: normal 100, no-input 21

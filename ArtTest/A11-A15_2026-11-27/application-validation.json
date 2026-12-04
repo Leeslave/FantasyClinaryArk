@@ -1,0 +1,23 @@
+{
+  "issues": 0,
+  "importedPNGs": 160,
+  "normalSteps": 37,
+  "screenshots": 120,
+  "summaries": [
+    "SUMMARY A11: normal 100, no-input 19",
+    "SUMMARY A12: normal 100, no-input 1",
+    "SUMMARY A13: normal 100, no-input 17",
+    "SUMMARY A14: normal 100, no-input 3",
+    "SUMMARY A15: normal 100, no-input 4"
+  ],
+  "protectedFiles": {
+    "Assets/PotatoPancake/Kitchen/PotatoKitchen.cs": true,
+    "Assets/PotatoPancake/Kitchen/CookingGames.cs": true,
+    "Assets/PotatoPancake/Kitchen/UdonCookingGames.cs": true,
+    "Assets/PotatoPancake/Kitchen/FriedRiceCookingGames.cs": true,
+    "Assets/PotatoPancake/Kitchen/KitchenArt.cs": true,
+    "Assets/RecipeLab/RecipePilot.cs": true,
+    "Assets/RecipeLab/HartsRecipes.txt": true,
+    "ProjectSettings/ProjectSettings.asset": true
+  }
+}

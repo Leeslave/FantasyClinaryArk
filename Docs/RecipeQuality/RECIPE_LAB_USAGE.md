@@ -11,6 +11,10 @@ Unity에서 저장소 루트의 프로젝트를 엽니다. `tmp/ScenarioStageQA`
 
 코드와 전용 그림은 `Assets/RecipeLab/`에 있습니다. 앞으로 미니게임 수정은 이 폴더를 기준으로 합니다. 본편 조리와 공유하는 픽셀 캔버스는 `Assets/PotatoPancake/Kitchen/KitchenPixels.cs`에 있습니다.
 
+2026-12-04 재점검: `tmp/ScenarioStageQA/Assets`의 1,050개 파일(메타 포함)이 정식 `Assets`와 내용까지 모두 같습니다. 빠진 코드·그림·씬·레시피 데이터는 없고, 실행 코드에서 `tmp` 경로를 참조하는 곳도 발견되지 않았습니다. 게임 메뉴의 계란볶음밥 그림도 `Assets/Resources/Business/Menus/EggFriedRice.png`에 있습니다. 확인 기록: `evidence/TmpAssetsAudit_20261204.json`.
+
+`tmp/AIStudioHistoryWork`는 다른 앱의 대화 기록 UI 작업입니다. `tmp/StashReview`는 복원용 사본이고, 나머지 Python 스크립트는 수정·검수 도구입니다. 이 파일들과 Unity의 `Library`, `Logs`, 별도 프로젝트 설정은 게임용 Assets로 가져오지 않습니다. 파일 배치와 경로 확인은 전체 요리의 플레이·아트 품질 합격을 뜻하지 않습니다.
+
 연구소의 개방 상태는 본편 저장과 따로 관리합니다. 본편 이야기를 진행할 필요가 없으며, 본편 씬과 빌드 목록을 변경하지 않습니다.
 
-2026-12-04에 `tmp/ScenarioStageQA`의 미니게임 작업본을 정식 경로로 복사했습니다. 기존 `tmp` 작업본은 보관용으로 남겼으며, 이후 정식 경로의 수정이 자동으로 그쪽에 반영되지는 않습니다. 커밋과 원격 업로드는 별도로 요청해야 합니다.
+2026-12-04에 `tmp/ScenarioStageQA`의 미니게임 작업본을 정식 경로로 복사했습니다. 이후 사용자 요청으로 필요한 검수 원본·도구·복구 자료를 `Assets/Editor/RecipeQAArchive`에 보관하고, 중복 작업본과 캐시는 정리했습니다. 앞으로 실행·수정 기준은 정식 Assets입니다.

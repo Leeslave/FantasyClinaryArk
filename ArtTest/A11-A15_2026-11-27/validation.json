@@ -1,0 +1,1375 @@
+{
+  "method": "Find clear row/column gutters near requested cell boundaries; crop actual object bounds; uniform nearest-neighbor fitting into64x64 with4px padding. Alpha threshold128 ->0/255; transparent RGB zero. No palette quantization, repainting, sharpening, interpolation or paid postprocessing.",
+  "recipes": {
+    "A11": {
+      "raw_size": [
+        1536,
+        768
+      ],
+      "raw_sha256": "65e54eb3d3ebd85adb331517c9ca1ee247c4c4c405d3689afe343ef4992068e8",
+      "source_alpha_values_count": 255,
+      "cells": [
+        {
+          "file": "A11\\01_tofu_plain.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            0,
+            0,
+            384,
+            384
+          ],
+          "source_bbox": [
+            92,
+            125,
+            293,
+            332
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            15,
+            15,
+            49,
+            49
+          ],
+          "source_soft_alpha_pixels": 36001,
+          "edge_contact": false,
+          "sha256": "716ffc26ac215f0c1bee908742ea3e190ce61ec599a845fce5cb9f0ca1dd60ad"
+        },
+        {
+          "file": "A11\\02_tofu_soaked.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            384,
+            0,
+            768,
+            384
+          ],
+          "source_bbox": [
+            94,
+            125,
+            295,
+            331
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            15,
+            15,
+            49,
+            49
+          ],
+          "source_soft_alpha_pixels": 35494,
+          "edge_contact": false,
+          "sha256": "b69a420c3986648936baf0878de9eb711956f8b8951051c49b0e36de018044c8"
+        },
+        {
+          "file": "A11\\03_tofu_broken.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            768,
+            0,
+            1152,
+            384
+          ],
+          "source_bbox": [
+            93,
+            125,
+            316,
+            348
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            13,
+            13,
+            50,
+            50
+          ],
+          "source_soft_alpha_pixels": 38181,
+          "edge_contact": false,
+          "sha256": "feb06cd711afa68a20af9c089716aad63311231a1b6d37fbb614d475de046ff4"
+        },
+        {
+          "file": "A11\\04_pork_raw.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            1152,
+            0,
+            1536,
+            384
+          ],
+          "source_bbox": [
+            108,
+            164,
+            293,
+            316
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            16,
+            19,
+            47,
+            44
+          ],
+          "source_soft_alpha_pixels": 21229,
+          "edge_contact": false,
+          "sha256": "a758c82f89172d042caba23f4adca6e1ebfd756f2b53bf33f41a100796bb6260"
+        },
+        {
+          "file": "A11\\05_pork_cooked.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            0,
+            384,
+            384,
+            768
+          ],
+          "source_bbox": [
+            107,
+            134,
+            293,
+            284
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            16,
+            19,
+            47,
+            44
+          ],
+          "source_soft_alpha_pixels": 21190,
+          "edge_contact": false,
+          "sha256": "9cec36de36847a920e57291ff7a5a963f2832d4de87e7d5e2cffc330901a835c"
+        },
+        {
+          "file": "A11\\06_garlic.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            384,
+            384,
+            768,
+            768
+          ],
+          "source_bbox": [
+            110,
+            123,
+            280,
+            282
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            18,
+            19,
+            46,
+            45
+          ],
+          "source_soft_alpha_pixels": 22376,
+          "edge_contact": false,
+          "sha256": "35c531f8534307b34b582ba4c4996f7fe3c8dbda66ebec334358668a2fafa461"
+        },
+        {
+          "file": "A11\\07_ginger.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            768,
+            384,
+            1152,
+            768
+          ],
+          "source_bbox": [
+            120,
+            141,
+            273,
+            255
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            19,
+            22,
+            45,
+            41
+          ],
+          "source_soft_alpha_pixels": 12290,
+          "edge_contact": false,
+          "sha256": "f357605f3e2862bae64ec00bab86b1774155e4df3b0a229077b6c06560594c4e"
+        },
+        {
+          "file": "A11\\08_bean_paste.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            1152,
+            384,
+            1536,
+            768
+          ],
+          "source_bbox": [
+            105,
+            114,
+            299,
+            276
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            16,
+            18,
+            48,
+            45
+          ],
+          "source_soft_alpha_pixels": 24267,
+          "edge_contact": false,
+          "sha256": "b28c1b771f8040311e46426add359919047a0471187d4ab5ad7d8fb3ed34ced3"
+        }
+      ]
+    },
+    "A12": {
+      "raw_size": [
+        1536,
+        768
+      ],
+      "raw_sha256": "cec3b9e8b8ae03765121b310dca94fbf0d080e4bf9165e0dab51bd986526d8a7",
+      "source_alpha_values_count": 255,
+      "cells": [
+        {
+          "file": "A12\\01_wakame_dry.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            0,
+            0,
+            384,
+            384
+          ],
+          "source_bbox": [
+            123,
+            147,
+            244,
+            295
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            22,
+            19,
+            42,
+            44
+          ],
+          "source_soft_alpha_pixels": 11017,
+          "edge_contact": false,
+          "sha256": "acfb3bf615e431a72971a4184583eb441184a89713caea8cb625df72161e45c3"
+        },
+        {
+          "file": "A12\\02_wakame_soaked.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            384,
+            0,
+            768,
+            384
+          ],
+          "source_bbox": [
+            75,
+            107,
+            323,
+            320
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            11,
+            14,
+            52,
+            50
+          ],
+          "source_soft_alpha_pixels": 32791,
+          "edge_contact": false,
+          "sha256": "2913510ecd376b4478e182587246887edc6582b386ff7a4ca2a48698130a006a"
+        },
+        {
+          "file": "A12\\03_wakame_cooked.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            768,
+            0,
+            1152,
+            384
+          ],
+          "source_bbox": [
+            74,
+            127,
+            316,
+            317
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            12,
+            16,
+            52,
+            48
+          ],
+          "source_soft_alpha_pixels": 32048,
+          "edge_contact": false,
+          "sha256": "27286ecd0ee6451329f1b2715e9212243fe73e7b64fb440ea9bf945114b87563"
+        },
+        {
+          "file": "A12\\04_wakame_squeezed.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            1152,
+            0,
+            1536,
+            384
+          ],
+          "source_bbox": [
+            102,
+            150,
+            289,
+            309
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            16,
+            19,
+            47,
+            45
+          ],
+          "source_soft_alpha_pixels": 23887,
+          "edge_contact": false,
+          "sha256": "bb57d9e3954a0b835c6520993dcea229cbda7fc01ec6b307a357305c34fbf2b4"
+        },
+        {
+          "file": "A12\\05_beef_raw.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            0,
+            384,
+            384,
+            768
+          ],
+          "source_bbox": [
+            97,
+            110,
+            317,
+            279
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            13,
+            18,
+            50,
+            46
+          ],
+          "source_soft_alpha_pixels": 25788,
+          "edge_contact": false,
+          "sha256": "cb2852f06c23a026bd09272b764e0b70b4f67240defcabbac4997bc47f3d8756"
+        },
+        {
+          "file": "A12\\06_beef_cooked.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            384,
+            384,
+            768,
+            768
+          ],
+          "source_bbox": [
+            95,
+            110,
+            313,
+            279
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            14,
+            18,
+            50,
+            46
+          ],
+          "source_soft_alpha_pixels": 26221,
+          "edge_contact": false,
+          "sha256": "03e174c81b182e040291c3dcfe3258fe77f3dea2e36d280ac275b1e531b194b8"
+        },
+        {
+          "file": "A12\\07_sesame_oil.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            768,
+            384,
+            1152,
+            768
+          ],
+          "source_bbox": [
+            141,
+            42,
+            242,
+            318
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            23,
+            9,
+            40,
+            55
+          ],
+          "source_soft_alpha_pixels": 25269,
+          "edge_contact": false,
+          "sha256": "aa377ebd37e12ca50f81a7ef000b7d55a70de6dbd3944666207b28b6d6e585b5"
+        },
+        {
+          "file": "A12\\08_soy_bottle.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            1152,
+            384,
+            1536,
+            768
+          ],
+          "source_bbox": [
+            140,
+            42,
+            241,
+            318
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            23,
+            9,
+            40,
+            55
+          ],
+          "source_soft_alpha_pixels": 25061,
+          "edge_contact": false,
+          "sha256": "32c596150df5913a885cd08f37f5f28b3e6a0e50962df22dc1be3e1b749fe984"
+        }
+      ]
+    },
+    "A13": {
+      "raw_size": [
+        1536,
+        768
+      ],
+      "raw_sha256": "5616bc466581c5298308e904b9494330030100263d79a6717b754f5d9d85c6fa",
+      "source_alpha_values_count": 255,
+      "cells": [
+        {
+          "file": "A13\\01_pork_raw.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            0,
+            0,
+            384,
+            384
+          ],
+          "source_bbox": [
+            36,
+            108,
+            351,
+            325
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            6,
+            14,
+            58,
+            50
+          ],
+          "source_soft_alpha_pixels": 51155,
+          "edge_contact": false,
+          "sha256": "9b1037659e9bdf3ff9b1a144231e472ab381c7fe49c0a7c32853cf1e9e051df9"
+        },
+        {
+          "file": "A13\\02_pork_cooked.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            384,
+            0,
+            768,
+            384
+          ],
+          "source_bbox": [
+            37,
+            108,
+            351,
+            325
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            6,
+            14,
+            58,
+            50
+          ],
+          "source_soft_alpha_pixels": 51662,
+          "edge_contact": false,
+          "sha256": "25d7df9a5fdaae14d1897d3b64b3f67b355671c7ff545be6eaa11d2ee8fb22a6"
+        },
+        {
+          "file": "A13\\03_slice_raw.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            768,
+            0,
+            1152,
+            384
+          ],
+          "source_bbox": [
+            48,
+            159,
+            339,
+            317
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            8,
+            19,
+            56,
+            45
+          ],
+          "source_soft_alpha_pixels": 34259,
+          "edge_contact": false,
+          "sha256": "726aec000322ca1b03b50741b9b3ddce00c8a9e3701398fd7b2c0f50c62cf42f"
+        },
+        {
+          "file": "A13\\04_slice_cooked.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            1152,
+            0,
+            1536,
+            384
+          ],
+          "source_bbox": [
+            48,
+            159,
+            339,
+            317
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            8,
+            19,
+            56,
+            45
+          ],
+          "source_soft_alpha_pixels": 34636,
+          "edge_contact": false,
+          "sha256": "1091bc2c972464d361003fac49bfa1e32483f6cd9e790ce30789f261739569b0"
+        },
+        {
+          "file": "A13\\05_onion_raw.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            0,
+            384,
+            384,
+            768
+          ],
+          "source_bbox": [
+            60,
+            73,
+            324,
+            301
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            10,
+            13,
+            54,
+            51
+          ],
+          "source_soft_alpha_pixels": 51378,
+          "edge_contact": false,
+          "sha256": "aa6e32212d72aa08e22735ca4983f22505f8d7387be5764b2352bf0ddb657817"
+        },
+        {
+          "file": "A13\\06_onion_cooked.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            384,
+            384,
+            768,
+            768
+          ],
+          "source_bbox": [
+            60,
+            73,
+            324,
+            301
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            10,
+            13,
+            54,
+            51
+          ],
+          "source_soft_alpha_pixels": 51635,
+          "edge_contact": false,
+          "sha256": "4c716e68a53a8c5b1fdea0286972b04a84aaea9f07a8034498f9de1be335188c"
+        },
+        {
+          "file": "A13\\07_garlic.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            768,
+            384,
+            1152,
+            768
+          ],
+          "source_bbox": [
+            109,
+            103,
+            279,
+            280
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            18,
+            17,
+            46,
+            47
+          ],
+          "source_soft_alpha_pixels": 23352,
+          "edge_contact": false,
+          "sha256": "aa343d6d98f8a6e01b795b2c951433f4151f46fc48a1250a305b7f7884886eba"
+        },
+        {
+          "file": "A13\\08_shrimp.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            1152,
+            384,
+            1536,
+            768
+          ],
+          "source_bbox": [
+            105,
+            128,
+            248,
+            275
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            20,
+            20,
+            44,
+            44
+          ],
+          "source_soft_alpha_pixels": 13963,
+          "edge_contact": false,
+          "sha256": "861cb35d8ed489627424587a6dd548a5c959f39860812e4f4d67807b7ab8bb1d"
+        }
+      ]
+    },
+    "A14": {
+      "raw_size": [
+        1536,
+        768
+      ],
+      "raw_sha256": "6a1ca7cc26f50efc1d5b3189c69c869ba2a2b90cf3312896ec71a9ec5b7ddef9",
+      "source_alpha_values_count": 255,
+      "cells": [
+        {
+          "file": "A14\\01_broccoli.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            0,
+            0,
+            384,
+            384
+          ],
+          "source_bbox": [
+            100,
+            86,
+            329,
+            333
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            13,
+            11,
+            51,
+            52
+          ],
+          "source_soft_alpha_pixels": 42192,
+          "edge_contact": false,
+          "sha256": "3507428fb7ea66be81c2304399dc8dcac6e5c1a8c853f7d63fbddb83e1ec44d3"
+        },
+        {
+          "file": "A14\\02_olive.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            384,
+            0,
+            768,
+            384
+          ],
+          "source_bbox": [
+            103,
+            126,
+            294,
+            300
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            16,
+            17,
+            48,
+            46
+          ],
+          "source_soft_alpha_pixels": 27582,
+          "edge_contact": false,
+          "sha256": "eee527c0691aa39347ad645aa28a1ef616b74239118f5fedd0dd2b92b213a620"
+        },
+        {
+          "file": "A14\\03_cheese_wedge.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            768,
+            0,
+            1152,
+            384
+          ],
+          "source_bbox": [
+            80,
+            91,
+            309,
+            327
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            13,
+            12,
+            51,
+            51
+          ],
+          "source_soft_alpha_pixels": 41681,
+          "edge_contact": false,
+          "sha256": "671c8f8c30e3479239ba9605a5348d8b41269d85334cdaded552513f8b68881a"
+        },
+        {
+          "file": "A14\\04_cheese_flake.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            1152,
+            0,
+            1536,
+            384
+          ],
+          "source_bbox": [
+            111,
+            164,
+            286,
+            287
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            17,
+            22,
+            46,
+            42
+          ],
+          "source_soft_alpha_pixels": 14095,
+          "edge_contact": false,
+          "sha256": "58ea8f96647024e404671ba59a5cfe1d82fb822e29d8f96548e55101a3151b00"
+        },
+        {
+          "file": "A14\\05_cheese_melted.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            0,
+            384,
+            384,
+            768
+          ],
+          "source_bbox": [
+            88,
+            123,
+            330,
+            273
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            12,
+            19,
+            52,
+            44
+          ],
+          "source_soft_alpha_pixels": 27224,
+          "edge_contact": false,
+          "sha256": "e784388f667296896e111a1d5971818de93928b10d5a5a88d4ba20789d469241"
+        },
+        {
+          "file": "A14\\06_cheese_toasted.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            384,
+            384,
+            768,
+            768
+          ],
+          "source_bbox": [
+            87,
+            123,
+            330,
+            273
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            12,
+            19,
+            52,
+            44
+          ],
+          "source_soft_alpha_pixels": 27210,
+          "edge_contact": false,
+          "sha256": "a680960a2c8717801c6004a5d68b0c028713b563cee1677caafeaeb98485d5a2"
+        },
+        {
+          "file": "A14\\07_sauce_texture.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            768,
+            384,
+            1152,
+            768
+          ],
+          "source_bbox": [
+            57,
+            97,
+            333,
+            290
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            9,
+            16,
+            55,
+            48
+          ],
+          "source_soft_alpha_pixels": 41587,
+          "edge_contact": false,
+          "sha256": "1a4f27537ee49103392a6be222a820e5ce96afa782a95c99a6a930c8e6549336"
+        },
+        {
+          "file": "A14\\08_pasta_texture.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            1152,
+            384,
+            1536,
+            768
+          ],
+          "source_bbox": [
+            77,
+            120,
+            308,
+            256
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            13,
+            20,
+            51,
+            43
+          ],
+          "source_soft_alpha_pixels": 15261,
+          "edge_contact": false,
+          "sha256": "6af09200f0d158c0525092ef50564a7e7b1c22355a421a97a1fc4b1e626f8dd2"
+        }
+      ]
+    },
+    "A15": {
+      "raw_size": [
+        1536,
+        768
+      ],
+      "raw_sha256": "a8d69c9b331173dfc310b3fdf5460534aab6c881319b5a866b2164a14d5004f1",
+      "source_alpha_values_count": 255,
+      "cells": [
+        {
+          "file": "A15\\01_cucumber_whole.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            0,
+            0,
+            384,
+            384
+          ],
+          "source_bbox": [
+            32,
+            159,
+            353,
+            248
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            5,
+            24,
+            59,
+            39
+          ],
+          "source_soft_alpha_pixels": 26582,
+          "edge_contact": false,
+          "sha256": "a70397de3b5b9904c361ba921835437e39f45ed5308f49734810ab88067d1978"
+        },
+        {
+          "file": "A15\\02_cucumber_half.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            384,
+            0,
+            768,
+            384
+          ],
+          "source_bbox": [
+            42,
+            165,
+            354,
+            248
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            6,
+            25,
+            58,
+            39
+          ],
+          "source_soft_alpha_pixels": 24332,
+          "edge_contact": false,
+          "sha256": "efc25281ccf6b866b96500c11a19b2e088ea3ae002f7e7ed49c6420bb0cfc9af"
+        },
+        {
+          "file": "A15\\03_cucumber_strip.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            768,
+            0,
+            1152,
+            384
+          ],
+          "source_bbox": [
+            52,
+            195,
+            339,
+            222
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            8,
+            30,
+            56,
+            34
+          ],
+          "source_soft_alpha_pixels": 7732,
+          "edge_contact": false,
+          "sha256": "1a02bc106a8977866dbcae9c47440c8aa559ada0d049aaddfd2ca24996c6980f"
+        },
+        {
+          "file": "A15\\04_egg_whole.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            1152,
+            0,
+            1536,
+            384
+          ],
+          "source_bbox": [
+            99,
+            112,
+            288,
+            271
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            16,
+            19,
+            48,
+            45
+          ],
+          "source_soft_alpha_pixels": 26003,
+          "edge_contact": false,
+          "sha256": "b70b2d9840a32b5eef2334c2a6f1f67a8e7301f3b3e9bdfbfc2518ba2338f371"
+        },
+        {
+          "file": "A15\\05_egg_half.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            0,
+            384,
+            384,
+            768
+          ],
+          "source_bbox": [
+            93,
+            108,
+            298,
+            268
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            15,
+            18,
+            49,
+            45
+          ],
+          "source_soft_alpha_pixels": 27885,
+          "edge_contact": false,
+          "sha256": "95a57c2eb1260987915c54f0ff205b494adbcc3b1b23b36efd4d999acf6c89c6"
+        },
+        {
+          "file": "A15\\06_somen_bundle.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            384,
+            384,
+            768,
+            768
+          ],
+          "source_bbox": [
+            38,
+            145,
+            354,
+            226
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            5,
+            25,
+            58,
+            39
+          ],
+          "source_soft_alpha_pixels": 25470,
+          "edge_contact": false,
+          "sha256": "fa8aa4b9d443dec69752aacd2f8aff4f8beea648a236e15befaaa3ca60caec0b"
+        },
+        {
+          "file": "A15\\07_noodle_texture.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            768,
+            384,
+            1152,
+            768
+          ],
+          "source_bbox": [
+            60,
+            165,
+            329,
+            226
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            9,
+            27,
+            54,
+            37
+          ],
+          "source_soft_alpha_pixels": 9171,
+          "edge_contact": false,
+          "sha256": "1bd550072575a20f5105398fe3e8cb13eb0376f984a2cfa7eae33e4477dc61de"
+        },
+        {
+          "file": "A15\\08_sauce_texture.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            1152,
+            384,
+            1536,
+            768
+          ],
+          "source_bbox": [
+            67,
+            107,
+            317,
+            271
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            11,
+            18,
+            53,
+            45
+          ],
+          "source_soft_alpha_pixels": 28606,
+          "edge_contact": false,
+          "sha256": "6e048fa57b9bf3bae0057c74ed4112f358e04cdaf9b330e1345a54ba2d574868"
+        }
+      ]
+    }
+  }
+}

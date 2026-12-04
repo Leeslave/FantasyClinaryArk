@@ -1,0 +1,254 @@
+{
+  "manifest": {
+    "scope": {
+      "team_id": "team_fbYDgyjzUAx5z3R8eWxH2Zkv",
+      "project_id": "proj_QqUWjtuMKTFZLkKe9Je3xrdP"
+    },
+    "model_id": "model_openai-gpt-image-2-5-sunburst",
+    "reference_asset": "asset_RpR58sh7PE8pHH68ohujvuMh",
+    "reference_local": "ArtTest/A01-A05_2026-11-27/actual-project-reference.png",
+    "recipes": {
+      "A11": {
+        "name": "마파두부",
+        "cells": [
+          {
+            "name": "tofu_plain",
+            "description": "ONE ivory soft tofu cube with top/front/side faces, fine pores, no garnish"
+          },
+          {
+            "name": "tofu_soaked",
+            "description": "exact same tofu cube with thin orange red mapo sauce clinging to lower sides and a few flecks on top, ivory center visible"
+          },
+          {
+            "name": "tofu_broken",
+            "description": "same tofu cube chipped and broken at one upper corner with TWO small ivory crumbs at its foot, a little red sauce on bottom"
+          },
+          {
+            "name": "pork_raw",
+            "description": "ONE small loose irregular fragment of raw minced pork, pink meat and tiny cream fat flecks, NOT a sphere, meatball or cube"
+          },
+          {
+            "name": "pork_cooked",
+            "description": "exact same small irregular minced pork fragment, cooked grey brown meat with cream fat flecks, NOT a meatball"
+          },
+          {
+            "name": "garlic",
+            "description": "ONE peeled ivory garlic clove, curved teardrop with a flat root scar"
+          },
+          {
+            "name": "ginger",
+            "description": "a tiny group of THREE finely chopped pale yellow ginger bits, irregular small slivers, NOT powder"
+          },
+          {
+            "name": "bean_paste",
+            "description": "ONE coarse dark reddish brown fermented chili bean paste dollop with tiny bean fragments, NO bowl"
+          }
+        ],
+        "parameters": {
+          "prompt": "Production game sprite atlas for Harts Restaurant. Match the supplied actual project reference pixel art. Eight isolated ingredient/tool sprites in EXACT 4 columns x 2 rows, equally spaced 384x384 cells on a 1536x768 transparent canvas. Each object fully inside its cell, centered, max 280x260 pixels with wide EMPTY gutters. No scene, cast shadows, hands, knives, arrows, labels, text, numbers, watermark, UI or plates unless specified. Deliberate stepped pixel art, warm muted palette, 4-6 hard shade steps, dark #2a1719 one-logical-pixel outline, upper-left light, consistent slightly overhead 3/4 view. Coarse consistent logical pixel grid, will be nearest-neighbor reduced to 64px sprites. State families MUST share EXACT same camera, scale, center and silhouette for cooking transitions. No extra ingredients. Preparation/cooking components only, NOT finished dish art. Read left to right, top row then bottom row. Cell 1: ONE ivory soft tofu cube with top/front/side faces, fine pores, no garnish. Cell 2: exact same tofu cube with thin orange red mapo sauce clinging to lower sides and a few flecks on top, ivory center visible. Cell 3: same tofu cube chipped and broken at one upper corner with TWO small ivory crumbs at its foot, a little red sauce on bottom. Cell 4: ONE small loose irregular fragment of raw minced pork, pink meat and tiny cream fat flecks, NOT a sphere, meatball or cube. Cell 5: exact same small irregular minced pork fragment, cooked grey brown meat with cream fat flecks, NOT a meatball. Cell 6: ONE peeled ivory garlic clove, curved teardrop with a flat root scar. Cell 7: a tiny group of THREE finely chopped pale yellow ginger bits, irregular small slivers, NOT powder. Cell 8: ONE coarse dark reddish brown fermented chili bean paste dollop with tiny bean fragments, NO bowl.",
+          "referenceImages": [
+            "asset_RpR58sh7PE8pHH68ohujvuMh"
+          ],
+          "width": 1536,
+          "height": 768,
+          "quality": "high",
+          "background": "transparent",
+          "numOutputs": 1
+        }
+      },
+      "A12": {
+        "name": "미역국",
+        "cells": [
+          {
+            "name": "wakame_dry",
+            "description": "ONE small dry wakame seaweed fragment, dark almost black olive, tightly curled and wrinkled ribbon, no roots"
+          },
+          {
+            "name": "wakame_soaked",
+            "description": "same wakame fragment opened into ONE broad wet supple deep green frilled ribbon with wavy edges, NOT a lettuce leaf or branching land plant"
+          },
+          {
+            "name": "wakame_cooked",
+            "description": "same opened frilled ribbon, soft dark olive green cooked seaweed, wet folded edges, NOT lettuce"
+          },
+          {
+            "name": "wakame_squeezed",
+            "description": "small compact wet clump of squeezed wakame, folded dark olive ribbons with uneven edges, NO bowl"
+          },
+          {
+            "name": "beef_raw",
+            "description": "ONE irregular small bite size raw soup beef strip, red meat with ivory fat streak, NOT a cube or ball"
+          },
+          {
+            "name": "beef_cooked",
+            "description": "same irregular soup beef strip, grey brown meat and cream fat streak, cooked exterior"
+          },
+          {
+            "name": "sesame_oil",
+            "description": "plain unbranded narrow bottle of golden amber sesame oil with small dark cap, NO text/logo"
+          },
+          {
+            "name": "soy_bottle",
+            "description": "plain unbranded narrow dark soy sauce bottle with simple cap, NO text/logo"
+          }
+        ],
+        "parameters": {
+          "prompt": "Production game sprite atlas for Harts Restaurant. Match the supplied actual project reference pixel art. Eight isolated ingredient/tool sprites in EXACT 4 columns x 2 rows, equally spaced 384x384 cells on a 1536x768 transparent canvas. Each object fully inside its cell, centered, max 280x260 pixels with wide EMPTY gutters. No scene, cast shadows, hands, knives, arrows, labels, text, numbers, watermark, UI or plates unless specified. Deliberate stepped pixel art, warm muted palette, 4-6 hard shade steps, dark #2a1719 one-logical-pixel outline, upper-left light, consistent slightly overhead 3/4 view. Coarse consistent logical pixel grid, will be nearest-neighbor reduced to 64px sprites. State families MUST share EXACT same camera, scale, center and silhouette for cooking transitions. No extra ingredients. Preparation/cooking components only, NOT finished dish art. Read left to right, top row then bottom row. Cell 1: ONE small dry wakame seaweed fragment, dark almost black olive, tightly curled and wrinkled ribbon, no roots. Cell 2: same wakame fragment opened into ONE broad wet supple deep green frilled ribbon with wavy edges, NOT a lettuce leaf or branching land plant. Cell 3: same opened frilled ribbon, soft dark olive green cooked seaweed, wet folded edges, NOT lettuce. Cell 4: small compact wet clump of squeezed wakame, folded dark olive ribbons with uneven edges, NO bowl. Cell 5: ONE irregular small bite size raw soup beef strip, red meat with ivory fat streak, NOT a cube or ball. Cell 6: same irregular soup beef strip, grey brown meat and cream fat streak, cooked exterior. Cell 7: plain unbranded narrow bottle of golden amber sesame oil with small dark cap, NO text/logo. Cell 8: plain unbranded narrow dark soy sauce bottle with simple cap, NO text/logo.",
+          "referenceImages": [
+            "asset_RpR58sh7PE8pHH68ohujvuMh"
+          ],
+          "width": 1536,
+          "height": 768,
+          "quality": "high",
+          "background": "transparent",
+          "numOutputs": 1
+        }
+      },
+      "A13": {
+        "name": "보쌈",
+        "cells": [
+          {
+            "name": "pork_raw",
+            "description": "ONE long thick raw skin-on pork belly slab, TOP pale skin, front face horizontal ivory fat and pink meat layers, 3/4 view"
+          },
+          {
+            "name": "pork_cooked",
+            "description": "exact same slab, fully boiled pale beige skin, ivory fat and grey beige meat, no pink meat, NO dark soy glaze or sear marks"
+          },
+          {
+            "name": "slice_raw",
+            "description": "ONE thin flat slice of undercooked pork belly, cut face up, pale skin on upper edge, ivory fat and pink meat layers, irregular wavy bands"
+          },
+          {
+            "name": "slice_cooked",
+            "description": "same thin flat pork belly slice, fully boiled grey beige meat and ivory fat with pale tan skin, cut face up, moist, NO dark glaze/sear marks"
+          },
+          {
+            "name": "onion_raw",
+            "description": "ONE peeled onion half, cut face up, clear ivory concentric layers, no peel"
+          },
+          {
+            "name": "onion_cooked",
+            "description": "same onion half, soft translucent pale amber, concentric layers still visible"
+          },
+          {
+            "name": "garlic",
+            "description": "ONE peeled ivory garlic clove, smooth curved teardrop, flat root scar"
+          },
+          {
+            "name": "shrimp",
+            "description": "ONE tiny pale pink salted shrimp, curved body with visible fine segment marks, not a cooked orange prawn, no garnish"
+          }
+        ],
+        "parameters": {
+          "prompt": "Production game sprite atlas for Harts Restaurant. Match the supplied actual project reference pixel art. Eight isolated ingredient/tool sprites in EXACT 4 columns x 2 rows, equally spaced 384x384 cells on a 1536x768 transparent canvas. Each object fully inside its cell, centered, max 280x260 pixels with wide EMPTY gutters. No scene, cast shadows, hands, knives, arrows, labels, text, numbers, watermark, UI or plates unless specified. Deliberate stepped pixel art, warm muted palette, 4-6 hard shade steps, dark #2a1719 one-logical-pixel outline, upper-left light, consistent slightly overhead 3/4 view. Coarse consistent logical pixel grid, will be nearest-neighbor reduced to 64px sprites. State families MUST share EXACT same camera, scale, center and silhouette for cooking transitions. No extra ingredients. Preparation/cooking components only, NOT finished dish art. Read left to right, top row then bottom row. Cell 1: ONE long thick raw skin-on pork belly slab, TOP pale skin, front face horizontal ivory fat and pink meat layers, 3/4 view. Cell 2: exact same slab, fully boiled pale beige skin, ivory fat and grey beige meat, no pink meat, NO dark soy glaze or sear marks. Cell 3: ONE thin flat slice of undercooked pork belly, cut face up, pale skin on upper edge, ivory fat and pink meat layers, irregular wavy bands. Cell 4: same thin flat pork belly slice, fully boiled grey beige meat and ivory fat with pale tan skin, cut face up, moist, NO dark glaze/sear marks. Cell 5: ONE peeled onion half, cut face up, clear ivory concentric layers, no peel. Cell 6: same onion half, soft translucent pale amber, concentric layers still visible. Cell 7: ONE peeled ivory garlic clove, smooth curved teardrop, flat root scar. Cell 8: ONE tiny pale pink salted shrimp, curved body with visible fine segment marks, not a cooked orange prawn, no garnish.",
+          "referenceImages": [
+            "asset_RpR58sh7PE8pHH68ohujvuMh"
+          ],
+          "width": 1536,
+          "height": 768,
+          "quality": "high",
+          "background": "transparent",
+          "numOutputs": 1
+        }
+      },
+      "A14": {
+        "name": "볼로네제 파스타",
+        "cells": [
+          {
+            "name": "broccoli",
+            "description": "ONE blanched green broccoli floret, bumpy clustered crown, pale green short stalk, 3/4 view"
+          },
+          {
+            "name": "olive",
+            "description": "ONE sliced black olive ring, near black purple surface, central OPEN hole"
+          },
+          {
+            "name": "cheese_wedge",
+            "description": "ONE triangular wedge of hard pale yellow cheese, tan rind at the back edge, porous cut face, NO label"
+          },
+          {
+            "name": "cheese_flake",
+            "description": "ONE irregular tiny grated ivory hard cheese shaving, thin flat curl, NO pile"
+          },
+          {
+            "name": "cheese_melted",
+            "description": "same shaving softened into ONE small glossy pale golden irregular melted cheese patch, NO plate or other ingredients"
+          },
+          {
+            "name": "cheese_toasted",
+            "description": "same melted cheese patch, a few small amber toasted spots, NO plate or other ingredients"
+          },
+          {
+            "name": "sauce_texture",
+            "description": "isolated flat irregular patch of brick red tomato bolognese sauce with tiny distinct brown mince flecks, NOT a finished dish, no bowl or garnish"
+          },
+          {
+            "name": "pasta_texture",
+            "description": "ONE short curved strand of plain cooked spaghetti, warm pale ivory yellow, thin cylindrical smooth strand, NO sauce or garnish"
+          }
+        ],
+        "parameters": {
+          "prompt": "Production game sprite atlas for Harts Restaurant. Match the supplied actual project reference pixel art. Eight isolated ingredient/tool sprites in EXACT 4 columns x 2 rows, equally spaced 384x384 cells on a 1536x768 transparent canvas. Each object fully inside its cell, centered, max 280x260 pixels with wide EMPTY gutters. No scene, cast shadows, hands, knives, arrows, labels, text, numbers, watermark, UI or plates unless specified. Deliberate stepped pixel art, warm muted palette, 4-6 hard shade steps, dark #2a1719 one-logical-pixel outline, upper-left light, consistent slightly overhead 3/4 view. Coarse consistent logical pixel grid, will be nearest-neighbor reduced to 64px sprites. State families MUST share EXACT same camera, scale, center and silhouette for cooking transitions. No extra ingredients. Preparation/cooking components only, NOT finished dish art. Read left to right, top row then bottom row. Cell 1: ONE blanched green broccoli floret, bumpy clustered crown, pale green short stalk, 3/4 view. Cell 2: ONE sliced black olive ring, near black purple surface, central OPEN hole. Cell 3: ONE triangular wedge of hard pale yellow cheese, tan rind at the back edge, porous cut face, NO label. Cell 4: ONE irregular tiny grated ivory hard cheese shaving, thin flat curl, NO pile. Cell 5: same shaving softened into ONE small glossy pale golden irregular melted cheese patch, NO plate or other ingredients. Cell 6: same melted cheese patch, a few small amber toasted spots, NO plate or other ingredients. Cell 7: isolated flat irregular patch of brick red tomato bolognese sauce with tiny distinct brown mince flecks, NOT a finished dish, no bowl or garnish. Cell 8: ONE short curved strand of plain cooked spaghetti, warm pale ivory yellow, thin cylindrical smooth strand, NO sauce or garnish.",
+          "referenceImages": [
+            "asset_RpR58sh7PE8pHH68ohujvuMh"
+          ],
+          "width": 1536,
+          "height": 768,
+          "quality": "high",
+          "background": "transparent",
+          "numOutputs": 1
+        }
+      },
+      "A15": {
+        "name": "비빔국수",
+        "cells": [
+          {
+            "name": "cucumber_whole",
+            "description": "ONE long slender whole dark green cucumber lying horizontally, tiny bumps, no stem/flowers"
+          },
+          {
+            "name": "cucumber_half",
+            "description": "same cucumber cut LENGTHWISE into one long half, pale green flat interior with fine seed line and dark green skin, horizontal"
+          },
+          {
+            "name": "cucumber_strip",
+            "description": "ONE very thin long julienned cucumber strip, pale green flesh and narrow dark green skin edge, horizontal, NOT a round slice"
+          },
+          {
+            "name": "egg_whole",
+            "description": "ONE whole peeled fully boiled white egg, oval, no shell, no plate"
+          },
+          {
+            "name": "egg_half",
+            "description": "ONE fully boiled egg HALF cut side up, firm white and rich yellow yolk, oval 3/4 view, no plate"
+          },
+          {
+            "name": "somen_bundle",
+            "description": "ONE horizontal bundle of very thin straight dry ivory somen noodles with one plain pale blue paper band in the middle, NO text/logo"
+          },
+          {
+            "name": "noodle_texture",
+            "description": "ONE short curved wet cooked thin white somen strand, soft smooth, no sauce, bowl or other food"
+          },
+          {
+            "name": "sauce_texture",
+            "description": "isolated flat irregular patch of deep red glossy bibim chili sauce with fine red pepper flakes, no noodles, sesame seeds or garnish, no bowl"
+          }
+        ],
+        "parameters": {
+          "prompt": "Production game sprite atlas for Harts Restaurant. Match the supplied actual project reference pixel art. Eight isolated ingredient/tool sprites in EXACT 4 columns x 2 rows, equally spaced 384x384 cells on a 1536x768 transparent canvas. Each object fully inside its cell, centered, max 280x260 pixels with wide EMPTY gutters. No scene, cast shadows, hands, knives, arrows, labels, text, numbers, watermark, UI or plates unless specified. Deliberate stepped pixel art, warm muted palette, 4-6 hard shade steps, dark #2a1719 one-logical-pixel outline, upper-left light, consistent slightly overhead 3/4 view. Coarse consistent logical pixel grid, will be nearest-neighbor reduced to 64px sprites. State families MUST share EXACT same camera, scale, center and silhouette for cooking transitions. No extra ingredients. Preparation/cooking components only, NOT finished dish art. Read left to right, top row then bottom row. Cell 1: ONE long slender whole dark green cucumber lying horizontally, tiny bumps, no stem/flowers. Cell 2: same cucumber cut LENGTHWISE into one long half, pale green flat interior with fine seed line and dark green skin, horizontal. Cell 3: ONE very thin long julienned cucumber strip, pale green flesh and narrow dark green skin edge, horizontal, NOT a round slice. Cell 4: ONE whole peeled fully boiled white egg, oval, no shell, no plate. Cell 5: ONE fully boiled egg HALF cut side up, firm white and rich yellow yolk, oval 3/4 view, no plate. Cell 6: ONE horizontal bundle of very thin straight dry ivory somen noodles with one plain pale blue paper band in the middle, NO text/logo. Cell 7: ONE short curved wet cooked thin white somen strand, soft smooth, no sauce, bowl or other food. Cell 8: isolated flat irregular patch of deep red glossy bibim chili sauce with fine red pepper flakes, no noodles, sesame seeds or garnish, no bowl.",
+          "referenceImages": [
+            "asset_RpR58sh7PE8pHH68ohujvuMh"
+          ],
+          "width": 1536,
+          "height": 768,
+          "quality": "high",
+          "background": "transparent",
+          "numOutputs": 1
+        }
+      }
+    }
+  },
+  "reference_sha256": "fec2e64c49b33bda13662711aa9ef8bddc15f47027945b16121d485fe3108036"
+}

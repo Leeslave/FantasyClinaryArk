@@ -1,0 +1,64 @@
+Scenario stage audit issues 0
+onion/scallion without Up or idle: done True, ready True, score 100, completed phases 16, max animation-only delay 1.025s
+untouched tofu phase drain; empty dongpo pot after timeout 0
+A03 baseline step1 재료 손질 · 양파·애호박·대파·청양고추: 100, changedPixels 0
+A03 baseline step2 참기름에 고기 먼저 볶기: 100, changedPixels 0
+A03 baseline step3 양파 · 애호박 넣어 함께 볶기: 100, changedPixels 0
+A03 baseline step4 된장 · 고추장 넣고 약불에서 1분: 100, changedPixels 0
+A03 baseline step5 물 200ml 붓고 풀어 다진마늘: 100, changedPixels 0
+A03 baseline step6 두부 깍둑썰어 넣고 중약불 자작하게: 100, changedPixels 0
+A03 baseline step7 대파 · 청양고추 넣고 2분 더: 100, changedPixels 0
+A03 baseline step8 되직하게 졸이기: 100, changedPixels 0
+A03 normal step1 재료 손질 · 양파·애호박·대파·청양고추: 100, changedPixels 0
+A03 normal step2 참기름에 고기 먼저 볶기: 100, changedPixels 2108
+A03 normal step3 양파 · 애호박 넣어 함께 볶기: 100, changedPixels 2556
+A03 normal step4 된장 · 고추장 넣고 약불에서 1분: 100, changedPixels 2602
+A03 normal step5 물 200ml 붓고 풀어 다진마늘: 100, changedPixels 2538
+A03 normal step6 두부 깍둑썰어 넣고 중약불 자작하게: 100, changedPixels 1038
+A03 normal step7 대파 · 청양고추 넣고 2분 더: 100, changedPixels 2508
+A03 normal step8 되직하게 졸이기: 100, changedPixels 2493
+A03 cooking-no-input (prep automatic) step1 재료 손질 · 양파·애호박·대파·청양고추: 100, changedPixels 0
+A03 cooking-no-input (prep automatic) step2 참기름에 고기 먼저 볶기: 0, changedPixels 0
+A03 cooking-no-input (prep automatic) step3 양파 · 애호박 넣어 함께 볶기: 10, changedPixels 0
+A03 cooking-no-input (prep automatic) step4 된장 · 고추장 넣고 약불에서 1분: 0, changedPixels 0
+A03 cooking-no-input (prep automatic) step5 물 200ml 붓고 풀어 다진마늘: 0, changedPixels 0
+A03 cooking-no-input (prep automatic) step6 두부 깍둑썰어 넣고 중약불 자작하게: 0, changedPixels 0
+A03 cooking-no-input (prep automatic) step7 대파 · 청양고추 넣고 2분 더: 0, changedPixels 0
+A03 cooking-no-input (prep automatic) step8 되직하게 졸이기: 10, changedPixels 0
+SUMMARY A03: normal 100, no-input 15
+A07 baseline step1 재료 손질 · 대파: 100, changedPixels 0
+A07 baseline step2 통삼겹살 큼직하게 썰기: 100, changedPixels 0
+A07 baseline step3 끓는 물에 5분 데치기: 100, changedPixels 0
+A07 baseline step4 데친 고기 씻기: 100, changedPixels 0
+A07 baseline step5 껍질·겉면 굽고 기름 빼기: 100, changedPixels 0
+A07 baseline step6 냄비에 고기·대파·생강·팔각: 100, changedPixels 0
+A07 baseline step7 간장·노추·설탕·맛술·물: 100, changedPixels 0
+A07 baseline step8 약불로 1시간 졸이며 뒤집기: 100, changedPixels 0
+A07 baseline step9 뚜껑 열고 걸쭉하게 졸이기: 100, changedPixels 0
+A07 baseline step10 담고 삶은계란 곁들이기: 100, changedPixels 0
+A07 normal step1 재료 손질 · 대파: 100, changedPixels 0
+A07 normal step2 통삼겹살 큼직하게 썰기: 100, changedPixels 4046
+A07 normal step3 끓는 물에 5분 데치기: 100, changedPixels 726
+A07 normal step4 데친 고기 씻기: 100, changedPixels 3715
+A07 normal step5 껍질·겉면 굽고 기름 빼기: 100, changedPixels 1878
+pointer meat source (269.00, 101.00): 0 -> 1
+meat source and arrow clear of gauge True
+pointer meat source (269.00, 101.00): 1 -> 2
+pointer meat source (269.00, 101.00): 2 -> 3
+pointer meat source (269.00, 101.00): 3 -> 4
+A07 normal step6 냄비에 고기·대파·생강·팔각: 100, changedPixels 1924
+A07 normal step7 간장·노추·설탕·맛술·물: 100, changedPixels 1520
+A07 normal step8 약불로 1시간 졸이며 뒤집기: 100, changedPixels 1643
+A07 normal step9 뚜껑 열고 걸쭉하게 졸이기: 100, changedPixels 1669
+A07 normal step10 담고 삶은계란 곁들이기: 100, changedPixels 1079
+A07 cooking-no-input (prep automatic) step1 재료 손질 · 대파: 100, changedPixels 0
+A07 cooking-no-input (prep automatic) step2 통삼겹살 큼직하게 썰기: 0, changedPixels 0
+A07 cooking-no-input (prep automatic) step3 끓는 물에 5분 데치기: 0, changedPixels 0
+A07 cooking-no-input (prep automatic) step4 데친 고기 씻기: 30, changedPixels 0
+A07 cooking-no-input (prep automatic) step5 껍질·겉면 굽고 기름 빼기: 15, changedPixels 0
+A07 cooking-no-input (prep automatic) step6 냄비에 고기·대파·생강·팔각: 20, changedPixels 0
+A07 cooking-no-input (prep automatic) step7 간장·노추·설탕·맛술·물: 15, changedPixels 0
+A07 cooking-no-input (prep automatic) step8 약불로 1시간 졸이며 뒤집기: 10, changedPixels 0
+A07 cooking-no-input (prep automatic) step9 뚜껑 열고 걸쭉하게 졸이기: 42, changedPixels 0
+A07 cooking-no-input (prep automatic) step10 담고 삶은계란 곁들이기: 20, changedPixels 0
+SUMMARY A07: normal 100, no-input 25

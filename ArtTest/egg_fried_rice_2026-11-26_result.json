@@ -1,0 +1,73 @@
+{
+  "scope": {
+    "team_id": "team_fbYDgyjzUAx5z3R8eWxH2Zkv",
+    "project_id": "proj_QqUWjtuMKTFZLkKe9Je3xrdP"
+  },
+  "model_id": "model_openai-gpt-image-2-5-sunburst",
+  "estimated_cu": 13,
+  "actual_job_cu": 13,
+  "generation_requests": 1,
+  "job": {
+    "jobId": "job_HQoq4NtrANpMGXQ4d9wg27EZ",
+    "jobType": "custom",
+    "status": "success",
+    "progress": 1,
+    "createdAt": "2026-11-26T14:16:24.541Z",
+    "updatedAt": "2026-11-26T14:17:12.874Z",
+    "modelId": "model_openai-gpt-image-2-5-sunburst",
+    "assetIds": [
+      "asset_sMdqGhSCfSyRZoe8XWbq1XbV"
+    ],
+    "cuCost": 13
+  },
+  "asset": {
+    "id": "asset_sMdqGhSCfSyRZoe8XWbq1XbV",
+    "mimeType": "image/png",
+    "properties": {
+      "height": 1152,
+      "size": 1184811,
+      "width": 1152
+    },
+    "metadata": {
+      "type": "image-prompt-editing",
+      "background": "transparent",
+      "baseModelId": "custom",
+      "height": 1152,
+      "kind": "image",
+      "modelId": "model_openai-gpt-image-2-5-sunburst",
+      "modelType": "custom",
+      "numOutputs": 1,
+      "parentId": "asset_moMYcg3v2PT66CxJ4hcccnm5",
+      "parentJobId": "job_HQoq4NtrANpMGXQ4d9wg27EZ",
+      "prompt": "asset_1gHf9FvQRKyV8LL5hLjWR6ja",
+      "quality": "high",
+      "referenceImages": [
+        "asset_moMYcg3v2PT66CxJ4hcccnm5",
+        "asset_yefPSbqqWWwgJ1WSwP1V8B5U",
+        "asset_bUxqha7y27pY6UptYGhtvUVY"
+      ],
+      "rootParentId": "asset_moMYcg3v2PT66CxJ4hcccnm5",
+      "width": 1152,
+      "size": 1184811
+    },
+    "status": "success",
+    "privacy": "private"
+  },
+  "references": [
+    {
+      "name": "GoldenPotatoPancake",
+      "path": "Assets/Resources/Business/Menus/GoldenPotatoPancake.png",
+      "asset_id": "asset_moMYcg3v2PT66CxJ4hcccnm5"
+    },
+    {
+      "name": "GenrokuUdon",
+      "path": "Assets/Resources/Business/Menus/GenrokuUdon.png",
+      "asset_id": "asset_yefPSbqqWWwgJ1WSwP1V8B5U"
+    },
+    {
+      "name": "GenrokuBeefUdon",
+      "path": "Assets/Resources/Business/Menus/GenrokuBeefUdon.png",
+      "asset_id": "asset_bUxqha7y27pY6UptYGhtvUVY"
+    }
+  ]
+}

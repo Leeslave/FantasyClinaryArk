@@ -1,0 +1,279 @@
+{
+  "method": "Find clear row/column gutters near requested cell boundaries; crop actual object bounds; uniform nearest-neighbor fitting into64x64 with4px padding. Alpha threshold128 ->0/255; transparent RGB zero. No palette quantization, repainting, sharpening, interpolation or paid postprocessing.",
+  "recipes": {
+    "A03Fix": {
+      "raw_size": [
+        1536,
+        768
+      ],
+      "raw_sha256": "492478c603be06a515449a0e2fbd80018ff987d5ba75054f40301e86950090c7",
+      "source_alpha_values_count": 255,
+      "cells": [
+        {
+          "file": "A03Fix\\01_zucchini_whole.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            0,
+            0,
+            384,
+            384
+          ],
+          "source_bbox": [
+            35,
+            137,
+            350,
+            263
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            6,
+            21,
+            58,
+            42
+          ],
+          "source_soft_alpha_pixels": 35894,
+          "edge_contact": false,
+          "sha256": "8b137fadbe416ec1fdb182331149e551282651a6f13a32c1a0c695ff323bfc25"
+        },
+        {
+          "file": "A03Fix\\02_zucchini_section.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            384,
+            0,
+            768,
+            384
+          ],
+          "source_bbox": [
+            111,
+            151,
+            279,
+            268
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            18,
+            22,
+            46,
+            42
+          ],
+          "source_soft_alpha_pixels": 19186,
+          "edge_contact": false,
+          "sha256": "c746f9124199e3003b5e17a3b87d94ec2648d88f39cbccea2e43e0419b1e201f"
+        },
+        {
+          "file": "A03Fix\\03_zucchini_half_face.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            768,
+            0,
+            1152,
+            384
+          ],
+          "source_bbox": [
+            87,
+            168,
+            312,
+            260
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            13,
+            24,
+            51,
+            39
+          ],
+          "source_soft_alpha_pixels": 19855,
+          "edge_contact": false,
+          "sha256": "1e7c65ffa6b7f8bbf106e32470b19001b974d038016a1e04c283572adc3086a9"
+        },
+        {
+          "file": "A03Fix\\04_zucchini_half_down.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            1152,
+            0,
+            1536,
+            384
+          ],
+          "source_bbox": [
+            104,
+            165,
+            296,
+            255
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            16,
+            24,
+            48,
+            39
+          ],
+          "source_soft_alpha_pixels": 16447,
+          "edge_contact": false,
+          "sha256": "93affba4b229db699c222759b22688ec4a0d28c4e6a7f757cac3272d1dea642b"
+        },
+        {
+          "file": "A03Fix\\05_zucchini_plank.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            0,
+            384,
+            384,
+            768
+          ],
+          "source_bbox": [
+            62,
+            151,
+            319,
+            229
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            10,
+            25,
+            53,
+            38
+          ],
+          "source_soft_alpha_pixels": 19511,
+          "edge_contact": false,
+          "sha256": "6d270402075f66b6f82296813b98321ce4b16d37c0ddea46487e4591608b05fe"
+        },
+        {
+          "file": "A03Fix\\06_zucchini_stick.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            384,
+            384,
+            768,
+            768
+          ],
+          "source_bbox": [
+            80,
+            173,
+            326,
+            207
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            11,
+            29,
+            52,
+            35
+          ],
+          "source_soft_alpha_pixels": 8363,
+          "edge_contact": false,
+          "sha256": "9de1abba26a0d9baaeb339f34718877bc1dbf6a2c541409835abb2e571093122"
+        },
+        {
+          "file": "A03Fix\\07_zucchini_dice.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            768,
+            384,
+            1152,
+            768
+          ],
+          "source_bbox": [
+            159,
+            156,
+            226,
+            218
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            26,
+            27,
+            37,
+            37
+          ],
+          "source_soft_alpha_pixels": 4093,
+          "edge_contact": false,
+          "sha256": "e2cf32651d4f01a2d05486103276ef098fea97588bdfa1d8f1c392dbc417f301"
+        },
+        {
+          "file": "A03Fix\\08_pot_empty.png",
+          "size": [
+            64,
+            64
+          ],
+          "source_box": [
+            1152,
+            384,
+            1536,
+            768
+          ],
+          "source_bbox": [
+            35,
+            72,
+            348,
+            303
+          ],
+          "scale": 0.16666666666666666,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "bbox": [
+            6,
+            13,
+            58,
+            51
+          ],
+          "source_soft_alpha_pixels": 55794,
+          "edge_contact": false,
+          "sha256": "6b15f54b05e09e37d38aa10fff04a3ca7748fd2bf314bd095d4e47dfc0640ad7"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,226 @@
+[
+  {
+    "name": "OnionWhole",
+    "source_cell": 0,
+    "bounds": [
+      34,
+      92,
+      367,
+      327
+    ],
+    "size": [
+      54,
+      38
+    ]
+  },
+  {
+    "name": "OnionPeeled",
+    "source_cell": 1,
+    "bounds": [
+      37,
+      92,
+      361,
+      329
+    ],
+    "size": [
+      52,
+      38
+    ]
+  },
+  {
+    "name": "OnionHalf",
+    "source_cell": 2,
+    "bounds": [
+      38,
+      119,
+      352,
+      313
+    ],
+    "size": [
+      36,
+      22
+    ]
+  },
+  {
+    "name": "OnionFace",
+    "source_cell": 3,
+    "bounds": [
+      45,
+      91,
+      338,
+      334
+    ],
+    "size": [
+      26,
+      22
+    ]
+  },
+  {
+    "name": "OnionSlice",
+    "source_cell": 4,
+    "bounds": [
+      67,
+      65,
+      320,
+      295
+    ],
+    "size": [
+      10,
+      9
+    ]
+  },
+  {
+    "name": "OnionChunk",
+    "source_cell": 5,
+    "bounds": [
+      89,
+      91,
+      295,
+      290
+    ],
+    "size": [
+      6,
+      6
+    ]
+  },
+  {
+    "name": "OnionDicePile",
+    "source_cell": 6,
+    "bounds": [
+      60,
+      82,
+      335,
+      284
+    ],
+    "size": [
+      22,
+      16
+    ]
+  },
+  {
+    "name": "OnionQuarter",
+    "source_cell": 7,
+    "bounds": [
+      82,
+      68,
+      321,
+      295
+    ],
+    "size": [
+      23,
+      22
+    ]
+  },
+  {
+    "name": "ScallionWhole",
+    "source_cell": 0,
+    "bounds": [
+      17,
+      123,
+      369,
+      260
+    ],
+    "size": [
+      98,
+      38
+    ]
+  },
+  {
+    "name": "ScallionTrimmed",
+    "source_cell": 1,
+    "bounds": [
+      26,
+      123,
+      365,
+      260
+    ],
+    "size": [
+      84,
+      34
+    ]
+  },
+  {
+    "name": "ScallionWhiteTube",
+    "source_cell": 2,
+    "bounds": [
+      76,
+      154,
+      315,
+      256
+    ],
+    "size": [
+      13,
+      6
+    ]
+  },
+  {
+    "name": "ScallionGreenTube",
+    "source_cell": 3,
+    "bounds": [
+      74,
+      149,
+      312,
+      250
+    ],
+    "size": [
+      13,
+      6
+    ]
+  },
+  {
+    "name": "ScallionWhiteRing",
+    "source_cell": 4,
+    "bounds": [
+      105,
+      119,
+      279,
+      254
+    ],
+    "size": [
+      6,
+      5
+    ]
+  },
+  {
+    "name": "ScallionGreenRing",
+    "source_cell": 5,
+    "bounds": [
+      105,
+      120,
+      279,
+      249
+    ],
+    "size": [
+      7,
+      5
+    ]
+  },
+  {
+    "name": "ScallionWhiteBias",
+    "source_cell": 6,
+    "bounds": [
+      78,
+      102,
+      307,
+      265
+    ],
+    "size": [
+      10,
+      7
+    ]
+  },
+  {
+    "name": "ScallionGreenBias",
+    "source_cell": 7,
+    "bounds": [
+      89,
+      102,
+      306,
+      265
+    ],
+    "size": [
+      9,
+      7
+    ]
+  }
+]

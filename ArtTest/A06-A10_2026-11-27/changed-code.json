@@ -1,0 +1,12 @@
+[
+  "Assets/RecipeLab/Dishes/ScenarioCookingSprites.cs",
+  "Assets/RecipeLab/Dishes/ScenarioNextArt.cs",
+  "Assets/RecipeLab/Dishes/KimchiJeonArt.cs",
+  "Assets/RecipeLab/Dishes/DongpoPorkArt.cs",
+  "Assets/RecipeLab/Dishes/Sulbap.cs",
+  "Assets/RecipeLab/Dishes/DoenjangJjigae.cs",
+  "Assets/RecipeLab/Dishes/TteokgukArt.cs",
+  "Assets/RecipeLab/Editor/ScenarioNextStageAudit.cs",
+  "Assets/RecipeLab/Editor/ScenarioStageAudit.cs",
+  "Assets/RecipeLab/Editor/ScenarioStageImporter.cs"
+]

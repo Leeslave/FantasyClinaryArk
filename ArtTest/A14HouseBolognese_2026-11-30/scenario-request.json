@@ -1,0 +1,43 @@
+{
+  "model_id": "model_openai-gpt-image-2-5-sunburst",
+  "scope": {
+    "team_id": "team_fbYDgyjzUAx5z3R8eWxH2Zkv",
+    "project_id": "proj_QqUWjtuMKTFZLkKe9Je3xrdP"
+  },
+  "parameters": {
+    "referenceImages": [
+      "asset_RpR58sh7PE8pHH68ohujvuMh"
+    ],
+    "width": 1536,
+    "height": 768,
+    "quality": "high",
+    "background": "transparent",
+    "numOutputs": 1,
+    "prompt": "Create an ingredient sprite atlas for Harts Restaurant, matching the attached actual game pixel-art reference. Crisp square pixels, nearest-neighbor edges, warm limited 4-6-shade ramps, 1 pixel dark brown outline #2a1719 at a 64px sprite scale, light from upper left, 3/4 overhead view (vertical circles compressed to 2/3). NOT photorealistic, no gradients/blur, no text, letters, numbers, labels, logos, plates, backgrounds, steam, hands, UI or finished dishes. Exact canvas 1536x768, perfectly regular 4 columns x 2 rows of 384x384 cells. One isolated subject per cell centered and fully inside the cell with at least 80px clear padding. Fully transparent blank space and gutters, no grid lines. The 8 subjects in row-major order: (1) a loose mound of RAW MINCED BEEF, irregular short strands and crumbles, deep pink-red lean meat with small creamy white fat flecks, no vegetable; (2) the SAME amount of BROWNED MINCED BEEF broken into separate small crumbles, deep caramel browned faces and a tiny gloss of rendered fat, no pink, no vegetable; (3) ONE peeled garlic clove, ivory curved teardrop with a flat root end, no skin, no cut pieces; (4) a small pile of finely MINCED GARLIC, small irregular ivory chips, not cubes, not rice, no whole clove; (5) ONE CANNED PEELED WHOLE TOMATO, soft red oblong plum tomato, no peel, no green stem, with a thin wet red juice sheen, NOT a fresh round tomato; (6) the SAME peeled tomato CRUSHED into irregular soft pulpy red chunks in its juice, no other vegetables, no bowl; (7) a small clear plain glass measuring pitcher containing a portion of dark ruby RED WINE, simple spout and handle, no markings, no bottle cork, no text; (8) a small plain clear glass olive-oil bottle holding golden yellow oil, short pouring neck and plain dark green cap, NO label and NO branding. Each subject must be legible as its ingredient at native 64x64 pixels. Ingredient sprites only, do not show a full meal."
+  },
+  "quote": {
+    "dry_run": true,
+    "model_id": "model_openai-gpt-image-2-5-sunburst",
+    "job": {},
+    "creativeUnitsCost": 12,
+    "creativeUnitsDiscount": 0
+  },
+  "jobs": {
+    "status": "completed",
+    "jobs": [
+      {
+        "jobId": "job_fgJJgkwP15iUpGBWXtABdeE7",
+        "jobType": "custom",
+        "status": "success",
+        "progress": 1,
+        "createdAt": "2026-11-30T06:50:19.895Z",
+        "updatedAt": "2026-11-30T06:50:51.832Z",
+        "modelId": "model_openai-gpt-image-2-5-sunburst",
+        "assetIds": [
+          "asset_576JxpnvcGf1wpwKsftJofff"
+        ],
+        "cuCost": 12
+      }
+    ]
+  }
+}

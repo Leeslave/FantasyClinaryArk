@@ -1,0 +1,12 @@
+{
+  "estimated_cu": 13,
+  "estimated_discount": 0,
+  "generation_requests": 1,
+  "regeneration_allowed": false,
+  "submission": {
+    "model_id": "model_openai-gpt-image-2-5-sunburst",
+    "job_id": "job_HQoq4NtrANpMGXQ4d9wg27EZ",
+    "status": "in-progress",
+    "message": "Job started (status 'in-progress'); no outputs yet. When you need them, call jobs_wait with job_ids including 'job_HQoq4NtrANpMGXQ4d9wg27EZ' (one call waits on up to 32 jobs)."
+  }
+}

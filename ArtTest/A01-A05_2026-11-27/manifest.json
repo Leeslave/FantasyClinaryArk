@@ -1,0 +1,425 @@
+{
+  "scope": {
+    "team_id": "team_fbYDgyjzUAx5z3R8eWxH2Zkv",
+    "project_id": "proj_QqUWjtuMKTFZLkKe9Je3xrdP"
+  },
+  "model_id": "model_openai-gpt-image-2-5-sunburst",
+  "references": [
+    {
+      "path": "Logs/RecipeLab/RecipeLab_film_A01_1_end.png",
+      "sha256": "4fa83145035295b2f36d26a946b5069ba2fb4defae4158bd8376ca79fc3b24e4"
+    },
+    {
+      "path": "Logs/RecipeLab/RecipeLab_film_A03_7_end.png",
+      "sha256": "9d4f37cf853c65ff9027b298a2a37332c15c2070cfba02d4890287120d0b8f11"
+    },
+    {
+      "path": "Logs/RecipeLab/RecipeLab_film_A05_3_end.png",
+      "sha256": "dd92ce776a33d037e43f5a434668eb4df63c6b10184213c39e0018d2d22e3a40"
+    },
+    {
+      "path": "Assets/Resources/Business/Menus/GoldenPotatoPancake.png",
+      "sha256": "500cc038473e07cd5268cc04750076eafe7e076ee0539ca5e87ada393e54ae6e"
+    },
+    {
+      "path": "Assets/Resources/Business/Menus/GenrokuUdon.png",
+      "sha256": "2fa5a09b59e1bfbe06226fd03b694c8a7561d056da052ef44268dfabbb8dc066"
+    },
+    {
+      "path": "ArtTest/Vegetables/sprite-review.png",
+      "sha256": "94958730d3a84d3a2c90abe5bce969c78bf658c148e8a6b8d8f623953dc35753"
+    }
+  ],
+  "recipes": {
+    "A01": {
+      "name": "가지튀김",
+      "cells": [
+        {
+          "name": "eggplant_whole",
+          "description": "one whole slender East Asian purple eggplant lying horizontally, small green calyx LEFT"
+        },
+        {
+          "name": "eggplant_trimmed",
+          "description": "same washed eggplant, calyx removed with pale flat cut at LEFT, same proportions"
+        },
+        {
+          "name": "eggplant_cut",
+          "description": "same eggplant shortened by cutting, remaining cylinder LEFT and three separated THICK ROUND slices RIGHT, circular ivory seeded faces and thin purple skin"
+        },
+        {
+          "name": "eggplant_round",
+          "description": "one thick raw eggplant round, pale seeded face UP, visible purple cylindrical skin thickness"
+        },
+        {
+          "name": "eggplant_sweating",
+          "description": "same raw round with a few sugar/salt granules and small beads of expressed moisture on face, NOT wiped dry"
+        },
+        {
+          "name": "eggplant_starch",
+          "description": "same round with uneven clumpy WHITE POTATO STARCH coating, some purple skin and ivory face still visible, no egg batter"
+        },
+        {
+          "name": "starch_slurry",
+          "description": "small plain ceramic cup holding milky white water-potato-starch slurry"
+        },
+        {
+          "name": "pan_oil",
+          "description": "wide dark iron frying pan with brown wooden handle RIGHT, generous shallow amber oil, empty"
+        },
+        {
+          "name": "pan_raw",
+          "description": "same pan/oil holding FIVE starch-coated round eggplant pieces, pale coating"
+        },
+        {
+          "name": "pan_frying",
+          "description": "same pan and FIVE same rounds beginning to turn pale golden, restrained small oil bubbles"
+        },
+        {
+          "name": "pan_crisp",
+          "description": "same pan and FIVE same rounds golden with delicate irregular fried starch-lace flowers around them, not green leaves"
+        },
+        {
+          "name": "eggplant_fried",
+          "description": "one fully fried eggplant round with golden ragged crunchy lace skirt, some purple skin visible"
+        },
+        {
+          "name": "eggplant_under",
+          "description": "one same round undercooked, pale powdery coating with raw ivory center and purple rim"
+        },
+        {
+          "name": "eggplant_over",
+          "description": "one same round overfried, visibly too-dark brown lace edges, not a black silhouette"
+        },
+        {
+          "name": "draining_rack",
+          "description": "small stainless wire rack over plain shallow drip tray with THREE same golden fried rounds draining, no paper covering food"
+        },
+        {
+          "name": "served",
+          "description": "plain warm ceramic plate with FIVE golden fried eggplant rounds and delicate fried starch lace, NO sauce, herbs, sesame or salad"
+        }
+      ],
+      "parameters": {
+        "prompt": "Create ORIGINAL replacement cooking-stage sprites for Harts' Restaurant, a warm Korean fantasy pixel-art cooking game. The uploaded image is an ACTUAL CURRENT PROJECT STYLE REFERENCE, NOT the layout to reproduce: top row shows old cooking scenes (eggplant, thick soybean stew, egg rice), bottom row shows approved potato pancake, udon menu art and recent onion/scallion sprites. Match their warm natural colors, dark wine-brown outline #2a1719, stepped pixel clusters and upper-left lighting. Improve ingredient recognition and cooking texture without changing this art direction. This is practical small gameplay art for a 320x180 logical canvas, not a glossy menu poster. No photorealism, 3D, smooth painting, vector curves, blur, gradients or tiny decorative noise. Use a coarse virtual pixel grid: each 384px cell represents 64x64 logical pixels enlarged exactly6x, with clear 1-logical-pixel outlines and 4-6 hard shade bands. Elliptical surfaces have height about2/3 width, same overhead three-quarter camera in all cells. Foods need internal shading rather than black outlines around every grain.\n\nEXACT OUTPUT:1536x1536 RGBA PNG, FOUR columns by FOUR rows, SIXTEEN separate cells384x384. Numbering is row-major left-to-right then top-to-bottom; do NOT draw numbers. Each sprite must fit in its OWN cell with at least30px transparent padding, no sprite crossing a cell boundary. Center the sprite on the same invisible ground baseline. True transparent empty space, no checkerboard baked into RGB, no floor or cast shadow outside objects. No text, UI, labels, borders, frames, logos, hands, characters, steam clouds or motion arrows. Keep every cell as a separable isolated object/state. Containers and their contents in cooking-state cells form one separable sprite. The state changes must be unmistakable at64px, with stable vessel design and orientation across states. Do not add ingredients, garnishes or side dishes absent from the specification. Final cell is only the last cooking state/serving asset, not a decorative hero illustration.\n\nDish: A01 가지튀김. Exact cells:\n1. one whole slender East Asian purple eggplant lying horizontally, small green calyx LEFT.\n2. same washed eggplant, calyx removed with pale flat cut at LEFT, same proportions.\n3. same eggplant shortened by cutting, remaining cylinder LEFT and three separated THICK ROUND slices RIGHT, circular ivory seeded faces and thin purple skin.\n4. one thick raw eggplant round, pale seeded face UP, visible purple cylindrical skin thickness.\n5. same raw round with a few sugar/salt granules and small beads of expressed moisture on face, NOT wiped dry.\n6. same round with uneven clumpy WHITE POTATO STARCH coating, some purple skin and ivory face still visible, no egg batter.\n7. small plain ceramic cup holding milky white water-potato-starch slurry.\n8. wide dark iron frying pan with brown wooden handle RIGHT, generous shallow amber oil, empty.\n9. same pan/oil holding FIVE starch-coated round eggplant pieces, pale coating.\n10. same pan and FIVE same rounds beginning to turn pale golden, restrained small oil bubbles.\n11. same pan and FIVE same rounds golden with delicate irregular fried starch-lace flowers around them, not green leaves.\n12. one fully fried eggplant round with golden ragged crunchy lace skirt, some purple skin visible.\n13. one same round undercooked, pale powdery coating with raw ivory center and purple rim.\n14. one same round overfried, visibly too-dark brown lace edges, not a black silhouette.\n15. small stainless wire rack over plain shallow drip tray with THREE same golden fried rounds draining, no paper covering food.\n16. plain warm ceramic plate with FIVE golden fried eggplant rounds and delicate fried starch lace, NO sauce, herbs, sesame or salad.",
+        "referenceImages": [],
+        "width": 1536,
+        "height": 1536,
+        "quality": "high",
+        "background": "transparent",
+        "numOutputs": 1
+      }
+    },
+    "A02": {
+      "name": "감자전",
+      "cells": [
+        {
+          "name": "potato_whole",
+          "description": "one whole unpeeled brown potato, irregular oval with shallow eyes, not a sphere"
+        },
+        {
+          "name": "potato_peeled",
+          "description": "same whole potato fully peeled pale ivory with faceted peeled surface, same orientation"
+        },
+        {
+          "name": "peelings",
+          "description": "small loose curled brown potato peel strips, distinct skins not noodles"
+        },
+        {
+          "name": "grater",
+          "description": "traditional flat stainless handheld grater, brown handle and perforated sharp grating face, NO hand or potato"
+        },
+        {
+          "name": "grated_potato",
+          "description": "plain steel bowl holding wet freshly grated fine ivory potato pulp, fibrous texture, NOT diced potato"
+        },
+        {
+          "name": "strainer",
+          "description": "fine mesh sieve sitting on clear bowl, wet grated potato draining naturally into cloudy potato water below, no squeezing cloth"
+        },
+        {
+          "name": "sediment",
+          "description": "clear bowl viewed from side and above, cloudy pale potato water and DISTINCT dense white settled starch layer on bottom"
+        },
+        {
+          "name": "starch",
+          "description": "same clear bowl with water poured off, only moist WHITE potato starch sediment at bottom, not flour pile"
+        },
+        {
+          "name": "batter",
+          "description": "plain steel bowl with mixed drained grated potato and recovered starch, damp ivory fibrous cohesive batter"
+        },
+        {
+          "name": "pan_raw",
+          "description": "dark iron frying pan wooden handle RIGHT, thin irregular ivory potato batter disk spreading in oil"
+        },
+        {
+          "name": "pan_edges",
+          "description": "same pan same pancake, center still pale and wet, edge becoming set and light golden"
+        },
+        {
+          "name": "pan_golden",
+          "description": "same pan same thin pancake after flipping, warm golden mottled face and crisp ragged potato shreds on edges"
+        },
+        {
+          "name": "pancake_under",
+          "description": "one same pancake lifted with no pan, pale damp middle and lightly browned rim, visibly undercooked"
+        },
+        {
+          "name": "pancake_over",
+          "description": "one same pancake lifted with no pan, dark burnt edge patches, visibly overcooked"
+        },
+        {
+          "name": "spatula",
+          "description": "one broad thin stainless turner with brown wooden handle, separate from food, no hand"
+        },
+        {
+          "name": "served",
+          "description": "same golden thin irregular potato pancake on plain warm ceramic plate, browned shredded-potato texture matches approved reference, small separate cup of plain soy-vinegar dip inside same cell, no green/red toppings"
+        }
+      ],
+      "parameters": {
+        "prompt": "Create ORIGINAL replacement cooking-stage sprites for Harts' Restaurant, a warm Korean fantasy pixel-art cooking game. The uploaded image is an ACTUAL CURRENT PROJECT STYLE REFERENCE, NOT the layout to reproduce: top row shows old cooking scenes (eggplant, thick soybean stew, egg rice), bottom row shows approved potato pancake, udon menu art and recent onion/scallion sprites. Match their warm natural colors, dark wine-brown outline #2a1719, stepped pixel clusters and upper-left lighting. Improve ingredient recognition and cooking texture without changing this art direction. This is practical small gameplay art for a 320x180 logical canvas, not a glossy menu poster. No photorealism, 3D, smooth painting, vector curves, blur, gradients or tiny decorative noise. Use a coarse virtual pixel grid: each 384px cell represents 64x64 logical pixels enlarged exactly6x, with clear 1-logical-pixel outlines and 4-6 hard shade bands. Elliptical surfaces have height about2/3 width, same overhead three-quarter camera in all cells. Foods need internal shading rather than black outlines around every grain.\n\nEXACT OUTPUT:1536x1536 RGBA PNG, FOUR columns by FOUR rows, SIXTEEN separate cells384x384. Numbering is row-major left-to-right then top-to-bottom; do NOT draw numbers. Each sprite must fit in its OWN cell with at least30px transparent padding, no sprite crossing a cell boundary. Center the sprite on the same invisible ground baseline. True transparent empty space, no checkerboard baked into RGB, no floor or cast shadow outside objects. No text, UI, labels, borders, frames, logos, hands, characters, steam clouds or motion arrows. Keep every cell as a separable isolated object/state. Containers and their contents in cooking-state cells form one separable sprite. The state changes must be unmistakable at64px, with stable vessel design and orientation across states. Do not add ingredients, garnishes or side dishes absent from the specification. Final cell is only the last cooking state/serving asset, not a decorative hero illustration.\n\nDish: A02 감자전. Exact cells:\n1. one whole unpeeled brown potato, irregular oval with shallow eyes, not a sphere.\n2. same whole potato fully peeled pale ivory with faceted peeled surface, same orientation.\n3. small loose curled brown potato peel strips, distinct skins not noodles.\n4. traditional flat stainless handheld grater, brown handle and perforated sharp grating face, NO hand or potato.\n5. plain steel bowl holding wet freshly grated fine ivory potato pulp, fibrous texture, NOT diced potato.\n6. fine mesh sieve sitting on clear bowl, wet grated potato draining naturally into cloudy potato water below, no squeezing cloth.\n7. clear bowl viewed from side and above, cloudy pale potato water and DISTINCT dense white settled starch layer on bottom.\n8. same clear bowl with water poured off, only moist WHITE potato starch sediment at bottom, not flour pile.\n9. plain steel bowl with mixed drained grated potato and recovered starch, damp ivory fibrous cohesive batter.\n10. dark iron frying pan wooden handle RIGHT, thin irregular ivory potato batter disk spreading in oil.\n11. same pan same pancake, center still pale and wet, edge becoming set and light golden.\n12. same pan same thin pancake after flipping, warm golden mottled face and crisp ragged potato shreds on edges.\n13. one same pancake lifted with no pan, pale damp middle and lightly browned rim, visibly undercooked.\n14. one same pancake lifted with no pan, dark burnt edge patches, visibly overcooked.\n15. one broad thin stainless turner with brown wooden handle, separate from food, no hand.\n16. same golden thin irregular potato pancake on plain warm ceramic plate, browned shredded-potato texture matches approved reference, small separate cup of plain soy-vinegar dip inside same cell, no green/red toppings.",
+        "referenceImages": [],
+        "width": 1536,
+        "height": 1536,
+        "quality": "high",
+        "background": "transparent",
+        "numOutputs": 1
+      }
+    },
+    "A03": {
+      "name": "강된장",
+      "cells": [
+        {
+          "name": "zucchini_whole",
+          "description": "one whole Korean light-green Aehobak summer squash, elongated smooth pale-green skin, no dark zucchini stripes"
+        },
+        {
+          "name": "zucchini_cut",
+          "description": "same light-green aehobak section with a quartered lengthwise cross-section and a small loose pile of small flat-sided chunks, pale seeded flesh and thin green skin, NOT perfect dice"
+        },
+        {
+          "name": "chili_whole",
+          "description": "one long slender fresh GREEN Cheongyang chili, small stalk LEFT and pointed tip RIGHT"
+        },
+        {
+          "name": "chili_rings",
+          "description": "three small sliced green chili rings, hollow interiors and a few pale seeds, no red chili"
+        },
+        {
+          "name": "onion_diced",
+          "description": "small loose pile finely chopped ivory onion flakes with layered edges, no perfect cubes"
+        },
+        {
+          "name": "scallion_rings",
+          "description": "small loose pile thin white and green hollow daepa rings, no peas"
+        },
+        {
+          "name": "tofu",
+          "description": "one half block of moist ivory tofu, porous cut faces, plus several irregular crumbled tofu pieces beside it"
+        },
+        {
+          "name": "pork_raw",
+          "description": "small plain preparation dish holding raw finely MINCED PORK, pink irregular minced strands with small fat flecks, no beef slices"
+        },
+        {
+          "name": "pastes",
+          "description": "two SEPARATE short wooden spoons side by side, larger coarse tan-brown doenjang paste mound and smaller muted dark red gochujang mound, not sauces in bottles"
+        },
+        {
+          "name": "pot_pork",
+          "description": "dark brown Korean ttukbaegi pot with thick rim, shallow sesame oil and minced pork partially browning, small pink patches still visible"
+        },
+        {
+          "name": "pot_vegetables",
+          "description": "SAME pot and pork now mostly opaque, chopped ivory onion and pale-green aehobak added, no liquid soup"
+        },
+        {
+          "name": "pot_pastes",
+          "description": "SAME pot pork/onion/aehobak evenly coated with thick brown doenjang and a little red gochujang, dry frying, no broth"
+        },
+        {
+          "name": "pot_water",
+          "description": "SAME pot with short shallow brown broth added, visible pork/onion/aehobak pieces and small minced garlic bits"
+        },
+        {
+          "name": "pot_tofu",
+          "description": "SAME pot with irregular crumbled ivory tofu folded into brown mixture, simmering, still moist and fairly loose"
+        },
+        {
+          "name": "pot_finished",
+          "description": "SAME pot with THICK REDUCED soybean stew, pork and tofu distinct, green scallion/chili rings on top mixed naturally, shallow moisture between chunky ingredients, NOT watery doenjang soup"
+        },
+        {
+          "name": "spoon",
+          "description": "one plain wooden stirring spoon holding a small scoop of same thick brown tofu-vegetable-minced-pork stew, ingredients remain readable"
+        }
+      ],
+      "parameters": {
+        "prompt": "Create ORIGINAL replacement cooking-stage sprites for Harts' Restaurant, a warm Korean fantasy pixel-art cooking game. The uploaded image is an ACTUAL CURRENT PROJECT STYLE REFERENCE, NOT the layout to reproduce: top row shows old cooking scenes (eggplant, thick soybean stew, egg rice), bottom row shows approved potato pancake, udon menu art and recent onion/scallion sprites. Match their warm natural colors, dark wine-brown outline #2a1719, stepped pixel clusters and upper-left lighting. Improve ingredient recognition and cooking texture without changing this art direction. This is practical small gameplay art for a 320x180 logical canvas, not a glossy menu poster. No photorealism, 3D, smooth painting, vector curves, blur, gradients or tiny decorative noise. Use a coarse virtual pixel grid: each 384px cell represents 64x64 logical pixels enlarged exactly6x, with clear 1-logical-pixel outlines and 4-6 hard shade bands. Elliptical surfaces have height about2/3 width, same overhead three-quarter camera in all cells. Foods need internal shading rather than black outlines around every grain.\n\nEXACT OUTPUT:1536x1536 RGBA PNG, FOUR columns by FOUR rows, SIXTEEN separate cells384x384. Numbering is row-major left-to-right then top-to-bottom; do NOT draw numbers. Each sprite must fit in its OWN cell with at least30px transparent padding, no sprite crossing a cell boundary. Center the sprite on the same invisible ground baseline. True transparent empty space, no checkerboard baked into RGB, no floor or cast shadow outside objects. No text, UI, labels, borders, frames, logos, hands, characters, steam clouds or motion arrows. Keep every cell as a separable isolated object/state. Containers and their contents in cooking-state cells form one separable sprite. The state changes must be unmistakable at64px, with stable vessel design and orientation across states. Do not add ingredients, garnishes or side dishes absent from the specification. Final cell is only the last cooking state/serving asset, not a decorative hero illustration.\n\nDish: A03 강된장. Exact cells:\n1. one whole Korean light-green Aehobak summer squash, elongated smooth pale-green skin, no dark zucchini stripes.\n2. same light-green aehobak section with a quartered lengthwise cross-section and a small loose pile of small flat-sided chunks, pale seeded flesh and thin green skin, NOT perfect dice.\n3. one long slender fresh GREEN Cheongyang chili, small stalk LEFT and pointed tip RIGHT.\n4. three small sliced green chili rings, hollow interiors and a few pale seeds, no red chili.\n5. small loose pile finely chopped ivory onion flakes with layered edges, no perfect cubes.\n6. small loose pile thin white and green hollow daepa rings, no peas.\n7. one half block of moist ivory tofu, porous cut faces, plus several irregular crumbled tofu pieces beside it.\n8. small plain preparation dish holding raw finely MINCED PORK, pink irregular minced strands with small fat flecks, no beef slices.\n9. two SEPARATE short wooden spoons side by side, larger coarse tan-brown doenjang paste mound and smaller muted dark red gochujang mound, not sauces in bottles.\n10. dark brown Korean ttukbaegi pot with thick rim, shallow sesame oil and minced pork partially browning, small pink patches still visible.\n11. SAME pot and pork now mostly opaque, chopped ivory onion and pale-green aehobak added, no liquid soup.\n12. SAME pot pork/onion/aehobak evenly coated with thick brown doenjang and a little red gochujang, dry frying, no broth.\n13. SAME pot with short shallow brown broth added, visible pork/onion/aehobak pieces and small minced garlic bits.\n14. SAME pot with irregular crumbled ivory tofu folded into brown mixture, simmering, still moist and fairly loose.\n15. SAME pot with THICK REDUCED soybean stew, pork and tofu distinct, green scallion/chili rings on top mixed naturally, shallow moisture between chunky ingredients, NOT watery doenjang soup.\n16. one plain wooden stirring spoon holding a small scoop of same thick brown tofu-vegetable-minced-pork stew, ingredients remain readable.",
+        "referenceImages": [],
+        "width": 1536,
+        "height": 1536,
+        "quality": "high",
+        "background": "transparent",
+        "numOutputs": 1
+      }
+    },
+    "A04": {
+      "name": "우동",
+      "cells": [
+        {
+          "name": "scallion_whole",
+          "description": "one whole Korean daepa green onion, leaves LEFT white base and small roots RIGHT, no bulb"
+        },
+        {
+          "name": "scallion_trimmed",
+          "description": "same washed daepa with roots removed, consistent size and colors"
+        },
+        {
+          "name": "scallion_sections",
+          "description": "three thick3-4cm daepa cylinders, pale white and green tubular cross sections, NOT thin rings"
+        },
+        {
+          "name": "scallion_roasted",
+          "description": "same three thick daepa pieces with dark brown char patches and tender pale-green centers, no oil coating"
+        },
+        {
+          "name": "udon_block",
+          "description": "one unwrapped compact coiled block of thick ivory precooked udon noodles, clearly continuous fat noodle strands"
+        },
+        {
+          "name": "udon_loose",
+          "description": "same udon loosened into a small cluster of soft thick ivory curved noodle strands, no thin ramen noodles"
+        },
+        {
+          "name": "water_jug",
+          "description": "plain clear measuring jug holding clean water, small unlettered tick marks only, NO words or numbers"
+        },
+        {
+          "name": "tsuyu",
+          "description": "small plain transparent pouring cup with dark amber tsuyu concentrate, NO branding"
+        },
+        {
+          "name": "pepper",
+          "description": "small plain wooden pepper mill and a few black pepper granules below, no label"
+        },
+        {
+          "name": "pan_dry",
+          "description": "wide deep dark iron frying pan with wooden handle RIGHT, dry surface with same three thick uncharred daepa pieces, no oil"
+        },
+        {
+          "name": "pan_roast",
+          "description": "SAME pan same three daepa pieces now with charred brown patches, dry surface"
+        },
+        {
+          "name": "pan_water",
+          "description": "SAME pan and charred daepa, clear water added, no noodles yet"
+        },
+        {
+          "name": "pan_broth",
+          "description": "SAME pan and charred daepa in transparent amber tsuyu broth with noticeable small black pepper flecks, no noodles yet"
+        },
+        {
+          "name": "pan_noodles",
+          "description": "SAME pan same amber pepper broth and charred daepa, thick udon block loosening into long visible strands"
+        },
+        {
+          "name": "chopsticks",
+          "description": "one matching pair of plain dark wooden chopsticks side by side, no hand"
+        },
+        {
+          "name": "served",
+          "description": "simple muted blue ceramic udon bowl inspired by reference, thick ivory udon strands in amber pepper broth with THREE thick charred daepa pieces, NO thin green garnish, no meat, fishcake, tempura, nori or egg"
+        }
+      ],
+      "parameters": {
+        "prompt": "Create ORIGINAL replacement cooking-stage sprites for Harts' Restaurant, a warm Korean fantasy pixel-art cooking game. The uploaded image is an ACTUAL CURRENT PROJECT STYLE REFERENCE, NOT the layout to reproduce: top row shows old cooking scenes (eggplant, thick soybean stew, egg rice), bottom row shows approved potato pancake, udon menu art and recent onion/scallion sprites. Match their warm natural colors, dark wine-brown outline #2a1719, stepped pixel clusters and upper-left lighting. Improve ingredient recognition and cooking texture without changing this art direction. This is practical small gameplay art for a 320x180 logical canvas, not a glossy menu poster. No photorealism, 3D, smooth painting, vector curves, blur, gradients or tiny decorative noise. Use a coarse virtual pixel grid: each 384px cell represents 64x64 logical pixels enlarged exactly6x, with clear 1-logical-pixel outlines and 4-6 hard shade bands. Elliptical surfaces have height about2/3 width, same overhead three-quarter camera in all cells. Foods need internal shading rather than black outlines around every grain.\n\nEXACT OUTPUT:1536x1536 RGBA PNG, FOUR columns by FOUR rows, SIXTEEN separate cells384x384. Numbering is row-major left-to-right then top-to-bottom; do NOT draw numbers. Each sprite must fit in its OWN cell with at least30px transparent padding, no sprite crossing a cell boundary. Center the sprite on the same invisible ground baseline. True transparent empty space, no checkerboard baked into RGB, no floor or cast shadow outside objects. No text, UI, labels, borders, frames, logos, hands, characters, steam clouds or motion arrows. Keep every cell as a separable isolated object/state. Containers and their contents in cooking-state cells form one separable sprite. The state changes must be unmistakable at64px, with stable vessel design and orientation across states. Do not add ingredients, garnishes or side dishes absent from the specification. Final cell is only the last cooking state/serving asset, not a decorative hero illustration.\n\nDish: A04 우동. Exact cells:\n1. one whole Korean daepa green onion, leaves LEFT white base and small roots RIGHT, no bulb.\n2. same washed daepa with roots removed, consistent size and colors.\n3. three thick3-4cm daepa cylinders, pale white and green tubular cross sections, NOT thin rings.\n4. same three thick daepa pieces with dark brown char patches and tender pale-green centers, no oil coating.\n5. one unwrapped compact coiled block of thick ivory precooked udon noodles, clearly continuous fat noodle strands.\n6. same udon loosened into a small cluster of soft thick ivory curved noodle strands, no thin ramen noodles.\n7. plain clear measuring jug holding clean water, small unlettered tick marks only, NO words or numbers.\n8. small plain transparent pouring cup with dark amber tsuyu concentrate, NO branding.\n9. small plain wooden pepper mill and a few black pepper granules below, no label.\n10. wide deep dark iron frying pan with wooden handle RIGHT, dry surface with same three thick uncharred daepa pieces, no oil.\n11. SAME pan same three daepa pieces now with charred brown patches, dry surface.\n12. SAME pan and charred daepa, clear water added, no noodles yet.\n13. SAME pan and charred daepa in transparent amber tsuyu broth with noticeable small black pepper flecks, no noodles yet.\n14. SAME pan same amber pepper broth and charred daepa, thick udon block loosening into long visible strands.\n15. one matching pair of plain dark wooden chopsticks side by side, no hand.\n16. simple muted blue ceramic udon bowl inspired by reference, thick ivory udon strands in amber pepper broth with THREE thick charred daepa pieces, NO thin green garnish, no meat, fishcake, tempura, nori or egg.",
+        "referenceImages": [],
+        "width": 1536,
+        "height": 1536,
+        "quality": "high",
+        "background": "transparent",
+        "numOutputs": 1
+      }
+    },
+    "A05": {
+      "name": "계란볶음밥",
+      "cells": [
+        {
+          "name": "scallion_whole",
+          "description": "one whole Korean daepa green onion leaves LEFT and white root base RIGHT, no bulb"
+        },
+        {
+          "name": "scallion_trimmed",
+          "description": "same washed daepa roots removed, same proportions"
+        },
+        {
+          "name": "scallion_cut",
+          "description": "remaining horizontal daepa stalk LEFT, several thin white and green hollow rings RIGHT, NO squash or peas"
+        },
+        {
+          "name": "eggs_whole",
+          "description": "THREE uncracked plain pale brown chicken eggs, no bowl"
+        },
+        {
+          "name": "eggs_cracked",
+          "description": "shallow plain preparation bowl containing THREE intact orange-yellow yolks in transparent pale egg whites, no whisk"
+        },
+        {
+          "name": "rice",
+          "description": "plain small ceramic bowl holding cooked white rice with individual elongated rice grains, no flat white disk"
+        },
+        {
+          "name": "soy",
+          "description": "one small plain wooden tablespoon holding dark amber soy sauce, no bottle label"
+        },
+        {
+          "name": "oil",
+          "description": "one small plain clear oil pouring bottle with pale gold oil, no label or words"
+        },
+        {
+          "name": "wok_oil",
+          "description": "wide dark iron wok with brown wooden handle RIGHT, thin glistening oil pooled at base, no food yet"
+        },
+        {
+          "name": "wok_scallion",
+          "description": "SAME wok with sliced white and green daepa lightly sizzling in oil, rings pale green, not brown or burnt"
+        },
+        {
+          "name": "wok_eggs",
+          "description": "SAME wok and daepa with THREE eggs just added, yellow yolks partially broken and whites changing from translucent to opaque"
+        },
+        {
+          "name": "wok_scramble",
+          "description": "SAME wok containing soft yellow scrambled egg curds and scallion rings, no rice yet"
+        },
+        {
+          "name": "wok_rice",
+          "description": "SAME wok with cooked rice added and partially mixed with yellow egg curds/scallions, white rice clumps still visible"
+        },
+        {
+          "name": "wok_soy",
+          "description": "SAME wok egg rice pushed into ring around visible bare center, small glossy AMBER-BROWN soy puddle sizzling in center, no black burnt sauce"
+        },
+        {
+          "name": "wok_finished",
+          "description": "SAME wok finished lightly golden egg fried rice with distinct elongated rice grains, irregular yellow egg curds and sparse white/green scallion rings, evenly mixed and loosened, no other vegetables or meat"
+        },
+        {
+          "name": "served",
+          "description": "plain muted warm ceramic shallow bowl with same loose golden egg fried rice, yellow egg curds and sparse scallion rings, NOT smooth molded dome, NO carrot, peas, ham, sesame, red garnish or fried egg"
+        }
+      ],
+      "parameters": {
+        "prompt": "Create ORIGINAL replacement cooking-stage sprites for Harts' Restaurant, a warm Korean fantasy pixel-art cooking game. The uploaded image is an ACTUAL CURRENT PROJECT STYLE REFERENCE, NOT the layout to reproduce: top row shows old cooking scenes (eggplant, thick soybean stew, egg rice), bottom row shows approved potato pancake, udon menu art and recent onion/scallion sprites. Match their warm natural colors, dark wine-brown outline #2a1719, stepped pixel clusters and upper-left lighting. Improve ingredient recognition and cooking texture without changing this art direction. This is practical small gameplay art for a 320x180 logical canvas, not a glossy menu poster. No photorealism, 3D, smooth painting, vector curves, blur, gradients or tiny decorative noise. Use a coarse virtual pixel grid: each 384px cell represents 64x64 logical pixels enlarged exactly6x, with clear 1-logical-pixel outlines and 4-6 hard shade bands. Elliptical surfaces have height about2/3 width, same overhead three-quarter camera in all cells. Foods need internal shading rather than black outlines around every grain.\n\nEXACT OUTPUT:1536x1536 RGBA PNG, FOUR columns by FOUR rows, SIXTEEN separate cells384x384. Numbering is row-major left-to-right then top-to-bottom; do NOT draw numbers. Each sprite must fit in its OWN cell with at least30px transparent padding, no sprite crossing a cell boundary. Center the sprite on the same invisible ground baseline. True transparent empty space, no checkerboard baked into RGB, no floor or cast shadow outside objects. No text, UI, labels, borders, frames, logos, hands, characters, steam clouds or motion arrows. Keep every cell as a separable isolated object/state. Containers and their contents in cooking-state cells form one separable sprite. The state changes must be unmistakable at64px, with stable vessel design and orientation across states. Do not add ingredients, garnishes or side dishes absent from the specification. Final cell is only the last cooking state/serving asset, not a decorative hero illustration.\n\nDish: A05 계란볶음밥. Exact cells:\n1. one whole Korean daepa green onion leaves LEFT and white root base RIGHT, no bulb.\n2. same washed daepa roots removed, same proportions.\n3. remaining horizontal daepa stalk LEFT, several thin white and green hollow rings RIGHT, NO squash or peas.\n4. THREE uncracked plain pale brown chicken eggs, no bowl.\n5. shallow plain preparation bowl containing THREE intact orange-yellow yolks in transparent pale egg whites, no whisk.\n6. plain small ceramic bowl holding cooked white rice with individual elongated rice grains, no flat white disk.\n7. one small plain wooden tablespoon holding dark amber soy sauce, no bottle label.\n8. one small plain clear oil pouring bottle with pale gold oil, no label or words.\n9. wide dark iron wok with brown wooden handle RIGHT, thin glistening oil pooled at base, no food yet.\n10. SAME wok with sliced white and green daepa lightly sizzling in oil, rings pale green, not brown or burnt.\n11. SAME wok and daepa with THREE eggs just added, yellow yolks partially broken and whites changing from translucent to opaque.\n12. SAME wok containing soft yellow scrambled egg curds and scallion rings, no rice yet.\n13. SAME wok with cooked rice added and partially mixed with yellow egg curds/scallions, white rice clumps still visible.\n14. SAME wok egg rice pushed into ring around visible bare center, small glossy AMBER-BROWN soy puddle sizzling in center, no black burnt sauce.\n15. SAME wok finished lightly golden egg fried rice with distinct elongated rice grains, irregular yellow egg curds and sparse white/green scallion rings, evenly mixed and loosened, no other vegetables or meat.\n16. plain muted warm ceramic shallow bowl with same loose golden egg fried rice, yellow egg curds and sparse scallion rings, NOT smooth molded dome, NO carrot, peas, ham, sesame, red garnish or fried egg.",
+        "referenceImages": [],
+        "width": 1536,
+        "height": 1536,
+        "quality": "high",
+        "background": "transparent",
+        "numOutputs": 1
+      }
+    }
+  }
+}

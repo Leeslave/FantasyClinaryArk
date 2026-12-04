@@ -1,0 +1,257 @@
+{
+  "png_count": 17,
+  "sprites": [
+    {
+      "path": "Assets\\RecipeLab\\Resources\\Vegetables\\OnionChunk.png",
+      "size": [
+        6,
+        6
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "import_valid": true,
+      "sha256": "6b284b8fefee0028f80bb570892175ee6794d0d77e768318f7b30fc57f776cbb"
+    },
+    {
+      "path": "Assets\\RecipeLab\\Resources\\Vegetables\\OnionDice.png",
+      "size": [
+        5,
+        4
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "import_valid": true,
+      "sha256": "91eb2fb85e435e00e5c269c99062071630148a8ae0aa1d23a97f386c6267563a"
+    },
+    {
+      "path": "Assets\\RecipeLab\\Resources\\Vegetables\\OnionDicePile.png",
+      "size": [
+        22,
+        16
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "import_valid": true,
+      "sha256": "b898d321bde67cc422952151020736d51b5c7b2e4b6ec634dc2db7962effc193"
+    },
+    {
+      "path": "Assets\\RecipeLab\\Resources\\Vegetables\\OnionFace.png",
+      "size": [
+        26,
+        22
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "import_valid": true,
+      "sha256": "afbef6f7cf5d3f0ac29a5e1d19aef0c6f76c294dbd592d35ae40e658fd3cdb53"
+    },
+    {
+      "path": "Assets\\RecipeLab\\Resources\\Vegetables\\OnionHalf.png",
+      "size": [
+        36,
+        22
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "import_valid": true,
+      "sha256": "fe3d639ca18b542c8d092ca171946f67a0cb160d4821eab5b9a203e7f3f53088"
+    },
+    {
+      "path": "Assets\\RecipeLab\\Resources\\Vegetables\\OnionPeeled.png",
+      "size": [
+        52,
+        38
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "import_valid": true,
+      "sha256": "9cb2811c692a8344e1b9a67af2dd0b7c23e2e18a21ed29dbad05cb2026af5ef8"
+    },
+    {
+      "path": "Assets\\RecipeLab\\Resources\\Vegetables\\OnionQuarter.png",
+      "size": [
+        23,
+        22
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "import_valid": true,
+      "sha256": "a1799821bf668e7b76423543e98dc65d566b50c97537436fd514798b65b1b1c3"
+    },
+    {
+      "path": "Assets\\RecipeLab\\Resources\\Vegetables\\OnionSlice.png",
+      "size": [
+        10,
+        9
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "import_valid": true,
+      "sha256": "7956bfeb12b8184742fea5571998e7d83f2a4af781e42f33926359d44d6b1933"
+    },
+    {
+      "path": "Assets\\RecipeLab\\Resources\\Vegetables\\OnionWhole.png",
+      "size": [
+        54,
+        38
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "import_valid": true,
+      "sha256": "e36c8ac38109f12fbc49f702257e7dea2df51513ffa0e3dce7820650ef5318e5"
+    },
+    {
+      "path": "Assets\\RecipeLab\\Resources\\Vegetables\\ScallionGreenBias.png",
+      "size": [
+        9,
+        7
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "import_valid": true,
+      "sha256": "be01a3f686d83759dabb486905d7b93712513c7717e7bc87b263f0d4b703d085"
+    },
+    {
+      "path": "Assets\\RecipeLab\\Resources\\Vegetables\\ScallionGreenRing.png",
+      "size": [
+        7,
+        5
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "import_valid": true,
+      "sha256": "259a57da00e4b61b3c5ca5879167b762de0c768196de2198e2d47f8c1cbec3f4"
+    },
+    {
+      "path": "Assets\\RecipeLab\\Resources\\Vegetables\\ScallionGreenTube.png",
+      "size": [
+        13,
+        6
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "import_valid": true,
+      "sha256": "885bfe99caf49ed1f377a5e33096e63e89835490f866f3a30da05420815a7de3"
+    },
+    {
+      "path": "Assets\\RecipeLab\\Resources\\Vegetables\\ScallionTrimmed.png",
+      "size": [
+        84,
+        34
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "import_valid": true,
+      "sha256": "5845aa47a411e573f80394101b2eea222c694f6bbdaaedb49ab5171407db9e73"
+    },
+    {
+      "path": "Assets\\RecipeLab\\Resources\\Vegetables\\ScallionWhiteBias.png",
+      "size": [
+        10,
+        7
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "import_valid": true,
+      "sha256": "a60bd2b7d6928ad6aaf1c6de05c30e4bd3dfb4d586cd763cff35aa1d23531be9"
+    },
+    {
+      "path": "Assets\\RecipeLab\\Resources\\Vegetables\\ScallionWhiteRing.png",
+      "size": [
+        6,
+        5
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "import_valid": true,
+      "sha256": "ba8ca999a189a4d3023f59839721f1025a5d91de4b036f80165813d13f29a0c4"
+    },
+    {
+      "path": "Assets\\RecipeLab\\Resources\\Vegetables\\ScallionWhiteTube.png",
+      "size": [
+        13,
+        6
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "import_valid": true,
+      "sha256": "0ba4d74270ae64036c0b0bb4477d6ff4657f49f44a3a53d28dd0305ddaba689b"
+    },
+    {
+      "path": "Assets\\RecipeLab\\Resources\\Vegetables\\ScallionWhole.png",
+      "size": [
+        98,
+        38
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "import_valid": true,
+      "sha256": "1ac0e6542a47989577f1df910feeb142f2e5c4ba245e409d9ad2649539484a24"
+    }
+  ],
+  "ui_preparation_runs": [
+    [
+      "A03",
+      "17"
+    ],
+    [
+      "A07",
+      "5"
+    ],
+    [
+      "A08",
+      "14"
+    ],
+    [
+      "A20",
+      "6"
+    ],
+    [
+      "C10",
+      "8"
+    ],
+    [
+      "C27",
+      "11"
+    ]
+  ],
+  "normal_preparation_100": 16,
+  "no_input_zero_blocked": 16,
+  "extra_regeneration": 0,
+  "actual_cu": 26,
+  "capture_mode": "Actual RecipeLab UI in isolated editor preview scene; not full runtime playthrough"
+}

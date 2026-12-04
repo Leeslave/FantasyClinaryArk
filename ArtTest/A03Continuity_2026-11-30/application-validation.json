@@ -1,0 +1,17 @@
+{
+  "issues": 0,
+  "summary": [
+    "SUMMARY A03: normal 100, no-input 15"
+  ],
+  "potBodyCook4To5ChangedPixels": 0,
+  "preparedZucchiniRepresentativePieces": 24,
+  "transferZucchiniRepresentativePieces": 24,
+  "potZucchiniRepresentativePieces": 24,
+  "onionRepresentativePieces": 26,
+  "normalSteps": 8,
+  "regression": "recipes 16 · preparation issues 0",
+  "prep": [
+    "normal done True; score 100; ready True; phases 31; time 102.95s; onionTurnFrames 10; zucchiniTurnFrames 20",
+    "onion-only cooking blocked True; zucchini ready False"
+  ]
+}

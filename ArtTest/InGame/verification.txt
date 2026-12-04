@@ -1,0 +1,5 @@
+Actual BusinessDesk uGUI, isolated editor preview scene, 1280x720.
+Resource: Business/Menus/EggFriedRice
+Imported: 384x384, Point, no mipmaps, uncompressed.
+New texture verified on visible RawImage in list and detail.
+PlayerPrefs restored; no scene or build settings saved.

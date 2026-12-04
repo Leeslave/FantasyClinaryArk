@@ -1,0 +1,165 @@
+{
+  "client_date": "2026-11-27",
+  "scope": {
+    "team_id": "team_fbYDgyjzUAx5z3R8eWxH2Zkv",
+    "project_id": "proj_QqUWjtuMKTFZLkKe9Je3xrdP"
+  },
+  "collection_id": "col_qkZTwNMZJdE9YSC26Qc9SsAp",
+  "reference_asset": "asset_RpR58sh7PE8pHH68ohujvuMh",
+  "total_cu": 79,
+  "jobs": [
+    {
+      "jobId": "job_9rCfihmnp3PaHR1MFDC68KZb",
+      "jobType": "custom",
+      "status": "success",
+      "progress": 1,
+      "createdAt": "2026-11-26T15:47:06.709Z",
+      "updatedAt": "2026-11-26T15:47:57.562Z",
+      "modelId": "model_openai-gpt-image-2-5-sunburst",
+      "assetIds": [
+        "asset_unJAq5pmT3h2TNeBFoG53QuL"
+      ],
+      "cuCost": 13
+    },
+    {
+      "jobId": "job_SCZgStrX6pd8SWrNYpJuNoHw",
+      "jobType": "custom",
+      "status": "success",
+      "progress": 1,
+      "createdAt": "2026-11-26T15:47:09.762Z",
+      "updatedAt": "2026-11-26T15:48:01.288Z",
+      "modelId": "model_openai-gpt-image-2-5-sunburst",
+      "assetIds": [
+        "asset_bxzDkGE2Ke3JnjMrGv4bNySw"
+      ],
+      "cuCost": 13
+    },
+    {
+      "jobId": "job_aC5zPLKfCbd3PyHwd5MNEspa",
+      "jobType": "custom",
+      "status": "success",
+      "progress": 1,
+      "createdAt": "2026-11-26T15:48:43.752Z",
+      "updatedAt": "2026-11-26T15:49:27.408Z",
+      "modelId": "model_openai-gpt-image-2-5-sunburst",
+      "assetIds": [
+        "asset_oSjKtJAHRVvmkeh6WnLGVA24"
+      ],
+      "cuCost": 13
+    },
+    {
+      "jobId": "job_xAiQLBAdBfinnH12bdzAtMkq",
+      "jobType": "custom",
+      "status": "success",
+      "progress": 1,
+      "createdAt": "2026-11-26T15:48:47.205Z",
+      "updatedAt": "2026-11-26T15:49:29.232Z",
+      "modelId": "model_openai-gpt-image-2-5-sunburst",
+      "assetIds": [
+        "asset_DxtL18ijGkP4dsVEF3VB5RYN"
+      ],
+      "cuCost": 13
+    },
+    {
+      "jobId": "job_oknNwM7LsDgTQTZzveHk25Wn",
+      "jobType": "custom",
+      "status": "success",
+      "progress": 1,
+      "createdAt": "2026-11-26T15:50:11.406Z",
+      "updatedAt": "2026-11-26T15:50:59.472Z",
+      "modelId": "model_openai-gpt-image-2-5-sunburst",
+      "assetIds": [
+        "asset_6dRQEzYgnTVaiwED7ES3fTRT"
+      ],
+      "cuCost": 13
+    },
+    {
+      "jobId": "job_a2y3Sw3hj3as7DRNs7Zdfymr",
+      "jobType": "custom",
+      "status": "success",
+      "progress": 1,
+      "createdAt": "2026-11-26T15:51:25.321Z",
+      "updatedAt": "2026-11-26T15:52:13.158Z",
+      "modelId": "model_openai-gpt-image-2-5-sunburst",
+      "assetIds": [
+        "asset_xT177oGUwQwzW7cbf44n3Ckf"
+      ],
+      "cuCost": 14
+    }
+  ],
+  "final_assets": {
+    "A01": "asset_unJAq5pmT3h2TNeBFoG53QuL",
+    "A02": "asset_bxzDkGE2Ke3JnjMrGv4bNySw",
+    "A03": "asset_xT177oGUwQwzW7cbf44n3Ckf",
+    "A04": "asset_DxtL18ijGkP4dsVEF3VB5RYN",
+    "A05": "asset_6dRQEzYgnTVaiwED7ES3fTRT"
+  },
+  "metadata": {
+    "A01": {
+      "id": "asset_unJAq5pmT3h2TNeBFoG53QuL",
+      "properties": {
+        "height": 1536,
+        "size": 2814799,
+        "width": 1536
+      },
+      "referenceImages": [
+        "asset_RpR58sh7PE8pHH68ohujvuMh"
+      ],
+      "parentId": "asset_RpR58sh7PE8pHH68ohujvuMh"
+    },
+    "A02": {
+      "id": "asset_bxzDkGE2Ke3JnjMrGv4bNySw",
+      "properties": {
+        "height": 1536,
+        "size": 3108928,
+        "width": 1536
+      },
+      "referenceImages": [
+        "asset_RpR58sh7PE8pHH68ohujvuMh"
+      ],
+      "parentId": "asset_RpR58sh7PE8pHH68ohujvuMh"
+    },
+    "A03": {
+      "id": "asset_xT177oGUwQwzW7cbf44n3Ckf",
+      "properties": {
+        "height": 1536,
+        "size": 2747298,
+        "width": 1536
+      },
+      "referenceImages": [
+        "asset_oSjKtJAHRVvmkeh6WnLGVA24",
+        "asset_RpR58sh7PE8pHH68ohujvuMh"
+      ],
+      "parentId": "asset_oSjKtJAHRVvmkeh6WnLGVA24"
+    },
+    "A04": {
+      "id": "asset_DxtL18ijGkP4dsVEF3VB5RYN",
+      "properties": {
+        "height": 1536,
+        "size": 2685552,
+        "width": 1536
+      },
+      "referenceImages": [
+        "asset_RpR58sh7PE8pHH68ohujvuMh"
+      ],
+      "parentId": "asset_RpR58sh7PE8pHH68ohujvuMh"
+    },
+    "A05": {
+      "id": "asset_6dRQEzYgnTVaiwED7ES3fTRT",
+      "properties": {
+        "height": 1536,
+        "size": 2796243,
+        "width": 1536
+      },
+      "referenceImages": [
+        "asset_RpR58sh7PE8pHH68ohujvuMh"
+      ],
+      "parentId": "asset_RpR58sh7PE8pHH68ohujvuMh"
+    }
+  },
+  "unresolved": [
+    "A03 raw pork remains rounded after targeted Scenario correction; not production-approved.",
+    "Static atlases do not implement cutting, pouring, turning, hands/knife overlays, quantity changes, or gameplay state transfer.",
+    "64px native/3x enlargement review is not Unity play verification."
+  ]
+}

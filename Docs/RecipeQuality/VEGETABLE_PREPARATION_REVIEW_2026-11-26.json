@@ -1,0 +1,596 @@
+{
+  "recipes": 64,
+  "scope": "code-and-document review, not visual approval",
+  "counts": {
+    "가공 재료 출발": 5,
+    "과일 재검수": 2,
+    "대상 없음": 8,
+    "동작 있음·재검수": 12,
+    "동작 있음·재설계": 1,
+    "본편 재검수": 2,
+    "선택 손질 누락": 5,
+    "손질 누락": 3,
+    "전처리 보완": 14,
+    "절단 누락": 9,
+    "통째 준비 보완": 2,
+    "형태 재검수": 1
+  },
+  "rows": [
+    {
+      "id": "A01",
+      "name": "가지튀김",
+      "vegetables": "가지",
+      "present": "원형 썰기 동작 있음",
+      "missing": "씻기·꼭지 정리, 도톰한 단면과 잡는 손 재검수",
+      "status": "전처리 보완",
+      "course": "EggplantFry"
+    },
+    {
+      "id": "A02",
+      "name": "감자전",
+      "vegetables": "감자",
+      "present": "껍질 벗기기·강판 갈기 본편 동작 있음",
+      "missing": "씻기부터 보이는지 화면 재검수. 썰기 추가 대상 아님",
+      "status": "본편 재검수",
+      "course": "본편"
+    },
+    {
+      "id": "A03",
+      "name": "강된장",
+      "vegetables": "양파·애호박·대파·청양고추",
+      "present": "공통 준비에는 양파·대파만 등록",
+      "missing": "애호박 작은 네모·청양고추 송송 손질 누락. 마늘은 원문상 다진 재료",
+      "status": "절단 누락",
+      "course": "GangDoenjang"
+    },
+    {
+      "id": "A04",
+      "name": "우동",
+      "vegetables": "대파",
+      "present": "본편 대파 자르기 있음",
+      "missing": "씻기·뿌리·잡는 손 재검수. 본편 파일 수정 금지",
+      "status": "본편 재검수",
+      "course": "본편"
+    },
+    {
+      "id": "A05",
+      "name": "계란볶음밥",
+      "vegetables": "대파",
+      "present": "대파 썰기 동작 있음",
+      "missing": "흙 씻기·뿌리·단면·손 후퇴 재검수",
+      "status": "전처리 보완",
+      "course": "EggFriedRice"
+    },
+    {
+      "id": "A06",
+      "name": "김치전",
+      "vegetables": "김치·대파·선택 청양고추",
+      "present": "김치 자르기·대파 준비 있음",
+      "missing": "선택 고추 송송 손질 누락. 선택하지 않으면 고추가 나오면 안 됨",
+      "status": "절단 누락",
+      "course": "KimchiJeon"
+    },
+    {
+      "id": "A07",
+      "name": "동파육",
+      "vegetables": "대파·생강",
+      "present": "대파 긴 세 토막 준비 있음",
+      "missing": "생강20g 준비 없이 투입. 씻기·껍질 상태와 게임의 생강 모양을 맞추고 편썰기 필요 여부 명시",
+      "status": "손질 누락",
+      "course": "DongpoPork"
+    },
+    {
+      "id": "A08",
+      "name": "된장술밥",
+      "vegetables": "양파·대파·애호박·청양고추",
+      "present": "양파·대파 준비 있음",
+      "missing": "애호박·고추 자르기 없음. 처음 넣을 고추와 마무리용 고추의 분량도 나누어 연결해야 함",
+      "status": "절단 누락",
+      "course": "Sulbap"
+    },
+    {
+      "id": "A09",
+      "name": "된장찌개",
+      "vegetables": "양파·대파·애호박·청양고추·선택 감자",
+      "present": "양파·대파 준비 있음",
+      "missing": "애호박·고추 손질, 선택 감자 껍질·썰기 없음",
+      "status": "절단 누락",
+      "course": "DoenjangJjigae"
+    },
+    {
+      "id": "A10",
+      "name": "떡국",
+      "vegetables": "대파",
+      "present": "대파 준비 있음",
+      "missing": "다진마늘은 원문상 가공 재료. 대파는 기존 준비 그림 재검수",
+      "status": "동작 있음·재검수",
+      "course": "Tteokguk"
+    },
+    {
+      "id": "A11",
+      "name": "마파두부",
+      "vegetables": "대파·마늘·생강",
+      "present": "대파 준비만 있음",
+      "missing": "마늘3알과 생강은 향채 투입으로 건너뜀. 껍질·절단 형태를 정해 실제 준비 연결 필요",
+      "status": "손질 누락",
+      "course": "MapoTofu"
+    },
+    {
+      "id": "A12",
+      "name": "미역국",
+      "vegetables": "미역",
+      "present": "불리기·씻기·짜기 있음",
+      "missing": "불린 미역을 다루는 크기와 자르기 필요 여부를 원문·그림과 재대조. 다진마늘은 원문상 가공 재료",
+      "status": "형태 재검수",
+      "course": "Miyeokguk"
+    },
+    {
+      "id": "A13",
+      "name": "보쌈",
+      "vegetables": "대파·양파·통마늘",
+      "present": "큰 양파·대파 준비 있음",
+      "missing": "통마늘은 씻고 껍질 상태를 설명. 향채를 전부 잘게 다지면 안 됨",
+      "status": "통째 준비 보완",
+      "course": "Bossam"
+    },
+    {
+      "id": "A14",
+      "name": "볼로네제 파스타",
+      "vegetables": "데친 브로콜리·올리브·파슬리",
+      "present": "데친 브로콜리를 팬에 넣음",
+      "missing": "원문이 데친 재료부터 시작. 초보자용 씻기·송이 나누기·데치기는 별도 보완 준비로 표시해야 함",
+      "status": "가공 재료 출발",
+      "course": "Bolognese"
+    },
+    {
+      "id": "A15",
+      "name": "비빔국수",
+      "vegetables": "오이",
+      "present": "오이 채썰기 동작 있음",
+      "missing": "씻기·끝 정리·편→채 순서, 미끄러지지 않는 놓는 법 재검수",
+      "status": "동작 있음·재검수",
+      "course": "Bibimguksu"
+    },
+    {
+      "id": "A16",
+      "name": "소고기 솥밥",
+      "vegetables": "쪽파 또는 대파",
+      "present": "쪽파 송송 준비 있음",
+      "missing": "기존 준비의 잎·뿌리·손과 칼 위치 재검수",
+      "status": "동작 있음·재검수",
+      "course": "Sotbap"
+    },
+    {
+      "id": "A17",
+      "name": "스팸데리마요",
+      "vegetables": "양파",
+      "present": "양파 얇게 썰기 동작 있음",
+      "missing": "껍질·반 가르기·평평한 면 놓기부터 보이는지 재검수",
+      "status": "전처리 보완",
+      "course": "SpamMayo"
+    },
+    {
+      "id": "A18",
+      "name": "식빵 쿠키",
+      "vegetables": "없음",
+      "present": "식빵 자르기",
+      "missing": "새 채소 썰기 대상 없음",
+      "status": "대상 없음",
+      "course": "ToastCookie"
+    },
+    {
+      "id": "A19",
+      "name": "신라면 알리오올리오",
+      "vegetables": "마늘·페페론치노 또는 청양고추·선택 파슬리",
+      "present": "현재 페페론치노 경로. 편마늘을 바로 팬에 넣음",
+      "missing": "마늘4~5알 껍질·편썰기 없음. 실제 고른 고추 경로와 다른 청양고추 단계를 억지로 추가하지 않음",
+      "status": "절단 누락",
+      "course": "Alio"
+    },
+    {
+      "id": "A20",
+      "name": "신전 떡볶이",
+      "vegetables": "대파",
+      "present": "대파 어슷 준비 있음",
+      "missing": "파 준비 그림 재검수. 채소 외 어묵 자르기도 별도 점검 필요",
+      "status": "동작 있음·재검수",
+      "course": "Tteokbokki"
+    },
+    {
+      "id": "A21",
+      "name": "육전",
+      "vegetables": "참나물",
+      "present": "참나물 자르기·버무리기 있음",
+      "missing": "씻기·상한 잎 제거·물기 빼기·줄기와 잎 상태 재검수",
+      "status": "전처리 보완",
+      "course": "Yukjeon"
+    },
+    {
+      "id": "A22",
+      "name": "족발",
+      "vegetables": "통마늘",
+      "present": "압력솥에 향채 넣기",
+      "missing": "통마늘 껍질·씻기 설명. 원문상 통째이므로 다지기 불필요",
+      "status": "통째 준비 보완",
+      "course": "Jokbal"
+    },
+    {
+      "id": "A23",
+      "name": "집코바",
+      "vegetables": "대파",
+      "present": "긴 네 토막 준비 있음",
+      "missing": "다진마늘·생강가루는 원문상 가공 재료. 대파 준비 그림 재검수",
+      "status": "동작 있음·재검수",
+      "course": "Jipkoba"
+    },
+    {
+      "id": "A24",
+      "name": "짜장면 feat. 짜왕",
+      "vegetables": "양파·대파·양배추",
+      "present": "세 채소 자르는 단계 있음",
+      "missing": "재료별 다른 모양과 손질 순서·손 위치 재검수. 단계 이름만으로 합격 아님",
+      "status": "동작 있음·재검수",
+      "course": "Jjajang"
+    },
+    {
+      "id": "A25",
+      "name": "차돌짬뽕 feat 사리곰탕",
+      "vegetables": "양파·대파·청양고추",
+      "present": "양파·대파 준비 있음",
+      "missing": "어슷 썬 고추를 마지막에 바로 넣음. 고추 씻기·꼭지·어슷썰기 없음",
+      "status": "절단 누락",
+      "course": "ChadolJjamppong"
+    },
+    {
+      "id": "A26",
+      "name": "카나페",
+      "vegetables": "양파",
+      "present": "양파 다지기 입력 있음",
+      "missing": "다지기8~12회만으로 긴 칼집→가로 썰기를 가르쳤다고 할 수 없음. 껍질과 뿌리·방향 전환 필요",
+      "status": "동작 있음·재설계",
+      "course": "Canape"
+    },
+    {
+      "id": "A27",
+      "name": "탕수육",
+      "vegetables": "양파·당근·오이 또는 파프리카",
+      "present": "양파 준비 있음. 현재 소스는 오이 경로",
+      "missing": "소스용 당근·오이는 썰지 않고 넣음. 씻기·끝 정리·안정된 면과 절단 모양 필요",
+      "status": "절단 누락",
+      "course": "Tangsuyuk"
+    },
+    {
+      "id": "A28",
+      "name": "풀드포크",
+      "vegetables": "없음",
+      "present": "마늘가루·양파가루 사용",
+      "missing": "가루를 생채소 손질 누락으로 세지 않음",
+      "status": "대상 없음",
+      "course": "PulledPork"
+    },
+    {
+      "id": "A29",
+      "name": "피자",
+      "vegetables": "양파·마늘",
+      "present": "양파 다지기 준비·마늘 갈기 있음",
+      "missing": "갈기 전 마늘 껍질, 양파 겉물기·실제 다지는 순서 재검수",
+      "status": "동작 있음·재검수",
+      "course": "Pizza"
+    },
+    {
+      "id": "B01",
+      "name": "시저 샐러드",
+      "vegetables": "샐러드 잎·방울토마토·마늘",
+      "present": "드레싱은 생마늘을 블렌더로 갈음",
+      "missing": "샐러드 씻기·뜯기·물기 빼기와 토마토 씻기 생략. 통째 토마토를 반드시 자를 필요는 없음",
+      "status": "손질 누락",
+      "course": "CaesarSalad"
+    },
+    {
+      "id": "B02",
+      "name": "육회",
+      "vegetables": "궁채·차이브",
+      "present": "궁채 다지기·차이브 자르기 있음",
+      "missing": "원문에 있던 불린 궁채·다진마늘과 생재료 출발을 구분. 세척과 실제 칼질 순서 재검수",
+      "status": "동작 있음·재검수",
+      "course": "Yukhoe"
+    },
+    {
+      "id": "B03",
+      "name": "화이트라구",
+      "vegetables": "셀러리·양송이",
+      "present": "셀러리·버섯 자르기 동작 있음",
+      "missing": "씻기·밑동·셀러리 줄기 결, 편→채→다지기 과정 재검수",
+      "status": "동작 있음·재검수",
+      "course": "WhiteRagu"
+    },
+    {
+      "id": "B04",
+      "name": "족발 타코",
+      "vegetables": "적양파·적채·루꼴라·청양고추·마늘",
+      "present": "양파 채·적채 채·고추와 마늘 다지기 동작 있음",
+      "missing": "루꼴라 세척·물기와 다른 채소의 껍질·꼭지 전처리 보완. 다른 레시피 고추 누락과 구분",
+      "status": "전처리 보완",
+      "course": "JokbalTaco"
+    },
+    {
+      "id": "B05",
+      "name": "유자샤베트",
+      "vegetables": "레몬즙·유자청",
+      "present": "계량해 블렌더에 넣음",
+      "missing": "즙·청은 원문상 가공 재료. 통레몬 손질을 이미 구현했다고 주장하지 않음",
+      "status": "가공 재료 출발",
+      "course": "YuzuSherbet"
+    },
+    {
+      "id": "B06",
+      "name": "연어 오차즈케",
+      "vegetables": "쪽파",
+      "present": "파란 부분 골라 썰기 있음",
+      "missing": "씻기·상한 잎·잡는 손 재검수. 파김치는 완제품 곁들임",
+      "status": "동작 있음·재검수",
+      "course": "Ochazuke"
+    },
+    {
+      "id": "B07",
+      "name": "과일",
+      "vegetables": "멜론(과일)",
+      "present": "멜론 자르기·씨 제거 코스 있음",
+      "missing": "채소 외 과일 항목으로 분리. 겉 세척·껍질과 칼 동작은 별도 화면 재검수",
+      "status": "과일 재검수",
+      "course": "Melon"
+    },
+    {
+      "id": "B08",
+      "name": "티라미수",
+      "vegetables": "없음",
+      "present": "비스킷·크림 조립",
+      "missing": "새 채소 손질 대상 없음",
+      "status": "대상 없음",
+      "course": "Tiramisu"
+    },
+    {
+      "id": "C01",
+      "name": "01화 · 빨간 비엔나 소시지",
+      "vegetables": "선택 양배추",
+      "present": "곁들이는 양배추를 바로 담음",
+      "missing": "양배추 선택 시 씻기·심·채썰기 경로 없음",
+      "status": "선택 손질 누락",
+      "course": "Sausage"
+    },
+    {
+      "id": "C02",
+      "name": "02화 · 어제의 카레",
+      "vegetables": "감자·양파·당근",
+      "present": "세 채소 자르는 입력 있음",
+      "missing": "씻기·감자와 당근 껍질·양파 껍질, 각 채소가 굴러가지 않게 놓는 과정 부족",
+      "status": "전처리 보완",
+      "course": "YesterdayCurry"
+    },
+    {
+      "id": "C03",
+      "name": "03화 · 고양이 맘마",
+      "vegetables": "선택 다진 쪽파",
+      "present": "고명 추가로만 다룸",
+      "missing": "원문이 다진 재료지만 생파부터 배우려면 선택 손질 경로 별도 필요",
+      "status": "선택 손질 누락",
+      "course": "NekoMamma"
+    },
+    {
+      "id": "C04",
+      "name": "04화 · 간장과 소스 — 전갱이 튀김",
+      "vegetables": "채 썬 양배추",
+      "present": "양배추채를 바로 곁들임",
+      "missing": "원문상 손질된 재료. 생양배추부터 배우는 보완 준비는 없음",
+      "status": "가공 재료 출발",
+      "course": "AjiFry"
+    },
+    {
+      "id": "C05",
+      "name": "05화 · 소힘줄·무·달걀 오뎅",
+      "vegetables": "무",
+      "present": "두툼하게 썰기·모서리 깎기 있음",
+      "missing": "무 겉 세척·껍질과 큰 무의 안정된 놓는 법 재검수",
+      "status": "전처리 보완",
+      "course": "Oden"
+    },
+    {
+      "id": "C06",
+      "name": "06화 · 낫토밥",
+      "vegetables": "쪽파",
+      "present": "쪽파 송송 썰기 있음",
+      "missing": "씻기·뿌리·손끝과 칼질 위치 재검수",
+      "status": "동작 있음·재검수",
+      "course": "Natto"
+    },
+    {
+      "id": "C07",
+      "name": "07화 · 구운 김과 흰쌀밥",
+      "vegetables": "없음",
+      "present": "김 자르기",
+      "missing": "김은 생채소 썰기 대상과 분리",
+      "status": "대상 없음",
+      "course": "GrilledNori"
+    },
+    {
+      "id": "C08",
+      "name": "08화 · 명란젓 구이",
+      "vegetables": "선택 레몬 조각",
+      "present": "조각을 곁들임",
+      "missing": "원문이 레몬 조각. 통레몬 세척·쐐기썰기부터 보여주려면 선택 준비 별도 필요",
+      "status": "가공 재료 출발",
+      "course": "Mentaiko"
+    },
+    {
+      "id": "C09",
+      "name": "09화 · 카츠돈(돈가스 덮밥)",
+      "vegetables": "양파",
+      "present": "국물 단계에 양파 자르기 있음",
+      "missing": "껍질·반 가르기·평평한 면·편 두께와 손 후퇴 재검수",
+      "status": "전처리 보완",
+      "course": "Katsudon"
+    },
+    {
+      "id": "C10",
+      "name": "10화 · 나폴리탄 스파게티",
+      "vegetables": "양파·피망·선택 양송이",
+      "present": "양파만 선행 준비",
+      "missing": "피망 씨·꼭지·자르기 없음. 선택 버섯도 밑동·편썰기 없이 투입",
+      "status": "절단 누락",
+      "course": "Napolitan"
+    },
+    {
+      "id": "C11",
+      "name": "11화 · 감자 샐러드",
+      "vegetables": "감자·오이·당근·양파",
+      "present": "네 채소 절단 입력 있음",
+      "missing": "감자는 껍질 벗긴 상태 출발. 세척·껍질·편→채→네모를 실제 그림으로 재검수",
+      "status": "전처리 보완",
+      "course": "PotatoSalad"
+    },
+    {
+      "id": "C12",
+      "name": "12화 · 오이 누카즈케(쌀겨절임)",
+      "vegetables": "오이",
+      "present": "씻기·닦기·절인 뒤 자르기 있음",
+      "missing": "처음 끝 정리와 잘린 단면·손 위치 재검수",
+      "status": "동작 있음·재검수",
+      "course": "Nukazuke"
+    },
+    {
+      "id": "C13",
+      "name": "13화 · 차갑게 썬 수박",
+      "vegetables": "수박(과일)",
+      "present": "수박 자르기 코스 있음",
+      "missing": "과일 별도 재검수. 겉 세척·껍질과 먹는 부분 구분 확인 필요",
+      "status": "과일 재검수",
+      "course": "ChilledWatermelon"
+    },
+    {
+      "id": "C14",
+      "name": "14화 · 봉지라면",
+      "vegetables": "선택 대파",
+      "present": "고명으로 바로 넣음",
+      "missing": "대파를 고르면 씻기·뿌리·송송 썰기 경로 없음",
+      "status": "선택 손질 누락",
+      "course": "Ramen"
+    },
+    {
+      "id": "C15",
+      "name": "15화 · 회에 곁들이는 무채",
+      "vegetables": "무·선택 오이·깻잎 또는 시소",
+      "present": "무 채칼 동작 있음",
+      "missing": "선택 오이는 미리 썬 오이채를 바로 올림. 잎 세척·무 껍질·채칼 보호홀더도 화면 검수 필요",
+      "status": "선택 손질 누락",
+      "course": "DaikonTsuma"
+    },
+    {
+      "id": "C16",
+      "name": "16화 · 히야지루(차가운 된장국)",
+      "vegetables": "오이·다진 생강·선택 깻잎",
+      "present": "오이 편썰기 있음",
+      "missing": "오이 씻기·끝, 선택 잎 세척. 생강은 원문상 다진 재료",
+      "status": "전처리 보완",
+      "course": "Hiyajiru"
+    },
+    {
+      "id": "C17",
+      "name": "17화 · 달걀 샌드위치",
+      "vegetables": "없음",
+      "present": "달걀·식빵 손질",
+      "missing": "새 채소 손질 대상 없음",
+      "status": "대상 없음",
+      "course": "EggSandwich"
+    },
+    {
+      "id": "C18",
+      "name": "18화 · 꽁치 소금구이",
+      "vegetables": "무·레몬 조각",
+      "present": "무 갈기 동작 있음",
+      "missing": "무 세척·껍질, 레몬은 원문상 조각 출발임을 구분",
+      "status": "전처리 보완",
+      "course": "Sanma"
+    },
+    {
+      "id": "C19",
+      "name": "19화 · 오차즈케(차밥)",
+      "vegetables": "없음",
+      "present": "연어·차·김 고명",
+      "missing": "새 생채소 손질 대상 없음",
+      "status": "대상 없음",
+      "course": "GreenTeaChazuke"
+    },
+    {
+      "id": "C20",
+      "name": "21화 · 어니언링",
+      "vegetables": "양파",
+      "present": "1cm 링으로 썰고 분리하는 동작 있음",
+      "missing": "갈색 껍질·양 끝 정리·안전하게 고정하는 방법 재검수",
+      "status": "전처리 보완",
+      "course": "OnionRing"
+    },
+    {
+      "id": "C21",
+      "name": "22화 · 바삭한 베이컨",
+      "vegetables": "없음",
+      "present": "베이컨·선택 달걀·식빵",
+      "missing": "새 채소 손질 대상 없음",
+      "status": "대상 없음",
+      "course": "Bacon"
+    },
+    {
+      "id": "C22",
+      "name": "23화 · 굴튀김(카키후라이)",
+      "vegetables": "양배추채·레몬",
+      "present": "튀긴 굴과 곁들임 조립",
+      "missing": "양배추는 손질된 재료 출발. 생채소부터의 채썰기·레몬 손질을 보여주는 경로 없음",
+      "status": "가공 재료 출발",
+      "course": "OysterFry"
+    },
+    {
+      "id": "C23",
+      "name": "24화 · 니쿠자가(고기감자조림)",
+      "vegetables": "감자·양파·당근",
+      "present": "세 채소 절단 입력 있음",
+      "missing": "세척·껍질·감자 큼직한 조각·양파 굵은 채·당근 반달과 절단 전후 연결 재검수",
+      "status": "전처리 보완",
+      "course": "Nikujaga"
+    },
+    {
+      "id": "C24",
+      "name": "25화 · 소스 야키소바",
+      "vegetables": "양배추·당근·양파",
+      "present": "세 채소 절단 입력 있음",
+      "missing": "양배추 잎·심, 당근 판→채, 양파 평평한 면과 손 위치 재검수",
+      "status": "전처리 보완",
+      "course": "Yakisoba"
+    },
+    {
+      "id": "C25",
+      "name": "27화 · 게찜과 폰즈",
+      "vegetables": "선택 간 무",
+      "present": "선택 간 무를 소스에 추가",
+      "missing": "간 무는 원문상 손질된 재료. 생무부터의 선택 갈기 경로 없음",
+      "status": "선택 손질 누락",
+      "course": "CrabPonzu"
+    },
+    {
+      "id": "C26",
+      "name": "29화 · 일본식 커스터드 푸딩",
+      "vegetables": "없음",
+      "present": "달걀·우유·캐러멜",
+      "missing": "새 채소 손질 대상 없음",
+      "status": "대상 없음",
+      "course": "Pudding"
+    },
+    {
+      "id": "C27",
+      "name": "번외 · 돈가스 카레",
+      "vegetables": "양파·감자·당근",
+      "present": "양파만 선행 준비. 카레 첫 단계는 바로 채소 볶기",
+      "missing": "감자·당근 씻기·껍질·작은 네모 썰기 없음",
+      "status": "절단 누락",
+      "course": "KatsuCurry"
+    }
+  ]
+}

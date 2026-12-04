@@ -1,0 +1,70 @@
+{
+  "baselineCommit": "b7baf32",
+  "branch": "feature/intro-cutscene",
+  "simulation": {
+    "steps": 391,
+    "failures": 0,
+    "resultCardOverflows": 0
+  },
+  "payloadVerification": {
+    "verifiedAt": "2026-11-24T07:19:26.171Z",
+    "indexOnlyChanges": "Compression URL suffixes",
+    "loaderOnlyDifference": null,
+    "finalLoaderSizeMatchesWasm": true,
+    "payloads": {
+      "data": {
+        "sha256": "0f77d9afe8888daf4b3b3cf41a48bbf5035b8f247b256d7e0ab650193e38912e",
+        "matches": true
+      },
+      "wasm": {
+        "sha256": "e7e9a015ad82fdbc26cefd29f32a0828be5e4ca95ead048322b972d4b3ff095c",
+        "matches": true
+      },
+      "framework.js": {
+        "sha256": "b95b6bd34d10b211069dcc1b63c5188aa2211d0c917b00bcfb138a679a409b56",
+        "matches": true
+      }
+    }
+  },
+  "recordings": {
+    "C12": {
+      "file": "Recordings/recipes/C12_오이_누카즈케.mp4",
+      "durationSeconds": 59.4,
+      "minimumRecordedFps": 59.4,
+      "bytes": 2054929,
+      "scoreVisuallyConfirmed": 100
+    },
+    "C13": {
+      "file": "Recordings/recipes/C13_차갑게_썬_수박.mp4",
+      "durationSeconds": 33.166667,
+      "minimumRecordedFps": 59.4,
+      "bytes": 1255076,
+      "scoreVisuallyConfirmed": 100
+    },
+    "C15": {
+      "file": "Recordings/recipes/C15_회에_곁들이는_무채.mp4",
+      "durationSeconds": 47.266667,
+      "minimumRecordedFps": 59.4,
+      "bytes": 1778619,
+      "scoreVisuallyConfirmed": 100
+    },
+    "C16": {
+      "file": "Recordings/recipes/C16_히야지루.mp4",
+      "durationSeconds": 108.166667,
+      "minimumRecordedFps": 59.5,
+      "bytes": 3582083,
+      "scoreVisuallyConfirmed": 100
+    }
+  },
+  "sourceSha256": {
+    "Assets/RecipeLab/Dishes/ColdCourse.cs": "d12e0c1fe31a4c482ccdf754da37ab5887bc130acff9b2779e3eb778918c111c",
+    "Assets/RecipeLab/Dishes/ColdArt.cs": "b2387b8de5096b8d1abd26e5e03335872a897196ea223db22dbbd03aee28623f",
+    "Assets/RecipeLab/Dishes/Nukazuke.cs": "76f4e6845c830b95351935ac309e2213c8cef23bd4ab046a656eba8afa86aacf",
+    "Assets/RecipeLab/Dishes/ChilledWatermelon.cs": "b179ec97068d7e2757e808746a7e268b010a700aa304f1af73a34865b33c42dc",
+    "Assets/RecipeLab/Dishes/DaikonTsuma.cs": "034184473006329414f3b8459f5849716ad2b06d0d731bc660cc175c3773bcc7",
+    "Assets/RecipeLab/Dishes/Hiyajiru.cs": "d70530c316ec641ea248bac0a32fe12f809e67459ab58c0cd207a5a44236b19f",
+    "Assets/RecipeLab/Dishes/EggFriedRice.cs": "ff1107db43565c39512f05e2b8ba5be9a5b32750b13d129cbae536502a5861b7"
+  },
+  "editorTargetAfterValidation": "Win64",
+  "nativeEditorExitCode": 0
+}

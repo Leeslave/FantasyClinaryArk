@@ -1,0 +1,73 @@
+{
+  "jobs": [
+    {
+      "jobId": "job_9hHx2wYA9ucJhApEmmoP6H4i",
+      "jobType": "custom",
+      "status": "success",
+      "progress": 1,
+      "createdAt": "2026-11-27T02:11:13.557Z",
+      "updatedAt": "2026-11-27T02:11:39.774Z",
+      "modelId": "model_openai-gpt-image-2-5-sunburst",
+      "assetIds": [
+        "asset_GvzbUxiAuPxAXtUGX34qe4Zn"
+      ],
+      "cuCost": 12
+    },
+    {
+      "jobId": "job_zwpdbGEZJD7WwTZannV4uFQ1",
+      "jobType": "custom",
+      "status": "success",
+      "progress": 1,
+      "createdAt": "2026-11-27T02:11:17.598Z",
+      "updatedAt": "2026-11-27T02:11:43.813Z",
+      "modelId": "model_openai-gpt-image-2-5-sunburst",
+      "assetIds": [
+        "asset_hhupTg3m1hUy9dqEorHz2VJX"
+      ],
+      "cuCost": 12
+    },
+    {
+      "jobId": "job_CrjzA7M7kRUn8KZMehMrJJ1g",
+      "jobType": "custom",
+      "status": "success",
+      "progress": 1,
+      "createdAt": "2026-11-27T02:11:55.409Z",
+      "updatedAt": "2026-11-27T02:12:21.251Z",
+      "modelId": "model_openai-gpt-image-2-5-sunburst",
+      "assetIds": [
+        "asset_z3JD49AqWjiZrAFaJQqZCfAa"
+      ],
+      "cuCost": 12
+    },
+    {
+      "jobId": "job_BxKxnUPMcX21A6C38i9sp3dJ",
+      "jobType": "custom",
+      "status": "success",
+      "progress": 1,
+      "createdAt": "2026-11-27T02:11:59.437Z",
+      "updatedAt": "2026-11-27T02:12:29.623Z",
+      "modelId": "model_openai-gpt-image-2-5-sunburst",
+      "assetIds": [
+        "asset_vfzZgbydVdxZYRR59LC1GGMT"
+      ],
+      "cuCost": 12
+    },
+    {
+      "jobId": "job_R6uDGyT8k2jm52JkszBKxMQ6",
+      "jobType": "custom",
+      "status": "success",
+      "progress": 1,
+      "createdAt": "2026-11-27T02:12:48.016Z",
+      "updatedAt": "2026-11-27T02:13:13.587Z",
+      "modelId": "model_openai-gpt-image-2-5-sunburst",
+      "assetIds": [
+        "asset_4enkkRLMH6uc6AMeqKSWSwQW"
+      ],
+      "cuCost": 12
+    }
+  ],
+  "actualCU": 60,
+  "model_id": "model_openai-gpt-image-2-5-sunburst",
+  "reference_asset": "asset_RpR58sh7PE8pHH68ohujvuMh",
+  "collection_id": "col_2XFZb3jiTjfvBWTFDhsNPY8U"
+}

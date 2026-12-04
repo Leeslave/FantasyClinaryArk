@@ -1,0 +1,7 @@
+PASS 양파 ½개 길게 칼집: 10 strokes; contact precedes separation
+PASS 양파 ½개 가로 썰기: 18 strokes; contact precedes separation
+PASS 애호박 ⅓개 넓적하게: 4 strokes; contact precedes separation
+PASS 애호박 ⅓개 막대: 5 strokes; contact precedes separation
+PASS 애호박 ⅓개 작은 네모: 10 strokes; contact precedes separation
+PASS 청양고추 1개 송송: 24 strokes; contact precedes separation
+PASS prepared bowls persist across ingredient switches

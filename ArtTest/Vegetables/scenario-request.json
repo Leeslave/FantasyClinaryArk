@@ -1,0 +1,95 @@
+{
+  "scope": {
+    "team_id": "team_fbYDgyjzUAx5z3R8eWxH2Zkv",
+    "project_id": "proj_QqUWjtuMKTFZLkKe9Je3xrdP"
+  },
+  "model": "model_openai-gpt-image-2-5-sunburst",
+  "onion": {
+    "parameters": {
+      "prompt": "Create an original production sprite atlas for Harts' Restaurant cooking game. The supplied onion and green-onion inventory PNGs are ACTUAL style and ingredient references, not objects to copy together. Match their warm ivory, ochre skin, muted natural greens, dark wine-brown outline #2a1719, crisp stepped pixel clusters, upper-left lighting and clear 4-6 shade ramps. Use the potato pancake reference ONLY for warm pixel rendering. No plates or menu illustrations. A practical coarse pixel-art cooking sprite, not photorealism, painting, vector, 3D, or fine AI noise.\n\nEXACT layout: 1536 x 768 transparent PNG, 4 columns by 2 rows, each cell384x384, 8 separately centered isolated sprites. Read cells left-to-right, top row first. Each sprite stays inside its cell with 32px clear padding, no overlapping cells. Each object uses a crisp virtual pixel grid, about 64x64 logical pixels per cell enlarged6x. Solid opaque color blocks with discrete hard edges. Use a thin outline one logical pixel thick, not a heavy black sticker border. Same 3/4 overhead camera in every cell. Truly empty alpha background. No labels, numbers, hands, knives, board, bowl, scenery, shadows outside the object, frames or grid lines.\n\nONE brown/yellow cooking ONION, consistent identity across all eight cells (not shallot, garlic, red onion). Cell1: whole unpeeled golden brown onion lying on its side, small dry ROOT at LEFT and trimmed narrow neck at RIGHT, readable papery vertical skin ridges. Cell2: same whole onion peeled, warm ivory moist flesh, small root LEFT, neck RIGHT. Cell3: peeled HALF onion flat cut surface DOWN, a stable low dome on an invisible board; root LEFT, rounded end RIGHT, visible layered ivory arcs on right-facing end; width greater than height, not an upright dome or full sphere. Cell4: the other half cut face UP toward camera with nested pale concentric layers, small root at LEFT, no skin. Cell5: a SINGLE thin crescent slice of white onion, layered curved arc, clearly a curved strip, not ring or cube. Cell6: a SINGLE chunky irregular square/wedge of onion with two visible stacked ivory layers, restrained outline. Cell7: a small loose pile of FINELY DICED white onion, translucent-looking solid ivory rectangular/irregular flakes, about10 tiny pieces, no perfect dice cubes, no beige blob. Cell8: a peeled QUARTER onion wedge, flat cut surfaces and a small curved layered side. Make the topological difference whole/half/quarter/slice/dice visually clear. No roots on the prepared slice, chunk or dice.",
+      "referenceImages": [
+        "asset_TLZFe7HantuJekoM2iyZdKWn",
+        "asset_G1Kdu7XUXe93PFy1M4TEPSsu",
+        "asset_moMYcg3v2PT66CxJ4hcccnm5"
+      ],
+      "width": 1536,
+      "height": 768,
+      "quality": "high",
+      "background": "transparent",
+      "numOutputs": 1
+    },
+    "quote": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"dry_run\": true,\n  \"model_id\": \"model_openai-gpt-image-2-5-sunburst\",\n  \"job\": {},\n  \"creativeUnitsCost\": 13,\n  \"creativeUnitsDiscount\": 0\n}"
+        }
+      ],
+      "structuredContent": {
+        "dry_run": true,
+        "model_id": "model_openai-gpt-image-2-5-sunburst",
+        "job": {},
+        "creativeUnitsCost": 13,
+        "creativeUnitsDiscount": 0
+      }
+    },
+    "job": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"model_id\": \"model_openai-gpt-image-2-5-sunburst\",\n  \"job_id\": \"job_GwztTP6T9zPiTXhWcgrVdSu2\",\n  \"status\": \"in-progress\",\n  \"message\": \"Job started (status 'in-progress'); no outputs yet. When you need them, call jobs_wait with job_ids including 'job_GwztTP6T9zPiTXhWcgrVdSu2' (one call waits on up to 32 jobs).\"\n}"
+        }
+      ],
+      "structuredContent": {
+        "model_id": "model_openai-gpt-image-2-5-sunburst",
+        "job_id": "job_GwztTP6T9zPiTXhWcgrVdSu2",
+        "status": "in-progress",
+        "message": "Job started (status 'in-progress'); no outputs yet. When you need them, call jobs_wait with job_ids including 'job_GwztTP6T9zPiTXhWcgrVdSu2' (one call waits on up to 32 jobs)."
+      }
+    }
+  },
+  "scallion": {
+    "parameters": {
+      "prompt": "Create an original production sprite atlas for Harts' Restaurant cooking game. The supplied onion and green-onion inventory PNGs are ACTUAL style and ingredient references, not objects to copy together. Match their warm ivory, ochre skin, muted natural greens, dark wine-brown outline #2a1719, crisp stepped pixel clusters, upper-left lighting and clear 4-6 shade ramps. Use the potato pancake reference ONLY for warm pixel rendering. No plates or menu illustrations. A practical coarse pixel-art cooking sprite, not photorealism, painting, vector, 3D, or fine AI noise.\n\nEXACT layout: 1536 x 768 transparent PNG, 4 columns by 2 rows, each cell384x384, 8 separately centered isolated sprites. Read cells left-to-right, top row first. Each sprite stays inside its cell with 32px clear padding, no overlapping cells. Each object uses a crisp virtual pixel grid, about 64x64 logical pixels per cell enlarged6x. Solid opaque color blocks with discrete hard edges. Use a thin outline one logical pixel thick, not a heavy black sticker border. Same 3/4 overhead camera in every cell. Truly empty alpha background. No labels, numbers, hands, knives, board, bowl, scenery, shadows outside the object, frames or grid lines.\n\nONE Korean DAEPA / large green onion, not a bulb onion or leek bundle. Natural long white cylindrical stalk transitions through pale green into three tapered tubular green leaves. Horizontal orientation in every whole-stalk cell: LEAVES LEFT, white BASE RIGHT. Cell1: whole daepa with small dry root tuft on RIGHT, three naturally separated tapered green leaves LEFT, a SINGLE connected stalk (not a bunch of scallions), about300px wide, white part thin and straight, not a bulb. Cell2: exactly same daepa with root and wilted outer skin removed, clean white base at RIGHT, leaves LEFT, unchanged proportions. Cell3: one short WHITE stalk section, horizontal cylinder, pale layered wall around visibly hollow opening at its RIGHT end. Cell4: one short GREEN hollow leaf tube, darker green surface, opening at RIGHT, not a solid green bean. Cell5: one thin WHITE pale-green scallion ring, elliptical 3/4 cross-section, finely nested white layers around a small visible central hollow, no solid center disk. Cell6: one thin DARK GREEN scallion ring, elliptical cross-section with clearly open central hole, green wall. Cell7: one bias-cut WHITE-to-pale-green piece, long diagonal elliptical cross-section and hollow center, visibly longer than a ring. Cell8: one bias-cut DARK GREEN leaf piece, long diagonal elliptical opening with dark hollow center. All sections and rings are singles, no piles, no onion bulbs, no leaves added to rings.",
+      "referenceImages": [
+        "asset_TLZFe7HantuJekoM2iyZdKWn",
+        "asset_G1Kdu7XUXe93PFy1M4TEPSsu",
+        "asset_moMYcg3v2PT66CxJ4hcccnm5"
+      ],
+      "width": 1536,
+      "height": 768,
+      "quality": "high",
+      "background": "transparent",
+      "numOutputs": 1
+    },
+    "quote": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"dry_run\": true,\n  \"model_id\": \"model_openai-gpt-image-2-5-sunburst\",\n  \"job\": {},\n  \"creativeUnitsCost\": 13,\n  \"creativeUnitsDiscount\": 0\n}"
+        }
+      ],
+      "structuredContent": {
+        "dry_run": true,
+        "model_id": "model_openai-gpt-image-2-5-sunburst",
+        "job": {},
+        "creativeUnitsCost": 13,
+        "creativeUnitsDiscount": 0
+      }
+    },
+    "job": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"model_id\": \"model_openai-gpt-image-2-5-sunburst\",\n  \"job_id\": \"job_DQe9x2Zuz2q7GpUvdjRWGYwz\",\n  \"status\": \"in-progress\",\n  \"message\": \"Job started (status 'in-progress'); no outputs yet. When you need them, call jobs_wait with job_ids including 'job_DQe9x2Zuz2q7GpUvdjRWGYwz' (one call waits on up to 32 jobs).\"\n}"
+        }
+      ],
+      "structuredContent": {
+        "model_id": "model_openai-gpt-image-2-5-sunburst",
+        "job_id": "job_DQe9x2Zuz2q7GpUvdjRWGYwz",
+        "status": "in-progress",
+        "message": "Job started (status 'in-progress'); no outputs yet. When you need them, call jobs_wait with job_ids including 'job_DQe9x2Zuz2q7GpUvdjRWGYwz' (one call waits on up to 32 jobs)."
+      }
+    }
+  }
+}

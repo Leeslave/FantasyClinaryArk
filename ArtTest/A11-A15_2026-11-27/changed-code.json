@@ -1,0 +1,18 @@
+[
+  "Assets/RecipeLab/Dishes/ScenarioThirdArt.cs",
+  "Assets/RecipeLab/Dishes/ScenarioCookingSprites.cs",
+  "Assets/RecipeLab/Dishes/MapoArt.cs",
+  "Assets/RecipeLab/Dishes/GangDoenjangArt.cs",
+  "Assets/RecipeLab/Dishes/Miyeokguk.cs",
+  "Assets/RecipeLab/Dishes/TteokgukArt.cs",
+  "Assets/RecipeLab/Dishes/DongpoPorkArt.cs",
+  "Assets/RecipeLab/Dishes/Bossam.cs",
+  "Assets/RecipeLab/Dishes/Bolognese.cs",
+  "Assets/RecipeLab/Dishes/Bibimguksu.cs",
+  "Assets/RecipeLab/Dishes/Napolitan.cs",
+  "Assets/RecipeLab/Dishes/MashArt.cs",
+  "Assets/RecipeLab/Dishes/JokbalArt.cs",
+  "Assets/RecipeLab/Editor/ScenarioThirdStageAudit.cs",
+  "Assets/RecipeLab/Editor/ScenarioNextStageAudit.cs",
+  "Assets/RecipeLab/Dishes/KimchiJeonArt.cs"
+]

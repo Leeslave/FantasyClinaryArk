@@ -1,0 +1,70 @@
+{
+  "baselineCommit": "b7baf32",
+  "branch": "feature/intro-cutscene",
+  "simulation": {
+    "steps": 392,
+    "failures": 0,
+    "resultCardOverflows": 0
+  },
+  "payloadVerification": {
+    "verifiedAt": "2026-11-24T06:25:05.337Z",
+    "indexOnlyChanges": "Compression URL suffixes",
+    "loaderOnlyDifference": "wasmFileSize download progress metadata",
+    "finalLoaderSizeMatchesWasm": true,
+    "payloads": {
+      "data": {
+        "sha256": "8fa49ca0543cee869cd35f2285f46ecb000e7f85fb66b440c124443d2b420355",
+        "matches": true
+      },
+      "wasm": {
+        "sha256": "29edfb9d234a6fe6e596331f165bdd87bc8c94b41fcede3a7eb69698f67b474a",
+        "matches": true
+      },
+      "framework.js": {
+        "sha256": "05dc0ef2a939eb829311af40003a44de2ecb99003348a4471a70cd5144ec08e0",
+        "matches": true
+      }
+    }
+  },
+  "recordings": {
+    "C02": {
+      "file": "Recordings\\recipes\\C02_어제의_카레.mp4",
+      "durationSeconds": 120.0,
+      "minimumRecordedFps": 58.6,
+      "bytes": 3848919,
+      "scoreVisuallyConfirmed": 100
+    },
+    "C05": {
+      "file": "Recordings\\recipes\\C05_소힘줄_무_달걀_오뎅.mp4",
+      "durationSeconds": 108.866667,
+      "minimumRecordedFps": 59.3,
+      "bytes": 3397182,
+      "scoreVisuallyConfirmed": 100
+    },
+    "C23": {
+      "file": "Recordings\\recipes\\C23_니쿠자가.mp4",
+      "durationSeconds": 93.0,
+      "minimumRecordedFps": 59.1,
+      "bytes": 2882399,
+      "scoreVisuallyConfirmed": 100
+    },
+    "C27": {
+      "file": "Recordings\\recipes\\C27_돈가스_카레.mp4",
+      "durationSeconds": 106.533333,
+      "minimumRecordedFps": 59.4,
+      "bytes": 3621585,
+      "scoreVisuallyConfirmed": 100
+    }
+  },
+  "sourceSha256": {
+    "Assets/RecipeLab/Dishes/YesterdayCurry.cs": "5b87fa548efcfb7d30529019884375161e8d2c7d570bac3bb9611178ab973783",
+    "Assets/RecipeLab/Dishes/Oden.cs": "e3342bc95d037cc221bc1098570decc8fa5c4ad34949017ea3cb7fd0ef58c3b5",
+    "Assets/RecipeLab/Dishes/Nikujaga.cs": "5edf92f02975243d1826ee47cd4f8e7d9d17d4d3967f4ee773ad509839b22cc0",
+    "Assets/RecipeLab/Dishes/KatsuCurry.cs": "43f8d87054252df601084e73540f73a94f4e63afa6d4437b7933bf3a87ce881e",
+    "Assets/RecipeLab/Dishes/StewCourse.cs": "093cd1fa297ef8b938047259817226440d75e023d8f5647eeb3612ce67bb31a8",
+    "Assets/RecipeLab/Dishes/StewArt.cs": "05b49c124256f03fd4b3c97ddf9375d278b8c3f865322ae5fae3658eb0e89762",
+    "Assets/RecipeLab/Dishes/EggFriedRice.cs": "aedb52423216625c01760e867fd3ef8a049d1e8daf08ff3bec014e8caf499e65"
+  },
+  "editorTargetAfterWork": "Win64",
+  "editorTargetSwitchExitCode": 0
+}

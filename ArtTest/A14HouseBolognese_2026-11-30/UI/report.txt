@@ -1,0 +1,49 @@
+Scenario stage audit issues 0
+direct input probes: count/no-Up 100, hold immediate release 100, early release 35, explicit optional skip 100, timed cooking 100; issues 0
+missing garlic prep: garlic in pot 0
+rapid simmer actual accumulated minutes 6.75; no synthetic 120-minute grant
+A14 baseline step1 재료 손질 · 양파: 100, changedPixels 0
+A14 baseline step2 마늘 씻고 잘게 다지기: 100, changedPixels 0
+A14 baseline step3 소고기 풀어 갈색으로 볶기: 100, changedPixels 0
+A14 baseline step4 와인 넣고 충분히 졸이기: 100, changedPixels 0
+A14 baseline step5 양파·마늘 함께 볶기: 100, changedPixels 0
+A14 baseline step6 토마토홀 넣어 으깨기: 100, changedPixels 0
+A14 baseline step7 약불로 2시간 끓이기: 100, changedPixels 0
+A14 baseline step8 스파게티 삶고 면수 남기기: 100, changedPixels 0
+A14 baseline step9 소스·면·면수 함께 섞기: 100, changedPixels 0
+A14 baseline step10 접시에 담기: 100, changedPixels 0
+A14 normal step1 재료 손질 · 양파: 100, changedPixels 0
+A14 normal step2 마늘 씻고 잘게 다지기: 100, changedPixels 0
+STATE stage0: garlicPrep=6, oil=0, beef=0, brown=0.00, wine=0, wineMin=0.00, onion=0, garlic=0, tomato=0, crush=0, salt=0, simmer=0.00, addedWater=0, pasta=0, reserve=0, pastaPan=0, pastaWater=0, plated=0
+A14 normal step3 소고기 풀어 갈색으로 볶기: 100, changedPixels 0
+STATE stage1: garlicPrep=6, oil=15, beef=150, brown=5.60, wine=0, wineMin=0.00, onion=0, garlic=0, tomato=0, crush=0, salt=0, simmer=0.00, addedWater=0, pasta=0, reserve=0, pastaPan=0, pastaWater=0, plated=0
+A14 normal step4 와인 넣고 충분히 졸이기: 100, changedPixels 0
+STATE stage2: garlicPrep=6, oil=15, beef=150, brown=5.60, wine=50, wineMin=3.65, onion=0, garlic=0, tomato=0, crush=0, salt=0, simmer=0.00, addedWater=0, pasta=0, reserve=0, pastaPan=0, pastaWater=0, plated=0
+A14 normal step5 양파·마늘 함께 볶기: 100, changedPixels 0
+STATE stage3: garlicPrep=6, oil=15, beef=150, brown=5.60, wine=50, wineMin=3.65, onion=60, garlic=10, tomato=0, crush=0, salt=0, simmer=0.00, addedWater=0, pasta=0, reserve=0, pastaPan=0, pastaWater=0, plated=0
+A14 normal step6 토마토홀 넣어 으깨기: 100, changedPixels 0
+STATE stage4: garlicPrep=6, oil=15, beef=150, brown=5.60, wine=50, wineMin=3.65, onion=60, garlic=10, tomato=200, crush=6, salt=2, simmer=0.00, addedWater=0, pasta=0, reserve=0, pastaPan=0, pastaWater=0, plated=0
+explicit UI confirmation A14 step7: water0:수분 확인 · 필요하면 물20ml씩 · 추가 없음
+explicit UI confirmation A14 step7: water1:수분 확인 · 필요하면 물20ml씩 · 추가 없음
+explicit UI confirmation A14 step7: water2:수분 확인 · 필요하면 물20ml씩 · 추가 없음
+explicit UI confirmation A14 step7: finalSalt:마지막 간 · 부족할 때만 소금0.25g · 추가 없음
+A14 normal step7 약불로 2시간 끓이기: 100, changedPixels 0
+STATE stage5: garlicPrep=6, oil=15, beef=150, brown=5.60, wine=50, wineMin=3.65, onion=60, garlic=10, tomato=200, crush=6, salt=2, simmer=126.00, addedWater=0, pasta=0, reserve=0, pastaPan=0, pastaWater=0, plated=0
+A14 normal step8 스파게티 삶고 면수 남기기: 100, changedPixels 0
+STATE stage6: garlicPrep=6, oil=15, beef=150, brown=5.60, wine=50, wineMin=3.65, onion=60, garlic=10, tomato=200, crush=6, salt=2, simmer=126.00, addedWater=0, pasta=100, reserve=50, pastaPan=0, pastaWater=0, plated=0
+explicit UI confirmation A14 step9: extraWater:뻑뻑하면 면수10ml씩 추가 · 추가 없음
+A14 normal step9 소스·면·면수 함께 섞기: 100, changedPixels 108
+STATE stage7: garlicPrep=6, oil=15, beef=150, brown=5.60, wine=50, wineMin=3.65, onion=60, garlic=10, tomato=200, crush=6, salt=2, simmer=126.00, addedWater=0, pasta=100, reserve=50, pastaPan=100, pastaWater=30, plated=0
+A14 normal step10 접시에 담기: 100, changedPixels 0
+STATE stage8: garlicPrep=6, oil=15, beef=150, brown=5.60, wine=50, wineMin=3.65, onion=60, garlic=10, tomato=200, crush=6, salt=2, simmer=126.00, addedWater=0, pasta=100, reserve=50, pastaPan=100, pastaWater=30, plated=1
+A14 cooking-no-input (prep automatic) step1 재료 손질 · 양파: 100, changedPixels 0
+A14 cooking-no-input (prep automatic) step2 마늘 씻고 잘게 다지기: 0, changedPixels 0
+A14 cooking-no-input (prep automatic) step3 소고기 풀어 갈색으로 볶기: 0, changedPixels 0
+A14 cooking-no-input (prep automatic) step4 와인 넣고 충분히 졸이기: 0, changedPixels 0
+A14 cooking-no-input (prep automatic) step5 양파·마늘 함께 볶기: 0, changedPixels 0
+A14 cooking-no-input (prep automatic) step6 토마토홀 넣어 으깨기: 0, changedPixels 0
+A14 cooking-no-input (prep automatic) step7 약불로 2시간 끓이기: 0, changedPixels 0
+A14 cooking-no-input (prep automatic) step8 스파게티 삶고 면수 남기기: 0, changedPixels 0
+A14 cooking-no-input (prep automatic) step9 소스·면·면수 함께 섞기: 0, changedPixels 0
+A14 cooking-no-input (prep automatic) step10 접시에 담기: 0, changedPixels 0
+SUMMARY A14: normal 100, no-input 10

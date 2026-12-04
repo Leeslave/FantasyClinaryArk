@@ -1,0 +1,90 @@
+Here is the result of "fetch" for the Page with URL https://app.notion.com/p/4282c768d7e48110a2d8c703e45a49d7 as of 2026-11-30T06:37:37.891Z:
+<page url="https://app.notion.com/p/4282c768d7e48110a2d8c703e45a49d7" icon="icons/fork-and-knife_gray">
+<ancestor-path>
+<parent-data-source url="collection://20b2c768-d7e4-8132-b4de-000b06b2d989" name="Recipes"/>
+<ancestor-2-database url="https://app.notion.com/p/20b2c768d7e481e888c5fcf4e7bb5118" title=""/>
+<ancestor-3-page url="https://app.notion.com/p/20b2c768d7e4819bb877d3fadb2e52c8" title=""/>
+<ancestor-4-page url="https://app.notion.com/p/20b2c768d7e481a8b448dec45f04768a" title=""/>
+<ancestor-5-page url="https://app.notion.com/p/20b2c768d7e4802ba02aef2662e168d4" title="상현하우스 요리 레시피"/>
+</ancestor-path>
+<properties>
+{"Created time":"2026-11-30T06:37:37.865Z","Name":"볼로네제 파스타 (가게식 수제 소스)","Total Mins":150,"Total Mins (Label)":"formulaResult://20b2c768-d7e4-8132-b4de-000b06b2d989/4282c768-d7e4-8110-a2d8-c703e45a49d7/UGtJfA","url":"https://app.notion.com/p/4282c768d7e48110a2d8c703e45a49d7"}
+</properties>
+<iconMetadata>{"type":"icon","icon":{"name":"fork-and-knife","color":"gray"}}</iconMetadata>
+<content>
+가게에서 사용하는 조리법을 바탕으로 정리한 수제 볼로네제 파스타. 기존 <mention url="https://app.notion.com/p/2342c768d7e4803595eff2b7f375813d">볼로네제 파스타</mention> (시판 소스 사용)와 별개의 레시피.
+
+- 분량: 1인분
+- 소요 시간: 약 2시간 30분 (소스 끓이기 2시간)
+- 당근과 셀러리는 사용하지 않으며, 토마토 페이스트·스톡·허브도 추가하지 않는다.
+- 아래 계량은 가게의 실제 배합을 확인하기 전의 테스트용 권장량이다.
+
+## Ingredients
+
+---
+
+| 재료 | 1인분 |
+| --- | --- |
+| 스파게티면 (건면) | 100g |
+| 다진 소고기 | 150g |
+| 토마토홀 | 200g |
+| 양파 | 60g |
+| 다진 마늘 | 10g |
+| 레드와인 | 50ml |
+| 올리브오일 | 15ml |
+| 소금 | 약 2g (소스 간) |
+| 후추 | 0.5g |
+| 면수 | 30\~50ml |
+
+## Instructions
+
+---
+
+### 소스 만들기
+
+1. 양파와 마늘을 잘게 다진다. (5분)
+2. 냄비에 올리브오일을 두르고 다진 고기와 후추를 넣어 수분이 날아가고 갈색이 나도록 볶는다. (5\~7분)
+3. 레드와인을 넣고 알코올 향이 줄어들도록 충분히 졸인다. (3\~5분)
+4. 다진 마늘과 양파를 넣고 함께 볶는다. 마늘이 타지 않도록 주의한다. (5분)
+5. 토마토홀과 통조림 속 토마토즙을 넣고 주걱으로 으깨준다. (2분)
+6. 소금을 넣고 약불에서 2시간 끓인다. 주기적으로 저어 눌어붙지 않게 한다.
+7. 최종 농도와 소금 간을 조절한다.
+
+### 파스타 조리
+
+1. 끓는 소금물에 스파게티면 100g을 삶는다.
+2. 팬에 완성된 볼로네제 소스를 넣고 가열한다.
+3. 삶은 면과 면수 30\~50ml를 넣는다.
+4. 중불에서 1\~2분간 섞어 소스가 면에 고루 묻게 한다.
+5. 접시에 담아 완성한다.
+
+## Notes
+
+---
+
+- 끓이는 동안 수분이 지나치게 증발하면 물을 소량씩 보충한다.
+- 소금 간은 소스가 졸아든 후 최종 조절한다.
+- 1인분만 2시간 끓이면 수분 관리가 어려울 수 있으므로 작은 냄비를 쓰거나 5\~10인분씩 만들어 신속하게 냉각한 뒤 소분 냉동하는 것을 권장한다.
+- 정확한 고기 종류와 재료 배합, 완성 소스 중량은 실제 가게 레시피 확인 후 조정한다.
+</content>
+</page>
+
+<parent-data-source-schema url="collection://20b2c768-d7e4-8132-b4de-000b06b2d989">
+The SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.
+These columns are read-only, so don't set them: "Created time".
+<sqlite-table>
+CREATE TABLE IF NOT EXISTS "collection://20b2c768-d7e4-8132-b4de-000b06b2d989" (
+	url TEXT UNIQUE,
+	createdTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.
+	"Course" TEXT, -- JSON array with zero or more of ["Breakfast", "Lunch", "Dinner", "Snack", "Drink"]
+	"Day" TEXT, -- JSON array with zero or more of ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+	"Tags" TEXT, -- JSON array with zero or more of ["High Protein", "Low Fat", "Low Carb", "Collaboration"]
+	"Created time" TEXT NOT NULL, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.
+	"Cuisines" TEXT, -- JSON array of page URLs relating to {{collection://20b2c768-d7e4-813f-a953-000b19837782}} data source, you must "view" {{collection://20b2c768-d7e4-813f-a953-000b19837782}} to query this column
+	"Ingredients" TEXT, -- JSON array of page URLs relating to {{collection://20b2c768-d7e4-8169-b109-000b6ce943f6}} data source, you must "view" {{collection://20b2c768-d7e4-8169-b109-000b6ce943f6}} to query this column
+	"Rating" TEXT, -- one of ["★", "★★", "★★★", "★★★★", "★★★★★"]
+	"Total Mins" FLOAT,
+	"Name" TEXT
+)
+</sqlite-table>
+</parent-data-source-schema>

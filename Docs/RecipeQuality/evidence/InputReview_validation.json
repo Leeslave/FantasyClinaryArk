@@ -1,0 +1,84 @@
+{
+  "baselineCommit": "b7baf32",
+  "branch": "feature/intro-cutscene",
+  "simulation": {
+    "recipes": 64,
+    "steps": 388,
+    "failures": 0,
+    "resultCardOverflows": 0
+  },
+  "manualAgentInput": {
+    "A02": {
+      "scope": "partial peel step only",
+      "stageScore": 51
+    },
+    "A04": {
+      "scope": "partial scallion cut and broth amount step; roasting skipped",
+      "stageScore": 45,
+      "waterMl": 520,
+      "tsuyuMl": 21
+    },
+    "B07": {
+      "scope": "first step only",
+      "stageScore": 100
+    },
+    "C24": {
+      "scope": "partial first step; not full completion",
+      "beforeTimeoutScore": 13,
+      "afterTimeoutScore": 27,
+      "differentInputProgress": true
+    }
+  },
+  "manualCueChecks": {
+    "inZone": "green pause cue observed",
+    "overTarget": "pink stop cue observed",
+    "timeout": "unfinished onion cutting note observed"
+  },
+  "recordings": {
+    "B07": {
+      "file": "Recordings/recipes/InputReview_B07_멜론.mp4",
+      "durationSeconds": 36.966667,
+      "minimumRecordedFps": 59.5,
+      "bytes": 1115005,
+      "scoreVisuallyConfirmed": 100,
+      "mode": "autoplay on final compressed build"
+    },
+    "C24": {
+      "file": "Recordings/recipes/InputReview_C24_야키소바.mp4",
+      "durationSeconds": 82.5,
+      "minimumRecordedFps": 59.4,
+      "bytes": 3233559,
+      "scoreVisuallyConfirmed": 100,
+      "mode": "autoplay on final compressed build"
+    }
+  },
+  "sourceSha256": {
+    "Assets/RecipeLab/Dishes/PhaseGame.cs": "4ce02d02ab9bfc6bff27b2252dfbc2ee1c2de123fc08ce45e0c10daa92daa571"
+  },
+  "payloadVerification": {
+    "verifiedAt": "2026-11-24T14:14:17.728Z",
+    "indexOnlyChanges": "Compression URL suffixes",
+    "loaderOnlyDifference": null,
+    "finalLoaderSizeMatchesWasm": true,
+    "payloads": {
+      "data": {
+        "sha256": "c5a5408b4aaa17ec82e40db64e2935efbe0d275574851fab0c1aa0ae3a91642e",
+        "matches": true
+      },
+      "wasm": {
+        "sha256": "457452577be06170e349ce698792dfe5c9026c972b532f0f8fc9c9dc4a3d89e8",
+        "matches": true
+      },
+      "framework.js": {
+        "sha256": "96587090ef894e6a6c10a47578988c2243146231c08ede0fb665d6d67373db9a",
+        "matches": true
+      }
+    }
+  },
+  "editorTargetAfterValidation": "Win64",
+  "nativeEditorExitCode": 0,
+  "humanPlaytest": false,
+  "independentReview": false,
+  "soundReview": false,
+  "developmentServerSha256": "7f8b71b72842e5fba0d1d0d6258a103350ed99d0e8d231e7ef6e1f62f9d6b668"
+}

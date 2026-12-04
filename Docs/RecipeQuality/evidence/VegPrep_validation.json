@@ -1,0 +1,585 @@
+{
+  "date": "2026-11-25",
+  "recipes": 64,
+  "steps": 404,
+  "simulation_failures": 0,
+  "result_card_overflows": 0,
+  "prep_recipes": 16,
+  "prep_score_normal": 100,
+  "prep_score_no_input": 0,
+  "prep_issue_count": 0,
+  "ui_screens": 5674,
+  "ui_label_checks": 145968,
+  "ui_overflows": 0,
+  "playback": [
+    {
+      "id": "A01",
+      "name": "가지튀김",
+      "success": 100,
+      "failure": 30
+    },
+    {
+      "id": "A02",
+      "name": "감자전",
+      "success": 99,
+      "failure": 26
+    },
+    {
+      "id": "A03",
+      "name": "강된장",
+      "success": 100,
+      "failure": 33
+    },
+    {
+      "id": "A04",
+      "name": "우동",
+      "success": 100,
+      "failure": 36
+    },
+    {
+      "id": "A05",
+      "name": "계란볶음밥",
+      "success": 100,
+      "failure": 26
+    },
+    {
+      "id": "A06",
+      "name": "김치전",
+      "success": 100,
+      "failure": 36
+    },
+    {
+      "id": "A07",
+      "name": "동파육",
+      "success": 100,
+      "failure": 34
+    },
+    {
+      "id": "A08",
+      "name": "된장술밥",
+      "success": 100,
+      "failure": 39
+    },
+    {
+      "id": "A09",
+      "name": "된장찌개",
+      "success": 100,
+      "failure": 41
+    },
+    {
+      "id": "A10",
+      "name": "떡국",
+      "success": 100,
+      "failure": 30
+    },
+    {
+      "id": "A11",
+      "name": "마파두부",
+      "success": 100,
+      "failure": 32
+    },
+    {
+      "id": "A12",
+      "name": "미역국",
+      "success": 100,
+      "failure": 39
+    },
+    {
+      "id": "A13",
+      "name": "보쌈",
+      "success": 100,
+      "failure": 36
+    },
+    {
+      "id": "A14",
+      "name": "볼로네제 파스타",
+      "success": 100,
+      "failure": 37
+    },
+    {
+      "id": "A15",
+      "name": "비빔국수",
+      "success": 100,
+      "failure": 26
+    },
+    {
+      "id": "A16",
+      "name": "소고기 솥밥",
+      "success": 100,
+      "failure": 33
+    },
+    {
+      "id": "A17",
+      "name": "스팸데리마요",
+      "success": 100,
+      "failure": 42
+    },
+    {
+      "id": "A18",
+      "name": "식빵 쿠키",
+      "success": 100,
+      "failure": 34
+    },
+    {
+      "id": "A19",
+      "name": "신라면 알리오올리오",
+      "success": 100,
+      "failure": 29
+    },
+    {
+      "id": "A20",
+      "name": "신전 떡볶이",
+      "success": 100,
+      "failure": 38
+    },
+    {
+      "id": "A21",
+      "name": "육전",
+      "success": 100,
+      "failure": 33
+    },
+    {
+      "id": "A22",
+      "name": "족발",
+      "success": 100,
+      "failure": 15
+    },
+    {
+      "id": "A23",
+      "name": "집코바",
+      "success": 100,
+      "failure": 37
+    },
+    {
+      "id": "A24",
+      "name": "짜장면 feat. 짜왕",
+      "success": 100,
+      "failure": 39
+    },
+    {
+      "id": "A25",
+      "name": "차돌짬뽕 feat 사리곰탕",
+      "success": 100,
+      "failure": 35
+    },
+    {
+      "id": "A26",
+      "name": "카나페",
+      "success": 100,
+      "failure": 37
+    },
+    {
+      "id": "A27",
+      "name": "탕수육",
+      "success": 100,
+      "failure": 34
+    },
+    {
+      "id": "A28",
+      "name": "풀드포크",
+      "success": 100,
+      "failure": 36
+    },
+    {
+      "id": "A29",
+      "name": "피자",
+      "success": 100,
+      "failure": 33
+    },
+    {
+      "id": "B01",
+      "name": "시저 샐러드",
+      "success": 100,
+      "failure": 38
+    },
+    {
+      "id": "B02",
+      "name": "육회",
+      "success": 100,
+      "failure": 28
+    },
+    {
+      "id": "B03",
+      "name": "화이트라구",
+      "success": 100,
+      "failure": 44
+    },
+    {
+      "id": "B04",
+      "name": "족발 타코",
+      "success": 100,
+      "failure": 24
+    },
+    {
+      "id": "B05",
+      "name": "유자샤베트",
+      "success": 100,
+      "failure": 30
+    },
+    {
+      "id": "B06",
+      "name": "연어 오차즈케",
+      "success": 100,
+      "failure": 29
+    },
+    {
+      "id": "B07",
+      "name": "과일",
+      "success": 100,
+      "failure": 35
+    },
+    {
+      "id": "B08",
+      "name": "티라미수",
+      "success": 100,
+      "failure": 44
+    },
+    {
+      "id": "C01",
+      "name": "01화 · 빨간 비엔나 소시지",
+      "success": 100,
+      "failure": 37
+    },
+    {
+      "id": "C02",
+      "name": "02화 · 어제의 카레",
+      "success": 100,
+      "failure": 37
+    },
+    {
+      "id": "C03",
+      "name": "03화 · 고양이 맘마",
+      "success": 100,
+      "failure": 34
+    },
+    {
+      "id": "C04",
+      "name": "04화 · 간장과 소스 — 전갱이 튀김",
+      "success": 100,
+      "failure": 35
+    },
+    {
+      "id": "C05",
+      "name": "05화 · 소힘줄·무·달걀 오뎅",
+      "success": 100,
+      "failure": 37
+    },
+    {
+      "id": "C06",
+      "name": "06화 · 낫토밥",
+      "success": 100,
+      "failure": 44
+    },
+    {
+      "id": "C07",
+      "name": "07화 · 구운 김과 흰쌀밥",
+      "success": 100,
+      "failure": 40
+    },
+    {
+      "id": "C08",
+      "name": "08화 · 명란젓 구이",
+      "success": 100,
+      "failure": 33
+    },
+    {
+      "id": "C09",
+      "name": "09화 · 카츠돈(돈가스 덮밥)",
+      "success": 100,
+      "failure": 40
+    },
+    {
+      "id": "C10",
+      "name": "10화 · 나폴리탄 스파게티",
+      "success": 100,
+      "failure": 33
+    },
+    {
+      "id": "C11",
+      "name": "11화 · 감자 샐러드",
+      "success": 100,
+      "failure": 28
+    },
+    {
+      "id": "C12",
+      "name": "12화 · 오이 누카즈케(쌀겨절임)",
+      "success": 100,
+      "failure": 35
+    },
+    {
+      "id": "C13",
+      "name": "13화 · 차갑게 썬 수박",
+      "success": 100,
+      "failure": 34
+    },
+    {
+      "id": "C14",
+      "name": "14화 · 봉지라면",
+      "success": 100,
+      "failure": 42
+    },
+    {
+      "id": "C15",
+      "name": "15화 · 회에 곁들이는 무채",
+      "success": 100,
+      "failure": 42
+    },
+    {
+      "id": "C16",
+      "name": "16화 · 히야지루(차가운 된장국)",
+      "success": 100,
+      "failure": 37
+    },
+    {
+      "id": "C17",
+      "name": "17화 · 달걀 샌드위치",
+      "success": 100,
+      "failure": 38
+    },
+    {
+      "id": "C18",
+      "name": "18화 · 꽁치 소금구이",
+      "success": 100,
+      "failure": 37
+    },
+    {
+      "id": "C19",
+      "name": "19화 · 오차즈케(차밥)",
+      "success": 100,
+      "failure": 41
+    },
+    {
+      "id": "C20",
+      "name": "21화 · 어니언링",
+      "success": 100,
+      "failure": 41
+    },
+    {
+      "id": "C21",
+      "name": "22화 · 바삭한 베이컨",
+      "success": 100,
+      "failure": 37
+    },
+    {
+      "id": "C22",
+      "name": "23화 · 굴튀김(카키후라이)",
+      "success": 100,
+      "failure": 38
+    },
+    {
+      "id": "C23",
+      "name": "24화 · 니쿠자가(고기감자조림)",
+      "success": 100,
+      "failure": 36
+    },
+    {
+      "id": "C24",
+      "name": "25화 · 소스 야키소바",
+      "success": 100,
+      "failure": 44
+    },
+    {
+      "id": "C25",
+      "name": "27화 · 게찜과 폰즈",
+      "success": 100,
+      "failure": 38
+    },
+    {
+      "id": "C26",
+      "name": "29화 · 일본식 커스터드 푸딩",
+      "success": 100,
+      "failure": 31
+    },
+    {
+      "id": "C27",
+      "name": "번외 · 돈가스 카레",
+      "success": 100,
+      "failure": 34
+    }
+  ],
+  "web_status": "succeeded; recorded and visually reviewed A03 success/failure, preparation/transition/results",
+  "limitations": [
+    "No independent or elementary-school participant test",
+    "Not a full manual playthrough of all recipes"
+  ],
+  "prep_blind_course_scores": [
+    {
+      "id": "A03",
+      "name": "강된장",
+      "steps": 8,
+      "no_input": 0,
+      "mashing": 0,
+      "slow": 84
+    },
+    {
+      "id": "A06",
+      "name": "김치전",
+      "steps": 8,
+      "no_input": 0,
+      "mashing": 0,
+      "slow": 74
+    },
+    {
+      "id": "A07",
+      "name": "동파육",
+      "steps": 10,
+      "no_input": 0,
+      "mashing": 0,
+      "slow": 73
+    },
+    {
+      "id": "A08",
+      "name": "된장술밥",
+      "steps": 9,
+      "no_input": 0,
+      "mashing": 0,
+      "slow": 79
+    },
+    {
+      "id": "A09",
+      "name": "된장찌개",
+      "steps": 7,
+      "no_input": 0,
+      "mashing": 0,
+      "slow": 85
+    },
+    {
+      "id": "A10",
+      "name": "떡국",
+      "steps": 9,
+      "no_input": 0,
+      "mashing": 0,
+      "slow": 82
+    },
+    {
+      "id": "A11",
+      "name": "마파두부",
+      "steps": 9,
+      "no_input": 0,
+      "mashing": 0,
+      "slow": 78
+    },
+    {
+      "id": "A13",
+      "name": "보쌈",
+      "steps": 8,
+      "no_input": 0,
+      "mashing": 0,
+      "slow": 73
+    },
+    {
+      "id": "A16",
+      "name": "소고기 솥밥",
+      "steps": 9,
+      "no_input": 0,
+      "mashing": 0,
+      "slow": 62
+    },
+    {
+      "id": "A20",
+      "name": "신전 떡볶이",
+      "steps": 8,
+      "no_input": 0,
+      "mashing": 0,
+      "slow": 79
+    },
+    {
+      "id": "A23",
+      "name": "집코바",
+      "steps": 8,
+      "no_input": 0,
+      "mashing": 0,
+      "slow": 82
+    },
+    {
+      "id": "A25",
+      "name": "차돌짬뽕",
+      "steps": 8,
+      "no_input": 0,
+      "mashing": 0,
+      "slow": 76
+    },
+    {
+      "id": "A27",
+      "name": "탕수육",
+      "steps": 8,
+      "no_input": 0,
+      "mashing": 0,
+      "slow": 75
+    },
+    {
+      "id": "A29",
+      "name": "피자",
+      "steps": 10,
+      "no_input": 0,
+      "mashing": 0,
+      "slow": 79
+    },
+    {
+      "id": "C10",
+      "name": "나폴리탄 스파게티",
+      "steps": 6,
+      "no_input": 0,
+      "mashing": 0,
+      "slow": 80
+    },
+    {
+      "id": "C27",
+      "name": "돈가스 카레",
+      "steps": 7,
+      "no_input": 0,
+      "mashing": 0,
+      "slow": 86
+    }
+  ],
+  "vegetable_recipe_audit": {
+    "total": 32,
+    "new_preparation": 16,
+    "existing_cutting": 14,
+    "optional_guidance": 2,
+    "already_cutting_ids": [
+      "A04",
+      "A05",
+      "A17",
+      "A24",
+      "A26",
+      "B04",
+      "B06",
+      "C02",
+      "C06",
+      "C09",
+      "C11",
+      "C20",
+      "C23",
+      "C24"
+    ],
+    "optional_ids": [
+      "C03",
+      "C14"
+    ]
+  },
+  "web_build": {
+    "size_mb": 142.0,
+    "seconds": 774.8550286,
+    "platform_before": "StandaloneWindows64",
+    "platform_restored": true
+  },
+  "videos": [
+    {
+      "file": "Recordings/recipes/VegPrep_A03_success.mp4",
+      "duration_seconds": 165.1,
+      "bytes": 5773335,
+      "recorded_min_fps": 59.2,
+      "observed_score": 100,
+      "prep_score": 100
+    },
+    {
+      "file": "Recordings/recipes/VegPrep_A03_failure.mp4",
+      "duration_seconds": 305.666667,
+      "bytes": 7955101,
+      "recorded_min_fps": 59.2,
+      "observed_score": 33,
+      "prep_score": 100
+    }
+  ]
+}

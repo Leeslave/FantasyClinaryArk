@@ -1,0 +1,262 @@
+{
+  "manifest": {
+    "scope": {
+      "team_id": "team_fbYDgyjzUAx5z3R8eWxH2Zkv",
+      "project_id": "proj_QqUWjtuMKTFZLkKe9Je3xrdP"
+    },
+    "model_id": "model_openai-gpt-image-2-5-sunburst",
+    "reference_asset": "asset_RpR58sh7PE8pHH68ohujvuMh",
+    "reference_local": "ArtTest/A01-A05_2026-11-27/actual-project-reference.png",
+    "recipes": {
+      "A06": {
+        "name": "김치전",
+        "cells": [
+          {
+            "name": "kimchi_whole",
+            "description": "one folded napa cabbage kimchi quarter, red pepper coating, distinct ivory layered ribs and frilly red leaves, horizontal"
+          },
+          {
+            "name": "kimchi_chopped",
+            "description": "small pile of chopped kimchi, short irregular red leaf strips and ivory ribs, NOT puree"
+          },
+          {
+            "name": "kimchi_coarse_piece",
+            "description": "one single broad chopped cabbage kimchi rib with attached red crinkled leaf"
+          },
+          {
+            "name": "kimchi_fine_piece",
+            "description": "one small irregular chopped kimchi leaf and pale rib fragment"
+          },
+          {
+            "name": "flour_bag",
+            "description": "plain unbranded cream flour bag, open top with flour visible, NO lettering"
+          },
+          {
+            "name": "juice_bowl",
+            "description": "small shallow blue ceramic bowl with dark red kimchi juice, 3/4 view"
+          },
+          {
+            "name": "batter_texture",
+            "description": "isolated flat irregular patch of smooth orange-red pancake batter, NO bowl, no vegetables"
+          },
+          {
+            "name": "pancake_texture",
+            "description": "isolated flat irregular patch of golden orange crisp pancake crust with red kimchi flakes, no green garnish, NO plate"
+          }
+        ],
+        "parameters": {
+          "prompt": "Production game sprite atlas for Harts Restaurant. Match the supplied actual project reference pixel art. Eight isolated ingredient/tool sprites in EXACT 4 columns x 2 rows, equally spaced 384x384 cells on a 1536x768 transparent canvas. Each object fully inside its cell, centered, max 280x260 pixels with wide EMPTY gutters. No background scene, cast shadows, hands, knives, arrows, labels, text, numbers, watermarks, UI or plates unless specified. Clean deliberate stepped pixel art, warm muted palette, 4-6 hard shade steps, dark #2a1719 one-logical-pixel outline, upper-left light, consistent slightly overhead 3/4 view. Draw with a coarse consistent logical pixel grid to survive nearest-neighbor reduction to 64px sprites. Objects of a state family must use EXACT same scale, silhouette, center and camera so they can blend during cooking. No extra ingredients. This is ingredient preparation/cooking art, NOT finished dish reward art. Read left to right, top row then bottom row. Cell 1: one folded napa cabbage kimchi quarter, red pepper coating, distinct ivory layered ribs and frilly red leaves, horizontal. Cell 2: small pile of chopped kimchi, short irregular red leaf strips and ivory ribs, NOT puree. Cell 3: one single broad chopped cabbage kimchi rib with attached red crinkled leaf. Cell 4: one small irregular chopped kimchi leaf and pale rib fragment. Cell 5: plain unbranded cream flour bag, open top with flour visible, NO lettering. Cell 6: small shallow blue ceramic bowl with dark red kimchi juice, 3/4 view. Cell 7: isolated flat irregular patch of smooth orange-red pancake batter, NO bowl, no vegetables. Cell 8: isolated flat irregular patch of golden orange crisp pancake crust with red kimchi flakes, no green garnish, NO plate.",
+          "referenceImages": [
+            "asset_RpR58sh7PE8pHH68ohujvuMh"
+          ],
+          "width": 1536,
+          "height": 768,
+          "quality": "high",
+          "background": "transparent",
+          "numOutputs": 1
+        }
+      },
+      "A07": {
+        "name": "동파육",
+        "cells": [
+          {
+            "name": "pork_raw",
+            "description": "one thick rectangular skin-on pork belly block, pale skin on TOP, ivory fat and pink meat layers on front, 3/4 view"
+          },
+          {
+            "name": "pork_blanched",
+            "description": "exact same block and pose, skin on TOP, grey-white blanched meat and pale fat, NO pink"
+          },
+          {
+            "name": "pork_seared_up",
+            "description": "same block skin TOP, golden seared skin, beige cut meat and ivory fat layers"
+          },
+          {
+            "name": "pork_seared_down",
+            "description": "same block TURNED OVER with meat side facing TOP and skin underneath, golden seared meat surface"
+          },
+          {
+            "name": "pork_braised_up",
+            "description": "same block skin TOP, mahogany soy-braised skin, browned meat and amber fat layers, soft slight gloss"
+          },
+          {
+            "name": "pork_braised_down",
+            "description": "same block TURNED OVER with brown meat side facing TOP, mahogany skin along BOTTOM, amber fat layers"
+          },
+          {
+            "name": "ginger",
+            "description": "one small fresh tan ginger knob, knobby shape, one pale yellow cut face, horizontal"
+          },
+          {
+            "name": "anise",
+            "description": "one single small brown eight-point star anise pod, overhead 3/4"
+          }
+        ],
+        "parameters": {
+          "prompt": "Production game sprite atlas for Harts Restaurant. Match the supplied actual project reference pixel art. Eight isolated ingredient/tool sprites in EXACT 4 columns x 2 rows, equally spaced 384x384 cells on a 1536x768 transparent canvas. Each object fully inside its cell, centered, max 280x260 pixels with wide EMPTY gutters. No background scene, cast shadows, hands, knives, arrows, labels, text, numbers, watermarks, UI or plates unless specified. Clean deliberate stepped pixel art, warm muted palette, 4-6 hard shade steps, dark #2a1719 one-logical-pixel outline, upper-left light, consistent slightly overhead 3/4 view. Draw with a coarse consistent logical pixel grid to survive nearest-neighbor reduction to 64px sprites. Objects of a state family must use EXACT same scale, silhouette, center and camera so they can blend during cooking. No extra ingredients. This is ingredient preparation/cooking art, NOT finished dish reward art. Read left to right, top row then bottom row. Cell 1: one thick rectangular skin-on pork belly block, pale skin on TOP, ivory fat and pink meat layers on front, 3/4 view. Cell 2: exact same block and pose, skin on TOP, grey-white blanched meat and pale fat, NO pink. Cell 3: same block skin TOP, golden seared skin, beige cut meat and ivory fat layers. Cell 4: same block TURNED OVER with meat side facing TOP and skin underneath, golden seared meat surface. Cell 5: same block skin TOP, mahogany soy-braised skin, browned meat and amber fat layers, soft slight gloss. Cell 6: same block TURNED OVER with brown meat side facing TOP, mahogany skin along BOTTOM, amber fat layers. Cell 7: one small fresh tan ginger knob, knobby shape, one pale yellow cut face, horizontal. Cell 8: one single small brown eight-point star anise pod, overhead 3/4.",
+          "referenceImages": [
+            "asset_RpR58sh7PE8pHH68ohujvuMh"
+          ],
+          "width": 1536,
+          "height": 768,
+          "quality": "high",
+          "background": "transparent",
+          "numOutputs": 1
+        }
+      },
+      "A08": {
+        "name": "된장술밥",
+        "cells": [
+          {
+            "name": "beef_raw",
+            "description": "ONE thin ruffled short beef belly slice, pink-red meat and white marbled fat, flat horizontal, NOT a steak or cube"
+          },
+          {
+            "name": "beef_cooked",
+            "description": "exact same thin ruffled slice, cooked grey-brown meat and translucent cream fat, browned curled edges"
+          },
+          {
+            "name": "zucchini_raw",
+            "description": "ONE Korean zucchini half-moon slice, pale flesh with tiny seeds, dark green skin only along curved edge"
+          },
+          {
+            "name": "zucchini_cooked",
+            "description": "same half-moon slice, softer pale yellow-green cooked flesh, dark olive curved skin edge"
+          },
+          {
+            "name": "tofu",
+            "description": "ONE soft ivory tofu cube, front and top faces, tiny pores, no garnish or sauce"
+          },
+          {
+            "name": "onion",
+            "description": "ONE small translucent ivory onion piece, visible curved layers, no plate"
+          },
+          {
+            "name": "egg_raw",
+            "description": "ONE loose flowing yellow beaten egg ribbon, irregular curved shape, NO bowl"
+          },
+          {
+            "name": "egg_cooked",
+            "description": "ONE loose cooked egg fold, yellow and white in broad delicate wrinkles, NOT a fried egg"
+          }
+        ],
+        "parameters": {
+          "prompt": "Production game sprite atlas for Harts Restaurant. Match the supplied actual project reference pixel art. Eight isolated ingredient/tool sprites in EXACT 4 columns x 2 rows, equally spaced 384x384 cells on a 1536x768 transparent canvas. Each object fully inside its cell, centered, max 280x260 pixels with wide EMPTY gutters. No background scene, cast shadows, hands, knives, arrows, labels, text, numbers, watermarks, UI or plates unless specified. Clean deliberate stepped pixel art, warm muted palette, 4-6 hard shade steps, dark #2a1719 one-logical-pixel outline, upper-left light, consistent slightly overhead 3/4 view. Draw with a coarse consistent logical pixel grid to survive nearest-neighbor reduction to 64px sprites. Objects of a state family must use EXACT same scale, silhouette, center and camera so they can blend during cooking. No extra ingredients. This is ingredient preparation/cooking art, NOT finished dish reward art. Read left to right, top row then bottom row. Cell 1: ONE thin ruffled short beef belly slice, pink-red meat and white marbled fat, flat horizontal, NOT a steak or cube. Cell 2: exact same thin ruffled slice, cooked grey-brown meat and translucent cream fat, browned curled edges. Cell 3: ONE Korean zucchini half-moon slice, pale flesh with tiny seeds, dark green skin only along curved edge. Cell 4: same half-moon slice, softer pale yellow-green cooked flesh, dark olive curved skin edge. Cell 5: ONE soft ivory tofu cube, front and top faces, tiny pores, no garnish or sauce. Cell 6: ONE small translucent ivory onion piece, visible curved layers, no plate. Cell 7: ONE loose flowing yellow beaten egg ribbon, irregular curved shape, NO bowl. Cell 8: ONE loose cooked egg fold, yellow and white in broad delicate wrinkles, NOT a fried egg.",
+          "referenceImages": [
+            "asset_RpR58sh7PE8pHH68ohujvuMh"
+          ],
+          "width": 1536,
+          "height": 768,
+          "quality": "high",
+          "background": "transparent",
+          "numOutputs": 1
+        }
+      },
+      "A09": {
+        "name": "된장찌개",
+        "cells": [
+          {
+            "name": "zucchini_raw",
+            "description": "ONE Korean zucchini half-moon slice, pale flesh with tiny seeds, dark green skin along curved edge"
+          },
+          {
+            "name": "zucchini_cooked",
+            "description": "same half-moon slice with softer pale yellow-green flesh and olive skin, visibly cooked"
+          },
+          {
+            "name": "onion_raw",
+            "description": "ONE small ivory onion chunk, visible curved layers, no plate"
+          },
+          {
+            "name": "onion_cooked",
+            "description": "same onion chunk, translucent pale amber, cooked layers"
+          },
+          {
+            "name": "tofu",
+            "description": "ONE soft ivory tofu cube, distinct top front side, tiny pores"
+          },
+          {
+            "name": "potato_raw",
+            "description": "ONE irregular peeled pale yellow potato chunk, angular cut faces, NOT a cube or ball"
+          },
+          {
+            "name": "potato_cooked",
+            "description": "same potato chunk, soft golden cream surface, slightly crumbly edges"
+          },
+          {
+            "name": "paste",
+            "description": "ONE coarse brown soybean paste dollop with small grains, NO bowl"
+          }
+        ],
+        "parameters": {
+          "prompt": "Production game sprite atlas for Harts Restaurant. Match the supplied actual project reference pixel art. Eight isolated ingredient/tool sprites in EXACT 4 columns x 2 rows, equally spaced 384x384 cells on a 1536x768 transparent canvas. Each object fully inside its cell, centered, max 280x260 pixels with wide EMPTY gutters. No background scene, cast shadows, hands, knives, arrows, labels, text, numbers, watermarks, UI or plates unless specified. Clean deliberate stepped pixel art, warm muted palette, 4-6 hard shade steps, dark #2a1719 one-logical-pixel outline, upper-left light, consistent slightly overhead 3/4 view. Draw with a coarse consistent logical pixel grid to survive nearest-neighbor reduction to 64px sprites. Objects of a state family must use EXACT same scale, silhouette, center and camera so they can blend during cooking. No extra ingredients. This is ingredient preparation/cooking art, NOT finished dish reward art. Read left to right, top row then bottom row. Cell 1: ONE Korean zucchini half-moon slice, pale flesh with tiny seeds, dark green skin along curved edge. Cell 2: same half-moon slice with softer pale yellow-green flesh and olive skin, visibly cooked. Cell 3: ONE small ivory onion chunk, visible curved layers, no plate. Cell 4: same onion chunk, translucent pale amber, cooked layers. Cell 5: ONE soft ivory tofu cube, distinct top front side, tiny pores. Cell 6: ONE irregular peeled pale yellow potato chunk, angular cut faces, NOT a cube or ball. Cell 7: same potato chunk, soft golden cream surface, slightly crumbly edges. Cell 8: ONE coarse brown soybean paste dollop with small grains, NO bowl.",
+          "referenceImages": [
+            "asset_RpR58sh7PE8pHH68ohujvuMh"
+          ],
+          "width": 1536,
+          "height": 768,
+          "quality": "high",
+          "background": "transparent",
+          "numOutputs": 1
+        }
+      },
+      "A10": {
+        "name": "떡국",
+        "cells": [
+          {
+            "name": "tteok_dry",
+            "description": "ONE white Korean sliced rice cake, long diagonal oval cut, flat smooth face and thin side edge, 3/4 view"
+          },
+          {
+            "name": "tteok_wet",
+            "description": "same rice cake slice, wet glossy surface and slightly translucent rim, soft white center"
+          },
+          {
+            "name": "beef_raw",
+            "description": "ONE small irregular bite-size soup beef piece, pink-red with a small ivory fat streak, NOT a meatball"
+          },
+          {
+            "name": "beef_cooked",
+            "description": "exact same bite-size soup beef, grey-brown with a light fat streak, fully cooked exterior"
+          },
+          {
+            "name": "egg_fold",
+            "description": "ONE long loose cooked egg ribbon, yellow and white broad soft folds, no other ingredients"
+          },
+          {
+            "name": "egg_shreds",
+            "description": "few small broken yellow and white cooked egg shreds, no other ingredients"
+          },
+          {
+            "name": "soy_bottle",
+            "description": "plain unbranded dark soy sauce bottle with simple cap, NO text or logo"
+          },
+          {
+            "name": "tteok_bag",
+            "description": "plain unbranded open bag with a few diagonal white rice cake slices visible, NO text or logo"
+          }
+        ],
+        "parameters": {
+          "prompt": "Production game sprite atlas for Harts Restaurant. Match the supplied actual project reference pixel art. Eight isolated ingredient/tool sprites in EXACT 4 columns x 2 rows, equally spaced 384x384 cells on a 1536x768 transparent canvas. Each object fully inside its cell, centered, max 280x260 pixels with wide EMPTY gutters. No background scene, cast shadows, hands, knives, arrows, labels, text, numbers, watermarks, UI or plates unless specified. Clean deliberate stepped pixel art, warm muted palette, 4-6 hard shade steps, dark #2a1719 one-logical-pixel outline, upper-left light, consistent slightly overhead 3/4 view. Draw with a coarse consistent logical pixel grid to survive nearest-neighbor reduction to 64px sprites. Objects of a state family must use EXACT same scale, silhouette, center and camera so they can blend during cooking. No extra ingredients. This is ingredient preparation/cooking art, NOT finished dish reward art. Read left to right, top row then bottom row. Cell 1: ONE white Korean sliced rice cake, long diagonal oval cut, flat smooth face and thin side edge, 3/4 view. Cell 2: same rice cake slice, wet glossy surface and slightly translucent rim, soft white center. Cell 3: ONE small irregular bite-size soup beef piece, pink-red with a small ivory fat streak, NOT a meatball. Cell 4: exact same bite-size soup beef, grey-brown with a light fat streak, fully cooked exterior. Cell 5: ONE long loose cooked egg ribbon, yellow and white broad soft folds, no other ingredients. Cell 6: few small broken yellow and white cooked egg shreds, no other ingredients. Cell 7: plain unbranded dark soy sauce bottle with simple cap, NO text or logo. Cell 8: plain unbranded open bag with a few diagonal white rice cake slices visible, NO text or logo.",
+          "referenceImages": [
+            "asset_RpR58sh7PE8pHH68ohujvuMh"
+          ],
+          "width": 1536,
+          "height": 768,
+          "quality": "high",
+          "background": "transparent",
+          "numOutputs": 1
+        }
+      }
+    }
+  },
+  "estimates": {
+    "A06": 12,
+    "A07": 12,
+    "A08": 12,
+    "A09": 12,
+    "A10": 12
+  },
+  "estimatedTotalCU": 60,
+  "reference_sha256": "fec2e64c49b33bda13662711aa9ef8bddc15f47027945b16121d485fe3108036"
+}

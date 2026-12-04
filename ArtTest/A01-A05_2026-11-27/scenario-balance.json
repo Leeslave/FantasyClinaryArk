@@ -1,0 +1,14 @@
+{
+  "checked_date_kst": "2026-11-27",
+  "source": "Scenario consumption_limit_get",
+  "consumption_cu": 612.5,
+  "member_unlimited": true,
+  "project_unlimited": true,
+  "effective_remaining": null,
+  "period": {
+    "start": "2026-11-06T14:22:48.000Z",
+    "end": "2026-12-06T14:22:48.000Z"
+  },
+  "actual_plan_balance": "not returned by connector; web page required login; not verified",
+  "additional_generation_cu_this_application": 0
+}

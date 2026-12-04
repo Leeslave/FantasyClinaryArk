@@ -1,0 +1,353 @@
+{
+  "date": "2026-11-25",
+  "recipes": [
+    {
+      "id": "A01",
+      "success": 100,
+      "failure": 30
+    },
+    {
+      "id": "A02",
+      "success": 99,
+      "failure": 26
+    },
+    {
+      "id": "A03",
+      "success": 100,
+      "failure": 26
+    },
+    {
+      "id": "A04",
+      "success": 100,
+      "failure": 36
+    },
+    {
+      "id": "A05",
+      "success": 100,
+      "failure": 26
+    },
+    {
+      "id": "A06",
+      "success": 100,
+      "failure": 38
+    },
+    {
+      "id": "A07",
+      "success": 100,
+      "failure": 35
+    },
+    {
+      "id": "A08",
+      "success": 100,
+      "failure": 38
+    },
+    {
+      "id": "A09",
+      "success": 100,
+      "failure": 39
+    },
+    {
+      "id": "A10",
+      "success": 100,
+      "failure": 29
+    },
+    {
+      "id": "A11",
+      "success": 100,
+      "failure": 26
+    },
+    {
+      "id": "A12",
+      "success": 100,
+      "failure": 39
+    },
+    {
+      "id": "A13",
+      "success": 100,
+      "failure": 37
+    },
+    {
+      "id": "A14",
+      "success": 100,
+      "failure": 37
+    },
+    {
+      "id": "A15",
+      "success": 100,
+      "failure": 26
+    },
+    {
+      "id": "A16",
+      "success": 100,
+      "failure": 35
+    },
+    {
+      "id": "A17",
+      "success": 100,
+      "failure": 42
+    },
+    {
+      "id": "A18",
+      "success": 100,
+      "failure": 34
+    },
+    {
+      "id": "A19",
+      "success": 100,
+      "failure": 29
+    },
+    {
+      "id": "A20",
+      "success": 100,
+      "failure": 40
+    },
+    {
+      "id": "A21",
+      "success": 100,
+      "failure": 33
+    },
+    {
+      "id": "A22",
+      "success": 100,
+      "failure": 15
+    },
+    {
+      "id": "A23",
+      "success": 100,
+      "failure": 38
+    },
+    {
+      "id": "A24",
+      "success": 100,
+      "failure": 39
+    },
+    {
+      "id": "A25",
+      "success": 100,
+      "failure": 30
+    },
+    {
+      "id": "A26",
+      "success": 100,
+      "failure": 37
+    },
+    {
+      "id": "A27",
+      "success": 100,
+      "failure": 38
+    },
+    {
+      "id": "A28",
+      "success": 100,
+      "failure": 36
+    },
+    {
+      "id": "A29",
+      "success": 100,
+      "failure": 26
+    },
+    {
+      "id": "B01",
+      "success": 100,
+      "failure": 38
+    },
+    {
+      "id": "B02",
+      "success": 100,
+      "failure": 28
+    },
+    {
+      "id": "B03",
+      "success": 100,
+      "failure": 44
+    },
+    {
+      "id": "B04",
+      "success": 100,
+      "failure": 24
+    },
+    {
+      "id": "B05",
+      "success": 100,
+      "failure": 30
+    },
+    {
+      "id": "B06",
+      "success": 100,
+      "failure": 29
+    },
+    {
+      "id": "B07",
+      "success": 100,
+      "failure": 35
+    },
+    {
+      "id": "B08",
+      "success": 100,
+      "failure": 44
+    },
+    {
+      "id": "C01",
+      "success": 100,
+      "failure": 37
+    },
+    {
+      "id": "C02",
+      "success": 100,
+      "failure": 37
+    },
+    {
+      "id": "C03",
+      "success": 100,
+      "failure": 34
+    },
+    {
+      "id": "C04",
+      "success": 100,
+      "failure": 35
+    },
+    {
+      "id": "C05",
+      "success": 100,
+      "failure": 37
+    },
+    {
+      "id": "C06",
+      "success": 100,
+      "failure": 44
+    },
+    {
+      "id": "C07",
+      "success": 100,
+      "failure": 40
+    },
+    {
+      "id": "C08",
+      "success": 100,
+      "failure": 33
+    },
+    {
+      "id": "C09",
+      "success": 100,
+      "failure": 40
+    },
+    {
+      "id": "C10",
+      "success": 100,
+      "failure": 39
+    },
+    {
+      "id": "C11",
+      "success": 100,
+      "failure": 28
+    },
+    {
+      "id": "C12",
+      "success": 100,
+      "failure": 35
+    },
+    {
+      "id": "C13",
+      "success": 100,
+      "failure": 34
+    },
+    {
+      "id": "C14",
+      "success": 100,
+      "failure": 42
+    },
+    {
+      "id": "C15",
+      "success": 100,
+      "failure": 42
+    },
+    {
+      "id": "C16",
+      "success": 100,
+      "failure": 37
+    },
+    {
+      "id": "C17",
+      "success": 100,
+      "failure": 38
+    },
+    {
+      "id": "C18",
+      "success": 100,
+      "failure": 37
+    },
+    {
+      "id": "C19",
+      "success": 100,
+      "failure": 41
+    },
+    {
+      "id": "C20",
+      "success": 100,
+      "failure": 41
+    },
+    {
+      "id": "C21",
+      "success": 100,
+      "failure": 37
+    },
+    {
+      "id": "C22",
+      "success": 100,
+      "failure": 38
+    },
+    {
+      "id": "C23",
+      "success": 100,
+      "failure": 36
+    },
+    {
+      "id": "C24",
+      "success": 100,
+      "failure": 44
+    },
+    {
+      "id": "C25",
+      "success": 100,
+      "failure": 38
+    },
+    {
+      "id": "C26",
+      "success": 100,
+      "failure": 31
+    },
+    {
+      "id": "C27",
+      "success": 100,
+      "failure": 35
+    }
+  ],
+  "input_check_issues": 0,
+  "ui_check_report": "Preview_UI_fit_report.txt",
+  "native_manual_buttons": "B07 success 100, failure 35, result retained, return button checked",
+  "web_build": "Succeeded, 142.0 MB, 00:13:00.5223292",
+  "recordings": [
+    {
+      "mode": "success",
+      "path": "Recordings\\recipes\\Preview_B07_success.mp4",
+      "seconds": 39.4,
+      "bytes": 1264774,
+      "min_logged_fps": 59.2,
+      "score": 100
+    },
+    {
+      "mode": "failure",
+      "path": "Recordings\\recipes\\Preview_B07_failure.mp4",
+      "seconds": 60.0,
+      "bytes": 1752144,
+      "min_logged_fps": 59.2,
+      "score": 35
+    }
+  ],
+  "not_verified": [
+    "all 64 recipes manually completed in browser",
+    "independent food identification",
+    "listening review",
+    "all failure animations visually reviewed"
+  ]
+}

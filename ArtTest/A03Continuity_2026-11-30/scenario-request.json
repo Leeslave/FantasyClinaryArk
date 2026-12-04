@@ -1,0 +1,62 @@
+{
+  "manifest": {
+    "scope": {
+      "team_id": "team_fbYDgyjzUAx5z3R8eWxH2Zkv",
+      "project_id": "proj_QqUWjtuMKTFZLkKe9Je3xrdP"
+    },
+    "model_id": "model_openai-gpt-image-2-5-sunburst",
+    "reference_asset": "asset_RpR58sh7PE8pHH68ohujvuMh",
+    "reference_local": "ArtTest/A01-A05_2026-11-27/actual-project-reference.png",
+    "recipes": {
+      "A03Fix": {
+        "name": "강된장 애호박 상태와 빈 뚝배기",
+        "cells": [
+          {
+            "name": "zucchini_whole",
+            "description": "one whole fresh Korean zucchini, short plump green squash with smooth light green skin, horizontal, tiny stem LEFT. Full vegetable about 280 pixels long"
+          },
+          {
+            "name": "zucchini_section",
+            "description": "ONE cylindrical one-third length section of the SAME zucchini, 100 pixels long, green curved skin and pale creamy seeded cut end on RIGHT, horizontal. NOT a whole squash"
+          },
+          {
+            "name": "zucchini_half_face",
+            "description": "ONE longitudinal half of that same SHORT one-third section, cut face UP: pale creamy green interior, subtle tiny immature seeds along length, curved dark green skin edge. 100 pixels long, about 60 pixels wide, horizontal"
+          },
+          {
+            "name": "zucchini_half_down",
+            "description": "same SHORT half section flat face DOWN: rounded curved light green skin faces UP, a tiny pale flat cut end visible RIGHT. 100 pixels long. NOT a long cucumber"
+          },
+          {
+            "name": "zucchini_plank",
+            "description": "ONE lengthwise 5mm thick plank cut from that SHORT half section. About 100 pixels long by 36 pixels wide, PALE CREAMY GREEN flesh, a narrow curved green skin edge on ONLY ONE long edge. Slightly curved corners following the squash. NOT a striped rectangle, lasagna, tile or layered pastry"
+          },
+          {
+            "name": "zucchini_stick",
+            "description": "ONE 5mm square matchstick cut from that SAME short plank, about 100 pixels long by 10 pixels wide, pale creamy green flesh, a very narrow green skin line along ONE edge. NO transverse stripes, no multiple layers, no stacking"
+          },
+          {
+            "name": "zucchini_dice",
+            "description": "ONE small 5mm zucchini dice about 20 by 18 pixels, creamy green flesh on top/front with a THIN green skin on ONE side only, slightly softened natural edges. NOT a long strip, not peas or a green solid cube"
+          },
+          {
+            "name": "pot_empty",
+            "description": "ONE EMPTY dark brown Korean earthenware ttukbaegi pot with small side handles and a broad oval mouth, slightly overhead 3/4 view. Black-brown glazed exterior, warm earthy rim, dark empty interior. NO FOOD, NO liquid, NO steam, NO burner"
+          }
+        ],
+        "parameters": {
+          "prompt": "Production sprite atlas for Harts Restaurant cooking game. Match actual project reference pixel art. EXACTLY 4 columns x 2 rows on a1536x768 transparent canvas, each384x384 cell. Put one isolated object in each cell center with wide EMPTY gutters. Coherent SAME zucchini across all preparation states: fresh pale creamy interior and green skin, short cylindrical 1/3 section, no decorative stripes. Flat hard-edged pixel clusters, warm muted palette, dark #2a1719 outline one logical pixel thick, 4-6 clear shade steps, upper-left light, slight overhead 3/4. Each logical pixel about6x6 output pixels, will be reduced by6 using nearest-neighbor. No text, numbers, labels, UI, hands, knives, boards, cast shadows, garnish, plates or extra food. NO photorealistic/blurred image. Respect relative physical dimensions specified; section is about ONE THIRD the length of the whole. Do not enlarge little pieces to fill a cell. Read left to right then bottom row: Cell1: one whole fresh Korean zucchini, short plump green squash with smooth light green skin, horizontal, tiny stem LEFT. Full vegetable about 280 pixels long. Cell2: ONE cylindrical one-third length section of the SAME zucchini, 100 pixels long, green curved skin and pale creamy seeded cut end on RIGHT, horizontal. NOT a whole squash. Cell3: ONE longitudinal half of that same SHORT one-third section, cut face UP: pale creamy green interior, subtle tiny immature seeds along length, curved dark green skin edge. 100 pixels long, about 60 pixels wide, horizontal. Cell4: same SHORT half section flat face DOWN: rounded curved light green skin faces UP, a tiny pale flat cut end visible RIGHT. 100 pixels long. NOT a long cucumber. Cell5: ONE lengthwise 5mm thick plank cut from that SHORT half section. About 100 pixels long by 36 pixels wide, PALE CREAMY GREEN flesh, a narrow curved green skin edge on ONLY ONE long edge. Slightly curved corners following the squash. NOT a striped rectangle, lasagna, tile or layered pastry. Cell6: ONE 5mm square matchstick cut from that SAME short plank, about 100 pixels long by 10 pixels wide, pale creamy green flesh, a very narrow green skin line along ONE edge. NO transverse stripes, no multiple layers, no stacking. Cell7: ONE small 5mm zucchini dice about 20 by 18 pixels, creamy green flesh on top/front with a THIN green skin on ONE side only, slightly softened natural edges. NOT a long strip, not peas or a green solid cube. Cell8: ONE EMPTY dark brown Korean earthenware ttukbaegi pot with small side handles and a broad oval mouth, slightly overhead 3/4 view. Black-brown glazed exterior, warm earthy rim, dark empty interior. NO FOOD, NO liquid, NO steam, NO burner.",
+          "referenceImages": [
+            "asset_RpR58sh7PE8pHH68ohujvuMh"
+          ],
+          "width": 1536,
+          "height": 768,
+          "quality": "high",
+          "background": "transparent",
+          "numOutputs": 1
+        }
+      }
+    }
+  },
+  "reference_sha256": "fec2e64c49b33bda13662711aa9ef8bddc15f47027945b16121d485fe3108036"
+}

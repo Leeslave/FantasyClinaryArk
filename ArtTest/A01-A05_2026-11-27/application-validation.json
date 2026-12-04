@@ -1,0 +1,38 @@
+{
+  "tested_source_sha256": {
+    "Assets/PotatoPancake/Kitchen/KitchenPixels.cs": "16f089c5ed1ecbb56f097171fdfa0d21b67e716d9b315876150ad8ab5661995c",
+    "Assets/RecipeLab/RecipeLab.cs": "1fc67acb92d97599003b13a5038c15aa2e04652217b0d42edb06030034b343f6",
+    "Assets/RecipeLab/Dishes/ScenarioCookingSprites.cs": "fd96c83a5e0908c239ef04dc551ad2c850a11a0a178f0c06c2a9cd39bf090f39",
+    "Assets/RecipeLab/Dishes/EggplantFryArt.cs": "b93db3316e4f2d6dc628732c13b15b19281191224d1b2750014666f4719feae9",
+    "Assets/RecipeLab/Dishes/GangDoenjang.cs": "a5f8797e3c731c2e7939817b94c71a730d36c73a36704e8ba961144ec5e516dc",
+    "Assets/RecipeLab/Dishes/EggFriedRice.cs": "065159afa88d8e7d290d9bb89ec71c39224913b457117d5b922f229c2e908800",
+    "Assets/RecipeLab/Dishes/EggFriedRiceArt.cs": "693d3533a703bdd58d50e47f1cd646f6b5bc483eb469c3cf7560259a99d6fa76",
+    "Assets/RecipeLab/Editor/ScenarioStageAudit.cs": "4baa330decb45a18dad0e20eee0bba2949fb20fb44202d57aa2a9e28eb622823",
+    "Assets/RecipeLab/Editor/ScenarioStageImporter.cs": "20e063281bcbe436991b54901c86161479db8b73920264170329ceb74a861ff7"
+  },
+  "qa_copy_matches_workspace": {
+    "Assets/PotatoPancake/Kitchen/KitchenPixels.cs": true,
+    "Assets/RecipeLab/RecipeLab.cs": true,
+    "Assets/RecipeLab/Dishes/ScenarioCookingSprites.cs": true,
+    "Assets/RecipeLab/Dishes/EggplantFryArt.cs": true,
+    "Assets/RecipeLab/Dishes/GangDoenjang.cs": true,
+    "Assets/RecipeLab/Dishes/EggFriedRice.cs": true,
+    "Assets/RecipeLab/Dishes/EggFriedRiceArt.cs": true,
+    "Assets/RecipeLab/Editor/ScenarioStageAudit.cs": true,
+    "Assets/RecipeLab/Editor/ScenarioStageImporter.cs": true
+  },
+  "protected_files_unchanged": [
+    "Assets/PotatoPancake/Kitchen/PotatoKitchen.cs",
+    "Assets/PotatoPancake/Kitchen/CookingGames.cs",
+    "Assets/PotatoPancake/Kitchen/UdonCookingGames.cs",
+    "Assets/PotatoPancake/Kitchen/FriedRiceCookingGames.cs",
+    "Assets/PotatoPancake/Kitchen/KitchenArt.cs",
+    "Assets/RecipeLab/RecipePilot.cs",
+    "Assets/RecipeLab/HartsRecipes.txt",
+    "ProjectSettings/ProjectSettings.asset"
+  ],
+  "scope": "isolated Unity6000.3.8f1 preview scene; actual RecipeLab/PotatoKitchen UI; normal/off-skin baseline/no-cooking-input(prep automatic)",
+  "png_count": 80,
+  "qa_report": "InGame/report.txt",
+  "additional_scenario_cu": 0
+}

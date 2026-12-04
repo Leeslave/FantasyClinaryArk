@@ -1,0 +1,121 @@
+Scenario stage audit issues 0
+direct input probes: count/no-Up 100, hold immediate release 100, early release 35, explicit optional skip 100, timed cooking 100; issues 0
+A03 baseline step1 재료 손질 · 채소 4종: 100, changedPixels 0
+A03 baseline step2 참기름에 고기 먼저 볶기: 100, changedPixels 0
+A03 baseline step3 양파 · 애호박 넣어 함께 볶기: 100, changedPixels 0
+A03 baseline step4 된장 · 고추장 넣고 약불에서 1분: 100, changedPixels 0
+A03 baseline step5 물 200ml 붓고 풀어 다진마늘: 100, changedPixels 0
+A03 baseline step6 두부 깍둑썰고 자작하게: 100, changedPixels 0
+A03 baseline step7 대파 · 청양고추 넣고 2분 더: 100, changedPixels 0
+A03 baseline step8 되직하게 졸이기: 100, changedPixels 0
+A03 normal step1 재료 손질 · 채소 4종: 100, changedPixels 0
+A03 normal step2 참기름에 고기 먼저 볶기: 100, changedPixels 2108
+A03 normal step3 양파 · 애호박 넣어 함께 볶기: 100, changedPixels 2537
+A03 normal step4 된장 · 고추장 넣고 약불에서 1분: 100, changedPixels 2514
+A03 normal step5 물 200ml 붓고 풀어 다진마늘: 100, changedPixels 2536
+A03 normal step6 두부 깍둑썰고 자작하게: 100, changedPixels 1037
+A03 normal step7 대파 · 청양고추 넣고 2분 더: 100, changedPixels 2573
+A03 normal step8 되직하게 졸이기: 100, changedPixels 2483
+A03 cooking-no-input (prep automatic) step1 재료 손질 · 채소 4종: 100, changedPixels 0
+A03 cooking-no-input (prep automatic) step2 참기름에 고기 먼저 볶기: 0, changedPixels 0
+A03 cooking-no-input (prep automatic) step3 양파 · 애호박 넣어 함께 볶기: 10, changedPixels 0
+A03 cooking-no-input (prep automatic) step4 된장 · 고추장 넣고 약불에서 1분: 0, changedPixels 0
+A03 cooking-no-input (prep automatic) step5 물 200ml 붓고 풀어 다진마늘: 0, changedPixels 0
+A03 cooking-no-input (prep automatic) step6 두부 깍둑썰고 자작하게: 0, changedPixels 0
+A03 cooking-no-input (prep automatic) step7 대파 · 청양고추 넣고 2분 더: 0, changedPixels 0
+A03 cooking-no-input (prep automatic) step8 되직하게 졸이기: 10, changedPixels 0
+SUMMARY A03: normal 100, no-input 15
+A05 baseline step1 대파 얇게 썰기: 100, changedPixels 0
+A05 baseline step2 식용유 3바퀴 · 파기름: 100, changedPixels 0
+A05 baseline step3 계란 3알 스크램블: 100, changedPixels 0
+A05 baseline step4 밥 넣고 볶기: 100, changedPixels 0
+A05 baseline step5 간장 5초 태우기: 100, changedPixels 0
+A05 baseline step6 선택 조미료와 3분 볶기: 100, changedPixels 0
+A05 baseline step7 그릇에 담기: 100, changedPixels 0
+A05 normal step1 대파 얇게 썰기: 100, changedPixels 0
+A05 normal step2 식용유 3바퀴 · 파기름: 100, changedPixels 0
+A05 normal step3 계란 3알 스크램블: 100, changedPixels 0
+A05 normal step4 밥 넣고 볶기: 100, changedPixels 0
+A05 normal step5 간장 5초 태우기: 100, changedPixels 0
+explicit UI confirmation A05 step6: 조미료 0g · 0:00 볶음 (실제 3분)
+A05 normal step6 선택 조미료와 3분 볶기: 100, changedPixels 0
+A05 normal step7 그릇에 담기: 100, changedPixels 0
+A05 cooking-no-input (prep automatic) step1 대파 얇게 썰기: 0, changedPixels 0
+A05 cooking-no-input (prep automatic) step2 식용유 3바퀴 · 파기름: 10, changedPixels 0
+A05 cooking-no-input (prep automatic) step3 계란 3알 스크램블: 0, changedPixels 0
+A05 cooking-no-input (prep automatic) step4 밥 넣고 볶기: 15, changedPixels 0
+A05 cooking-no-input (prep automatic) step5 간장 5초 태우기: 15, changedPixels 0
+A05 cooking-no-input (prep automatic) step6 선택 조미료와 3분 볶기: 15, changedPixels 0
+A05 cooking-no-input (prep automatic) step7 그릇에 담기: 0, changedPixels 0
+SUMMARY A05: normal 100, no-input 8
+A07 baseline step1 재료 손질 · 대파: 100, changedPixels 0
+A07 baseline step2 통삼겹살 큼직하게 썰기: 100, changedPixels 0
+A07 baseline step3 끓는 물에 5분 데치기: 100, changedPixels 0
+A07 baseline step4 데친 고기 씻기: 100, changedPixels 0
+A07 baseline step5 껍질·겉면 굽고 기름 빼기: 100, changedPixels 0
+A07 baseline step6 냄비에 고기·대파·생강·팔각: 100, changedPixels 0
+A07 baseline step7 간장·노추·설탕·맛술·물: 100, changedPixels 0
+A07 baseline step8 약불로 1시간 졸이며 뒤집기: 100, changedPixels 0
+A07 baseline step9 뚜껑 열고 걸쭉하게 졸이기: 100, changedPixels 0
+A07 baseline step10 담고 삶은계란 곁들이기: 100, changedPixels 0
+A07 normal step1 재료 손질 · 대파: 100, changedPixels 0
+A07 normal step2 통삼겹살 큼직하게 썰기: 100, changedPixels 4046
+A07 normal step3 끓는 물에 5분 데치기: 100, changedPixels 726
+A07 normal step4 데친 고기 씻기: 100, changedPixels 3699
+A07 normal step5 껍질·겉면 굽고 기름 빼기: 100, changedPixels 1877
+explicit UI confirmation A07 step6: 고기 4/4 · 대파 1대 · 생강 20g · 팔각 없음
+A07 normal step6 냄비에 고기·대파·생강·팔각: 100, changedPixels 1924
+A07 normal step7 간장·노추·설탕·맛술·물: 100, changedPixels 1508
+A07 normal step8 약불로 1시간 졸이며 뒤집기: 100, changedPixels 1629
+A07 normal step9 뚜껑 열고 걸쭉하게 졸이기: 100, changedPixels 1657
+explicit UI confirmation A07 step10: 고기 4/4 · 소스 2숟갈 · 삶은계란 없음
+A07 normal step10 담고 삶은계란 곁들이기: 100, changedPixels 1079
+A07 cooking-no-input (prep automatic) step1 재료 손질 · 대파: 100, changedPixels 0
+A07 cooking-no-input (prep automatic) step2 통삼겹살 큼직하게 썰기: 0, changedPixels 0
+A07 cooking-no-input (prep automatic) step3 끓는 물에 5분 데치기: 0, changedPixels 0
+A07 cooking-no-input (prep automatic) step4 데친 고기 씻기: 30, changedPixels 0
+A07 cooking-no-input (prep automatic) step5 껍질·겉면 굽고 기름 빼기: 15, changedPixels 0
+A07 cooking-no-input (prep automatic) step6 냄비에 고기·대파·생강·팔각: 20, changedPixels 0
+A07 cooking-no-input (prep automatic) step7 간장·노추·설탕·맛술·물: 15, changedPixels 0
+A07 cooking-no-input (prep automatic) step8 약불로 1시간 졸이며 뒤집기: 10, changedPixels 0
+A07 cooking-no-input (prep automatic) step9 뚜껑 열고 걸쭉하게 졸이기: 42, changedPixels 0
+A07 cooking-no-input (prep automatic) step10 담고 삶은계란 곁들이기: 20, changedPixels 0
+SUMMARY A07: normal 100, no-input 25
+A19 baseline step1 면 1분 덜 삶고 면수 남기기: 100, changedPixels 0
+A19 baseline step2 올리브유에 마늘 약불로 천천히: 100, changedPixels 0
+A19 baseline step3 페페론치노 살짝 볶기: 100, changedPixels 0
+A19 baseline step4 면수 · 분말스프 1/3봉 넣고 섞기: 100, changedPixels 0
+A19 baseline step5 면 넣고 중불에서 빠르게 섞기: 100, changedPixels 0
+A19 baseline step6 간 보고 스프 조금 더: 100, changedPixels 0
+A19 baseline step7 후추 · 파슬리 뿌려 마무리: 100, changedPixels 0
+A19 normal step1 면 1분 덜 삶고 면수 남기기: 100, changedPixels 0
+A19 normal step2 올리브유에 마늘 약불로 천천히: 100, changedPixels 0
+A19 normal step3 페페론치노 살짝 볶기: 100, changedPixels 0
+A19 normal step4 면수 · 분말스프 1/3봉 넣고 섞기: 100, changedPixels 0
+A19 normal step5 면 넣고 중불에서 빠르게 섞기: 100, changedPixels 0
+explicit UI confirmation A19 step6: 스프 합계 1/3봉
+A19 normal step6 간 보고 스프 조금 더: 100, changedPixels 0
+A19 normal step7 후추 · 파슬리 뿌려 마무리: 100, changedPixels 0
+A19 cooking-no-input (prep automatic) step1 면 1분 덜 삶고 면수 남기기: 0, changedPixels 0
+A19 cooking-no-input (prep automatic) step2 올리브유에 마늘 약불로 천천히: 0, changedPixels 0
+A19 cooking-no-input (prep automatic) step3 페페론치노 살짝 볶기: 10, changedPixels 0
+A19 cooking-no-input (prep automatic) step4 면수 · 분말스프 1/3봉 넣고 섞기: 0, changedPixels 0
+A19 cooking-no-input (prep automatic) step5 면 넣고 중불에서 빠르게 섞기: 10, changedPixels 0
+A19 cooking-no-input (prep automatic) step6 간 보고 스프 조금 더: 10, changedPixels 0
+A19 cooking-no-input (prep automatic) step7 후추 · 파슬리 뿌려 마무리: 10, changedPixels 0
+SUMMARY A19: normal 100, no-input 6
+C06 baseline step1 낫토를 30~50번 젓기: 100, changedPixels 0
+C06 baseline step2 간장 · 겨자 넣고 10번 더: 100, changedPixels 0
+C06 baseline step3 쪽파 송송 썰기: 100, changedPixels 0
+C06 baseline step4 밥에 낫토 · 쪽파 올리기: 100, changedPixels 0
+C06 normal step1 낫토를 30~50번 젓기: 100, changedPixels 0
+explicit UI confirmation C06 step2: 연겨자 (선택) · 없이
+C06 normal step2 간장 · 겨자 넣고 10번 더: 100, changedPixels 0
+C06 normal step3 쪽파 송송 썰기: 100, changedPixels 0
+explicit UI confirmation C06 step4: 김가루 (선택) · 없이
+C06 normal step4 밥에 낫토 · 쪽파 올리기: 100, changedPixels 0
+C06 cooking-no-input (prep automatic) step1 낫토를 30~50번 젓기: 20, changedPixels 0
+C06 cooking-no-input (prep automatic) step2 간장 · 겨자 넣고 10번 더: 0, changedPixels 0
+C06 cooking-no-input (prep automatic) step3 쪽파 송송 썰기: 0, changedPixels 0
+C06 cooking-no-input (prep automatic) step4 밥에 낫토 · 쪽파 올리기: 0, changedPixels 0
+SUMMARY C06: normal 100, no-input 5

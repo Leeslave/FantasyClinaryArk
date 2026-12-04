@@ -1,0 +1,12 @@
+{
+  "Assets/RecipeLab/Dishes/ScenarioCookingSprites.cs": "b5bfed9f048c4afca3aa561bd41f4303a9bcc70c087e602c2896be865bd7d1bb",
+  "Assets/RecipeLab/Dishes/ScenarioNextArt.cs": "bddb2bac63347e103bd67e5769868f6d1dae671ce38df4881586d61dfe7d911d",
+  "Assets/RecipeLab/Dishes/KimchiJeonArt.cs": "4d2cedc3826769c73bb37d59abec4af6f1174ca18e32dbf1520d12171003603f",
+  "Assets/RecipeLab/Dishes/DongpoPorkArt.cs": "795212496933f1faf72170e9b29e012806f713c35eb94c94511e249c92ca92dd",
+  "Assets/RecipeLab/Dishes/Sulbap.cs": "231541582f1e50724bca6ac5533d566902a9a20c28f56887f239c9e1dbff663c",
+  "Assets/RecipeLab/Dishes/DoenjangJjigae.cs": "f9f348b0bd96f6541c05c05045521df85b3bb5ef5b8cacf60f5ab5e2ad5d46aa",
+  "Assets/RecipeLab/Dishes/TteokgukArt.cs": "25726bec9eac6546fca327209a23d4d6b8c6699afd521b1accf78f1b771dc852",
+  "Assets/RecipeLab/Editor/ScenarioNextStageAudit.cs": "ddff49d784843c0c4c97f638589a544f9f8a8215b1da3bb53a42e0b25751afc9",
+  "Assets/RecipeLab/Editor/ScenarioStageAudit.cs": "477f2e7a298c6bb0ab2c3deb1e7487db80904f69e414592620968b926d227211",
+  "Assets/RecipeLab/Editor/ScenarioStageImporter.cs": "21c64a0fee6e4cf09add0f7bb3e50f84853f26f8a5c4a0f14c298ac4e47108f4"
+}

@@ -1,0 +1,23 @@
+{
+  "issues": 0,
+  "normalStepCount": 43,
+  "screenshots": 139,
+  "summaries": [
+    "SUMMARY A06: normal 100, no-input 19",
+    "SUMMARY A07: normal 100, no-input 25",
+    "SUMMARY A08: normal 100, no-input 13",
+    "SUMMARY A09: normal 100, no-input 14",
+    "SUMMARY A10: normal 100, no-input 21"
+  ],
+  "protectedFiles": {
+    "Assets/PotatoPancake/Kitchen/PotatoKitchen.cs": true,
+    "Assets/PotatoPancake/Kitchen/CookingGames.cs": true,
+    "Assets/PotatoPancake/Kitchen/UdonCookingGames.cs": true,
+    "Assets/PotatoPancake/Kitchen/FriedRiceCookingGames.cs": true,
+    "Assets/PotatoPancake/Kitchen/KitchenArt.cs": true,
+    "Assets/RecipeLab/RecipePilot.cs": true,
+    "Assets/RecipeLab/HartsRecipes.txt": true,
+    "ProjectSettings/ProjectSettings.asset": true
+  },
+  "knownExistingIssue": "A08/A09 Before fills missing earlier ingredients with normal values; no claim of full failure-state continuity."
+}

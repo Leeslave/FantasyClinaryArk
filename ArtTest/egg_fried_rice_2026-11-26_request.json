@@ -1,0 +1,37 @@
+{
+  "model_id": "model_openai-gpt-image-2-5-sunburst",
+  "scope": {
+    "team_id": "team_fbYDgyjzUAx5z3R8eWxH2Zkv",
+    "project_id": "proj_QqUWjtuMKTFZLkKe9Je3xrdP"
+  },
+  "references": [
+    {
+      "name": "GoldenPotatoPancake",
+      "path": "Assets/Resources/Business/Menus/GoldenPotatoPancake.png",
+      "asset_id": "asset_moMYcg3v2PT66CxJ4hcccnm5"
+    },
+    {
+      "name": "GenrokuUdon",
+      "path": "Assets/Resources/Business/Menus/GenrokuUdon.png",
+      "asset_id": "asset_yefPSbqqWWwgJ1WSwP1V8B5U"
+    },
+    {
+      "name": "GenrokuBeefUdon",
+      "path": "Assets/Resources/Business/Menus/GenrokuBeefUdon.png",
+      "asset_id": "asset_bUxqha7y27pY6UptYGhtvUVY"
+    }
+  ],
+  "parameters": {
+    "prompt": "Create ONE original egg fried rice menu icon for the Korean fantasy cooking game Harts' Restaurant. Use all three attached PNG images as actual visual references. This must belong to exactly the same food-icon set, not to a new illustration style.\n\nImage 1 (golden potato pancake) is the COMPOSITION reference: use its same shallow cream-colored ceramic plate, centered three-quarter camera, elliptical plate silhouette, empty margins and dish scale. Replace the pancake food completely with a modest mound of egg fried rice. Do not include any pancake, grated potato or extra side dish.\nImage 2 (plain udon) is the PIXEL STYLE reference, the most important guide: copy its visible stepped pixel clusters, coherent dot density, restrained dark wine-brown contour, distinct bands of light and shadow, and deliberately chunky pixel detailing. Do not include noodles, broth, chopsticks or its tall soup bowl.\nImage 3 (beef udon) is the PALETTE AND LIGHTING reference: warm ivory/cream highlights, golden yellow and amber food midtones, warm brown shadows and muted green scallions, upper-left light with darker lower-right edges. Keep saturation and tonal contrast consistent with this icon set. Do not include beef, noodles or broth.\n\nThe new food is Korean egg fried rice made from cooked rice, scrambled egg, chopped green scallion, a little soy sauce and cooking oil only. Clearly depict separate short ivory-to-light-golden rice grains, small irregular yellow scrambled-egg curds distributed throughout, and a few recognizable green scallion rings. No carrots, peas, corn, shrimp, ham, bacon, steak, whole fried egg, garnish leaves or unrelated toppings. The rice has a softly mounded, loose-grain silhouette, not a smooth solid dome or a pancake disk. Same plate shape as Image 1, with food extending a little higher than the pancake.\n\nThe supplied icons are 384x384. Render this icon as an EXACT 3x enlargement of that logical 384x384 pixel-art density inside a 1152x1152 output: one logical pixel is a sharp 3x3 square, and larger clusters use whole multiples of that block. At the final 384-pixel size, the full plate should span about x39 to x344 (305 pixels, roughly 80 percent of canvas width), centered near x192, with comfortable clear margins and the entire plate visible. Preserve the original three-quarter perspective and plate thickness. Food highlights must be discrete pixel color clusters, never photographic shine, airbrushed gradients or fine painterly noise.\n\nOne isolated dish only. Empty alpha margins. Strong, clean stepped silhouette with solid opaque subject pixels and no translucent glow. No text, lettering, logo, border, UI, utensils, hands, characters, tabletop or scenery. Not photorealistic, not a smooth modern AI illustration, not vector art, not 3D render. Match the actual attached artwork closely.",
+    "referenceImages": [
+      "asset_moMYcg3v2PT66CxJ4hcccnm5",
+      "asset_yefPSbqqWWwgJ1WSwP1V8B5U",
+      "asset_bUxqha7y27pY6UptYGhtvUVY"
+    ],
+    "width": 1152,
+    "height": 1152,
+    "quality": "high",
+    "background": "transparent",
+    "numOutputs": 1
+  }
+}

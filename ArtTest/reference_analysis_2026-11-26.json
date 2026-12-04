@@ -1,0 +1,299 @@
+[
+  {
+    "name": "GoldenPotatoPancake",
+    "path": "Assets\\Resources\\Business\\Menus\\GoldenPotatoPancake.png",
+    "size": [
+      384,
+      384
+    ],
+    "bytes": 95824,
+    "sha256": "500cc038473e07cd5268cc04750076eafe7e076ee0539ca5e87ada393e54ae6e",
+    "bbox_alpha128": [
+      39,
+      91,
+      344,
+      292
+    ],
+    "alpha_intermediate_pixels": 588,
+    "opaque_color_bins": [
+      {
+        "rgb": [
+          224,
+          176,
+          144
+        ],
+        "count": 6513
+      },
+      {
+        "rgb": [
+          240,
+          208,
+          160
+        ],
+        "count": 3028
+      },
+      {
+        "rgb": [
+          240,
+          144,
+          16
+        ],
+        "count": 2541
+      },
+      {
+        "rgb": [
+          48,
+          16,
+          32
+        ],
+        "count": 2465
+      },
+      {
+        "rgb": [
+          240,
+          160,
+          32
+        ],
+        "count": 2103
+      },
+      {
+        "rgb": [
+          160,
+          96,
+          80
+        ],
+        "count": 2032
+      },
+      {
+        "rgb": [
+          240,
+          128,
+          16
+        ],
+        "count": 1959
+      },
+      {
+        "rgb": [
+          240,
+          176,
+          64
+        ],
+        "count": 1857
+      },
+      {
+        "rgb": [
+          240,
+          192,
+          112
+        ],
+        "count": 1692
+      },
+      {
+        "rgb": [
+          240,
+          192,
+          96
+        ],
+        "count": 1397
+      }
+    ]
+  },
+  {
+    "name": "GenrokuUdon",
+    "path": "Assets\\Resources\\Business\\Menus\\GenrokuUdon.png",
+    "size": [
+      384,
+      384
+    ],
+    "bytes": 96850,
+    "sha256": "2fa5a09b59e1bfbe06226fd03b694c8a7561d056da052ef44268dfabbb8dc066",
+    "bbox_alpha128": [
+      39,
+      69,
+      344,
+      315
+    ],
+    "alpha_intermediate_pixels": 857,
+    "opaque_color_bins": [
+      {
+        "rgb": [
+          160,
+          128,
+          160
+        ],
+        "count": 6204
+      },
+      {
+        "rgb": [
+          240,
+          208,
+          176
+        ],
+        "count": 5376
+      },
+      {
+        "rgb": [
+          48,
+          16,
+          32
+        ],
+        "count": 4622
+      },
+      {
+        "rgb": [
+          240,
+          208,
+          144
+        ],
+        "count": 4499
+      },
+      {
+        "rgb": [
+          80,
+          64,
+          128
+        ],
+        "count": 4106
+      },
+      {
+        "rgb": [
+          176,
+          96,
+          32
+        ],
+        "count": 2636
+      },
+      {
+        "rgb": [
+          80,
+          80,
+          128
+        ],
+        "count": 2532
+      },
+      {
+        "rgb": [
+          64,
+          64,
+          112
+        ],
+        "count": 2285
+      },
+      {
+        "rgb": [
+          224,
+          144,
+          64
+        ],
+        "count": 2008
+      },
+      {
+        "rgb": [
+          80,
+          64,
+          112
+        ],
+        "count": 1791
+      }
+    ]
+  },
+  {
+    "name": "GenrokuBeefUdon",
+    "path": "Assets\\Resources\\Business\\Menus\\GenrokuBeefUdon.png",
+    "size": [
+      384,
+      384
+    ],
+    "bytes": 108975,
+    "sha256": "462236025711aba67fdb5907686b9fd6642964a2f1ede951f0e7a112550405a1",
+    "bbox_alpha128": [
+      39,
+      67,
+      344,
+      317
+    ],
+    "alpha_intermediate_pixels": 693,
+    "opaque_color_bins": [
+      {
+        "rgb": [
+          64,
+          64,
+          128
+        ],
+        "count": 5151
+      },
+      {
+        "rgb": [
+          64,
+          64,
+          112
+        ],
+        "count": 4711
+      },
+      {
+        "rgb": [
+          48,
+          16,
+          32
+        ],
+        "count": 4664
+      },
+      {
+        "rgb": [
+          192,
+          144,
+          176
+        ],
+        "count": 2891
+      },
+      {
+        "rgb": [
+          240,
+          192,
+          176
+        ],
+        "count": 2645
+      },
+      {
+        "rgb": [
+          80,
+          64,
+          128
+        ],
+        "count": 2593
+      },
+      {
+        "rgb": [
+          240,
+          208,
+          160
+        ],
+        "count": 1366
+      },
+      {
+        "rgb": [
+          192,
+          144,
+          160
+        ],
+        "count": 1167
+      },
+      {
+        "rgb": [
+          96,
+          80,
+          144
+        ],
+        "count": 1157
+      },
+      {
+        "rgb": [
+          240,
+          176,
+          176
+        ],
+        "count": 1037
+      }
+    ]
+  }
+]
