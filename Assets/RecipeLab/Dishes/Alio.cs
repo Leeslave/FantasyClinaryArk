@@ -97,7 +97,7 @@ namespace FantasyClinaryArk
                 {
                     Name = "간 보고 스프 조금 더", Time = 40, Stove = true, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new AlTasteGame(k, s),
-                    Desc = "면 한 가닥을 맛보고, 싱거우면 분말스프를 조금 더 넣어요. 1/3봉이면 조금 싱거워서, '조금 더'를 1/6봉(합계 1/2봉)으로 정했어요.",
+                    Desc = "면 한 가닥을 맛보고, 싱거우면 분말스프를 조금 더 넣어요. 1/3봉으로 간이 맞으면 더 넣지 않아도 돼요. 추가는 1/6봉까지 선택이에요.",
                     Hint = "맛보기 1번 → 싱거우면 스프 1번(1/6봉)", Clue = "원문 6 · 간을 보고 부족하면 라면스프를 조금 더 추가합니다"
                 },
                 new PotatoKitchen.StepDef
@@ -918,7 +918,7 @@ namespace FantasyClinaryArk
     }
 
     // ====================================================================== 6. 간 보고 스프 조금 더
-    internal sealed class AlTasteGame : AlGame
+    internal sealed class AlTasteGame : AlGame, IFlowConfirm
     {
         private static readonly Vector2 SachetAt = new Vector2(282, 140), ForkAt = new Vector2(282, 76);
         private bool addPhase;
@@ -939,13 +939,16 @@ namespace FantasyClinaryArk
                 addPhase = true;
                 wait = .45f;
             }
-            else if (addPhase && Settled(adds, .9f))
-                End();
+
         }
 
-        public override void Down(Vector2 p) => Submit();
+        public override void Down(Vector2 p) => AddOnce();
+        public bool CanConfirm => !Done && addPhase;
+        public string ConfirmLabel => "간 맞추기 완료 · 다음";
+        public void ConfirmFlow() { if(CanConfirm) End(); }
+        public override void Submit() { if(CanConfirm) ConfirmFlow(); else AddOnce(); }
 
-        public override void Submit()
+        private void AddOnce()
         {
             if (Done || wait > 0)
                 return;
@@ -973,8 +976,8 @@ namespace FantasyClinaryArk
 
         private void End()
         {
-            int score = adds == 1 ? 100 : adds == 2 ? 70 : 40;
-            Grade(score, score >= 90 ? "맛을 보고 스프를 1/6봉 더해 간이 딱 맞았어요(합계 1/2봉)" : adds > 1 ? "스프를 너무 넣어 짜요" : "아직 싱거워요");
+            int score = tastes == 1 && adds <= 1 ? 100 : adds == 2 ? 70 : 40;
+            Grade(score, score >= 90 ? (adds == 0 ? "맛을 보고 1/3봉으로 마무리했어요" : "맛을 보고 1/6봉만 더했어요") : adds > 1 ? "스프를 너무 넣어 짜요" : "아직 싱거워요");
         }
 
         public override (int, string) Timeout()
@@ -987,14 +990,14 @@ namespace FantasyClinaryArk
 
         public override string Measure() => addPhase ? $"스프 합계 {AlState.SoupText(S.L.Powder)}" : "맛보기 전";
 
-        private string Taste => S.L.Powder < .42f ? "조금 싱거워요" : S.L.Powder < .58f ? "딱 좋아요" : "짜요";
+        private string Taste => S.L.Powder < .42f ? "기본 간 · 추가는 선택" : S.L.Powder < .58f ? "딱 좋아요" : "짜요";
 
         public override void Gauges(List<Gauge> list)
         {
             if (!addPhase)
                 list.Add(Zone("맛보기", tastes, 2, .9f, 1.1f, tastes > 0 ? Taste : "아직", "한 번"));
             else
-                list.Add(Zone("스프 조금 더", adds, 4, .9f, 1.1f, $"+{adds}/6봉 · {Taste}", "1/6봉"));
+                list.Add(Plain("스프 조금 더 (선택)", adds / 4f, $"+{adds}/6봉 · 완료로 확정"));
         }
 
         public override Callout? Shout => tastes > 0 && act > 0 ? new Callout(Taste, S.L.Powder < .42f ? "#ffd27a" : S.L.Powder < .58f ? "#a8dcb0" : "#ff9a8a") : (Callout?)null;

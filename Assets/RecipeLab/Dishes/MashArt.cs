@@ -160,6 +160,7 @@ namespace FantasyClinaryArk
         /// <summary>A length of cucumber lying on the board, sliced from the right end (<paramref name="cut"/> 0-1 gone).</summary>
         public static void Cucumber(PixelCanvas a, float x0, float x1, float cy, float r, float cut)
         {
+            if (ScenarioThirdArt.Cucumber(a, x0, x1, cy, r, cut)) return;
             float xe = x1 - (x1 - x0) * C01(cut);
             for (int y = Mathf.FloorToInt(cy - r - 1); y <= cy + r + 1; y++)
             for (int x = Mathf.FloorToInt(x0 - 2); x <= xe + 1; x++)
@@ -189,7 +190,7 @@ namespace FantasyClinaryArk
                     c = Mix(c, Hex("#6a9a40"), .5f);
                 if (Hash(x * 3, y * 5) < .06f)
                     light += .2f;
-                a.Blend(x, y, Shade(c, light, x, y));
+                a.Blend(x, y, ScenarioThirdArt.Grain(a, Shade(c, light, x, y), "A15", "01_cucumber_whole", (x - x0) / Mathf.Max(1, x1 - x0), (v + 1) / 2));
             }
         }
 

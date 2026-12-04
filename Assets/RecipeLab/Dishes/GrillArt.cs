@@ -10,6 +10,15 @@ namespace FantasyClinaryArk
     /// </summary>
     internal static class GrArt
     {
+        // The selected grill courses use the same wooden work surface as the other lab kitchens.
+        public static void Counter(PixelCanvas a)
+        {
+            for (int y = 84; y < 180; y++)
+            for (int x = 0; x < 320; x++)
+                a.Blend(x, y, y % 27 == 3 ? Hex("#663c29") :
+                    DongpoArt.Shade(Hex("#b8865a"), .76f + (Hash(x / 7, y / 3) - .5f) * .13f, x, y));
+        }
+
         public static readonly Vector2 PanC = new Vector2(124, 106), KnobAt = new Vector2(30, 156), ClockAt = new Vector2(36, 80);
         public const float PanRx = 64, PanRy = 25;
 

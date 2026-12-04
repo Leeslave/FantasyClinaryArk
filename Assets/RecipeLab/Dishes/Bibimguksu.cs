@@ -66,7 +66,7 @@ namespace FantasyClinaryArk
             course.Reset = s.Reset;
             course.DrawResult = (art, k) =>
             {
-                BnGame.Served(art, s, 160, 104, k.Time);
+                BnGame.Served(art, s, 88, 86, k.Time);
                 k.Parts.Draw(art);
             };
             course.Steps = new[]
@@ -176,7 +176,7 @@ namespace FantasyClinaryArk
                     float streak = Mathf.Sin(Mathf.Atan2(y - cy, (x - cx) * .4f) * 3 + Mathf.Sqrt(e) * 6 + swirl);
                     Color32 c = mix < 1 && streak > .3f ? Mix(col, red, .6f) : col;
                     float light = .82f - e * .18f + (y < cy - lry * .4f && Mathf.Abs(x - cx + lrx * .3f) < lrx * .2f ? .12f : 0);
-                    a.Blend(x, y, Shade(c, light, x, y));
+                    a.Blend(x, y, ScenarioThirdArt.Grain(a, Shade(c, light, x, y), "A15", "08_sauce_texture", (x - cx + lrx) / (lrx * 2), (y - cy + lry) / (lry * 2)));
                 }
 
                 // Chili flakes and garlic bits suspended in it once it is stirred together.
@@ -238,6 +238,7 @@ namespace FantasyClinaryArk
         /// </summary>
         public static void Bundle(PixelCanvas a, float cx, float cy, float len, int seed)
         {
+            if (ScenarioThirdArt.Is(a, "A15")) { ScenarioNextArt.Piece(a, "A15/06_somen_bundle", null, 0, cx, cy, len, 10); return; }
             int x0 = Mathf.RoundToInt(cx - len / 2), x1 = Mathf.RoundToInt(cx + len / 2), y0 = Mathf.RoundToInt(cy - 3);
             a.FillRect(x0 - 1, y0 - 1, x1 - x0 + 2, 8, Out);
             for (int y = 0; y < 6; y++)
@@ -265,7 +266,7 @@ namespace FantasyClinaryArk
             foreach (Vector2 p in pts)
                 a.Blend(Mathf.RoundToInt(p.x), Mathf.RoundToInt(p.y) + 1, dark, alpha * .85f);
             foreach (Vector2 p in pts)
-                a.Blend(Mathf.RoundToInt(p.x), Mathf.RoundToInt(p.y), Shade(col, .95f, (int)p.x, (int)p.y), alpha);
+                a.Blend(Mathf.RoundToInt(p.x), Mathf.RoundToInt(p.y), ScenarioThirdArt.Grain(a, Shade(col, .95f, (int)p.x, (int)p.y), "A15", "07_noodle_texture", Mathf.Repeat(p.x, 16) / 16, Mathf.Repeat(p.y, 8) / 8), alpha);
         }
 
         private static readonly List<Vector2> pts = new List<Vector2>();
@@ -364,6 +365,10 @@ namespace FantasyClinaryArk
                 // Later strips land nearer the middle and higher, so the pile mounds up.
                 float d = Mathf.Sqrt(Hash(i, 45 + seed)) * (1 - (float)i / Mathf.Max(1, strips) * .5f);
                 float ox = cx + (Hash(i, 47 + seed) - .5f) * 22 * spread * d, oy = cy + (Hash(49 + seed, i) - .5f) * 8 * spread * d - (float)i / Mathf.Max(1, strips) * 8 * spread;
+                if (ScenarioThirdArt.Is(a, "A15"))
+                {
+                    ScenarioNextArt.Piece(a, "A15/03_cucumber_strip", null, 0, ox, oy, len, 2, 1, ang * .5f); continue;
+                }
                 float cs = Mathf.Cos(ang), sn = Mathf.Sin(ang) * .5f;
                 for (float t = 0; t < len; t += .6f)
                 {
@@ -377,6 +382,7 @@ namespace FantasyClinaryArk
         /// <summary>A boiled egg cut in half, lying cut side up: firm white, a round golden yolk a little off centre.</summary>
         public static void EggHalf(PixelCanvas a, float cx, float cy, float k = 1)
         {
+            if (ScenarioThirdArt.Is(a, "A15")) { ScenarioNextArt.Piece(a, "A15/05_egg_half", null, 0, cx, cy, 11 * k, 8 * k); return; }
             float rx = 5.5f * k, ry = 3.8f * k;
             a.Ellipse(cx + 1, cy + 2, rx, ry * .8f, Rgba(0, 0, 0, .25f));
             for (int y = Mathf.FloorToInt(cy - ry - 1); y <= cy + ry + 1; y++)
@@ -399,7 +405,11 @@ namespace FantasyClinaryArk
         }
 
         /// <summary>A whole peeled boiled egg.</summary>
-        public static void Egg(PixelCanvas a, float cx, float cy, int seed) => MashArt.Egg(a, cx, cy, 6, 4.5f, 0, 1, seed);
+        public static void Egg(PixelCanvas a, float cx, float cy, int seed)
+        {
+            if (ScenarioThirdArt.Is(a, "A15")) ScenarioNextArt.Piece(a, "A15/04_egg_whole", null, 0, cx, cy, 12, 9);
+            else MashArt.Egg(a, cx, cy, 6, 4.5f, 0, 1, seed);
+        }
 
         // ------------------------------------------------------------------ bottles and dishes
 

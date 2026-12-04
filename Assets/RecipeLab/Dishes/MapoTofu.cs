@@ -79,8 +79,8 @@ namespace FantasyClinaryArk
                 {
                     Name = "두반장 1.5큰술 · 스톡 0.5국자", Time = 40, Stove = true, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new MpDobanGame(k, s),
-                    Desc = "두반장 1.5큰술을 넣어 기름에 볶고, 치킨스톡을 반 국자 부어요. '이게 맞나' 싶을 만큼 짜야 두부에 간이 맞아요.",
-                    Hint = "1번에 0.5큰술 · 두반장 3번 → 치킨스톡 반 국자 1번", Clue = "원문 4 · 두반장 1.5큰술, 치킨스톡 0.5국자 · 이게 맞나 싶을 정도로 짜야 함"
+                    Desc = "두반장 1.5큰술을 넣어 기름에 볶고, 제품 지침대로 희석한 닭육수 50ml를 부어요. 농축액을 반 국자 넣지 않아요. 두부와 섞은 뒤 간을 봐요.",
+                    Hint = "1번에 0.5큰술 · 두반장 3번 → 희석 육수 50ml 1번", Clue = "원문 4 · 두반장 1.5큰술, 치킨스톡 0.5국자 · 이게 맞나 싶을 정도로 짜야 함"
                 },
                 new PotatoKitchen.StepDef
                 {
@@ -93,7 +93,7 @@ namespace FantasyClinaryArk
                 {
                     Name = "전분물로 꾸덕하게", Time = 50, Stove = true, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new MpStarchGame(k, s),
-                    Desc = "원문에서 선택인 단계예요. 여기서는 꾸덕하게 만들려고 전분물 2큰술을 넣고, 소스가 꾸덕해지면 눌러요. 너무 오래 두면 떡져요.",
+                    Desc = "선택 전분물은 전분 1큰술과 찬물 1큰술을 섞어요. 다시 저어 조금씩 넣고, 소스가 꾸덕해지면 눌러요. 너무 오래 두면 떡져요.",
                     Hint = "전분물 2큰술 → 꾸덕해지면 누르기", Clue = "원문 6 · (선택) 전분물을 넣어서 꾸덕하게 만들어 줍니다"
                 },
                 new PotatoKitchen.StepDef

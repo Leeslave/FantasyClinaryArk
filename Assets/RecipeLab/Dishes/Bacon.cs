@@ -201,7 +201,7 @@ namespace FantasyClinaryArk
     // ====================================================================== 1. 찬 팬에 펼치기 · 중약불
     internal sealed class BcLayGame : BcGame
     {
-        private static readonly Vector2 PackAt = new Vector2(266, 92);
+        private static readonly Vector2 PackAt = new Vector2(266, 135);
 
         public BcLayGame(KitchenContext k, BcState s) : base(k, s)
         {
@@ -226,16 +226,19 @@ namespace FantasyClinaryArk
 
         public override void Art(PixelCanvas a)
         {
+            GrArt.Counter(a);
             GrArt.Stove(a, S.Fire, K.Time);
             int n = Mathf.Min(4, Mathf.FloorToInt(S.Laid));
             for (int i = 0; i < n; i++)
             {
+                if (Is("lay") && Acting && i == n - 1)
+                    continue;
                 Vector2 p = InPan(i);
                 Bacon.Strip(a, p.x, p.y, Len(0), 9, 0, 0, i * 3 + 1);
             }
 
             // An extra rasher laid on top overlaps the others.
-            if (S.Laid > 4)
+            if (S.Laid > 4 && !(Is("lay") && Acting))
                 Bacon.Strip(a, PanC.x + 6, PanC.y, Len(0), 9, 0, 0, 13, .5f);
             // The open pack: rashers stacked on their paper.
             a.FillRect(PackAt.x - 34, PackAt.y - 22, 68, 46, KitchenArt.Out);
@@ -248,7 +251,7 @@ namespace FantasyClinaryArk
             for (int x = -26; x <= 26; x += 2)
                 if (Hash(x + 40, i) < .55f)
                     a.FillRect(PackAt.x + x, PackAt.y + 8 - i * 6 + (Hash(i, x + 40) < .5f ? 0 : 1), 2, 1, Hex("#f0c8c0"), .7f);
-            int left = 4 - Mathf.Min(4, Mathf.FloorToInt(S.Laid)) - (Is("lay") && Acting && S.Laid < 4 ? 1 : 0);
+            int left = 4 - Mathf.Min(4, Mathf.FloorToInt(S.Laid));
             for (int i = 0; i < left; i++)
                 Bacon.Strip(a, PackAt.x, PackAt.y + 8 - i * 6, 56, 9, 0, 0, i * 3 + 1);
         }
@@ -257,7 +260,7 @@ namespace FantasyClinaryArk
         {
             if (Is("lay") && Acting)
             {
-                int i = Mathf.Min(4, Mathf.FloorToInt(S.Laid));
+                int i = Mathf.Clamp(Mathf.FloorToInt(S.Laid) - 1, 0, 4);
                 Vector2 to = i < 4 ? InPan(i) : new Vector2(PanC.x + 6, PanC.y);
                 float t = T, x = Mathf.Lerp(PackAt.x, to.x, t), y = Mathf.Lerp(PackAt.y, to.y, t) - Mathf.Sin(t * Mathf.PI) * 26;
                 Bacon.Strip(a, x, y, Mathf.Lerp(56, Len(0), t), 9, 0, Mathf.Sin(t * Mathf.PI) * 2, i * 3 + 1);
@@ -284,7 +287,7 @@ namespace FantasyClinaryArk
             {
                 Key = "side1", Label = "첫 면 굽기", Kind = PhaseKind.Timed, Max = 8, Lo = 3, Hi = 4.5f, Rate = .5f, Zone = "3~4분 30초", Sound = Sfx.Tick,
                 Shout = "뒤집을 때예요!", Set = v => S.Side1 = v,
-                Text = v => RmState.Mmss(v) + " · " + (v < 1.5f ? "기름이 녹기 시작해요" : v < 3 ? "기름이 고이고 오그라들어요" : v <= 4.5f ? "밑면이 진한 갈색이에요" : "밑면이 타요"),
+                Text = v => RmState.Mmss(v),
                 Note = v => v < 3 ? "너무 일찍 뒤집어 밑면이 덜 익었어요" : "너무 늦게 뒤집어 밑면이 탔어요"
             });
             Add(new Phase
@@ -297,7 +300,7 @@ namespace FantasyClinaryArk
             {
                 Key = "side2", Label = "다른 면 굽기", Kind = PhaseKind.Timed, Max = 8, Lo = 3, Hi = 4.5f, Rate = .5f, Zone = "3~4분 30초", Sound = Sfx.Tick,
                 Weight = 2, Shout = "바삭해요!", Set = v => S.Side2 = v,
-                Text = v => RmState.Mmss(v) + " · " + (v < 3 ? "아직 흐물흐물해요" : v <= 4.5f ? "진한 갈색으로 바삭해요" : "까맣게 타요"),
+                Text = v => RmState.Mmss(v),
                 Note = v => v < 3 ? "덜 구워 흐물흐물해요" : "너무 구워 까맣게 타고 써요"
             });
         }
@@ -313,6 +316,7 @@ namespace FantasyClinaryArk
 
         public override void Art(PixelCanvas a)
         {
+            GrArt.Counter(a);
             GrArt.Stove(a, S.Fire, K.Time);
             float r = S.Render, heat = GrArt.HeatOf(S.Fire);
             // The rendered fat pools in the pan as it melts out.

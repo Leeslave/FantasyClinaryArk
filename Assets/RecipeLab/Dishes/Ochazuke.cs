@@ -14,8 +14,10 @@ namespace FantasyClinaryArk
     internal sealed class OchaState
     {
         public float Water = 500, Boil = 1.1f, Steep = 32, Simmer = .8f;
+        public float TeaSteep = 1.5f;
+        public bool TeaRemoved = true;
         public int Tea = 2, Bonito = 1, Kombu = 1, Dashi = 1, Oil = 1;
-        public float[] Salt = { 2, 2, 2, 2 }, Sear = { 1, 1, 1, 1 };
+        public float[] Salt = { 1, 1, 1, 1 }, Sear = { 1, 1, 1, 1 };
         public List<float> Scallion = new List<float>();
         public int Rice = 2, Rings = 4;
         public bool Salmon = true, Side = true;
@@ -28,6 +30,8 @@ namespace FantasyClinaryArk
         public void Reset()
         {
             Water = Boil = Steep = Simmer = 0;
+            TeaSteep = 0;
+            TeaRemoved = false;
             Tea = Bonito = Kombu = Dashi = Oil = 0;
             Salt = new float[4];
             Sear = new float[4];
@@ -78,17 +82,17 @@ namespace FantasyClinaryArk
                 },
                 new PotatoKitchen.StepDef
                 {
-                    Name = "30분 우려 건더기 빼고 혼다시", Time = 60, Stove = true, Demo = PotatoKitchen.Demo.Tap,
+                    Name = "티백 먼저 건지고 나머지 우리기", Time = 65, Stove = true, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new SteepGame(k, s),
-                    Desc = "30분간 우려요. 1초가 2분이에요. 건더기를 다 빼고, 다시 불을 켜 살짝 끓을 때 혼다시를 약간 넣어요. '약간'은 1꼬집으로 정했어요.",
-                    Hint = "30분 → 건더기 3번 빼기 → 살짝 끓을 때 → 혼다시 1꼬집", Clue = "원문 육수 4~5 · 30분간 우리고, 건더기를 다 빼고 살짝 끓이면서 혼다시 약간"
+                    Desc = "티백은 먼저 1~2분 우려 건지고 나머지만 총 30분 우려요. 1~2분은 원문에 없어 정한 예시로 실제 제품 안내가 우선이에요. 나머지 건더기를 빼고 살짝 끓일 때 무지 가루육수를 한 꼬집 넣어요.",
+                    Hint = "티백 1~2분 → 먼저 건지기 → 총 30분 → 나머지 건지기", Clue = "원문 육수 4~5 · 30분간 우리고, 건더기를 다 빼고 살짝 끓이면서 혼다시 약간"
                 },
                 new PotatoKitchen.StepDef
                 {
-                    Name = "연어 짜게 간하기", Time = 40, Demo = PotatoKitchen.Demo.Tap,
+                    Name = "연어 무게에 맞춰 소금 계량", Time = 40, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new SaltSalmonGame(k, s),
-                    Desc = "연어를 짜게 간해요. 원문에 양이 없어 연어 한 토막의 네 면에 2꼬집씩으로 정했어요. 한 면이 끝나면 저절로 돌려요.",
-                    Hint = "면마다 소금 2꼬집 × 4면", Clue = "원문 연어 1 · 연어를 짜게 간을 해준다"
+                    Desc = "연어 100g에 미리 계량한 소금 0.8g을 네 면에 나눠 뿌려요. 한 번에 0.2g씩, 면마다 한 번이에요. 무게와 양은 원문에 없어 정한 보완값이에요.",
+                    Hint = "소금 0.2g × 네 면 · 합계 0.8g", Clue = "원문 연어 1 + 보완 · 연어 무게에 맞춰 소금 계량"
                 },
                 new PotatoKitchen.StepDef
                 {
@@ -370,7 +374,7 @@ namespace FantasyClinaryArk
     // ====================================================================== 2. 30분 · 건더기 · 혼다시
     internal sealed class SteepGame : OchaGame
     {
-        private enum Phase { Steep, Strain, Heat, Dashi }
+        private enum Phase { Tea, LiftTea, Steep, Strain, Heat, Dashi }
         private static readonly Vector2 DashiAt = new Vector2(276, 138), ClockAt = new Vector2(44, 80), BinAt = new Vector2(276, 72);
         private Phase phase;
         private int removed, pinches;
@@ -379,6 +383,8 @@ namespace FantasyClinaryArk
         public SteepGame(KitchenContext k, OchaState s) : base(k, s)
         {
             S.Steep = S.Simmer = 0;
+            S.TeaSteep = 0;
+            S.TeaRemoved = false;
             S.Dashi = 0;
         }
 
@@ -394,7 +400,13 @@ namespace FantasyClinaryArk
                 {
                     lift = 0;
                     removed++;
-                    if (removed >= 3)
+                    if (phase == Phase.LiftTea)
+                    {
+                        S.TeaRemoved = true;
+                        phase = Phase.Steep;
+                        wait = .4f;
+                    }
+                    else if (removed >= 3)
                     {
                         phase = Phase.Heat;
                         wait = .5f;
@@ -408,6 +420,12 @@ namespace FantasyClinaryArk
                 return;
             switch (phase)
             {
+                case Phase.Tea:
+                    minutes = Mathf.Min(5, minutes + dt * .25f);
+                    S.TeaSteep = minutes;
+                    if (minutes >= 5) Submit();
+                    Commit();
+                    break;
                 case Phase.Steep:
                     minutes = Mathf.Min(50, minutes + dt * 2);
                     S.Steep = minutes;
@@ -438,6 +456,15 @@ namespace FantasyClinaryArk
             act = .4f;
             switch (phase)
             {
+                case Phase.Tea:
+                    phase = Phase.LiftTea;
+                    wait = .4f;
+                    K.Play(Sfx.Tick);
+                    break;
+                case Phase.LiftTea:
+                    lift = .01f;
+                    K.Play(Sfx.Drip);
+                    break;
                 case Phase.Steep:
                     phase = Phase.Strain;
                     wait = .4f;
@@ -465,7 +492,8 @@ namespace FantasyClinaryArk
         private void End()
         {
             int st = Band(minutes, 30, 36, 24, 45, 70, 40), h = Band(heat, .7f, .95f, .5f, 1.15f, 65, 35), d = Band(pinches, .9f, 1.1f, .9f, 2.1f, 70, 40);
-            int score = (st * 2 + h + d) / 4;
+            int teaScore = Band(S.TeaSteep, 1, 2, .5f, 4, 70, 40);
+            int score = (st * 2 + h + d + teaScore) / 5;
             string note = score >= 90 ? $"{minutes:0}분 우려 건더기를 빼고, 살짝 끓을 때 혼다시를 약간 넣었어요"
                 : st < 100 ? minutes < 30 ? "덜 우려 육수가 싱거워요" : "너무 오래 우려 녹차가 써요"
                 : h < 100 ? heat < .7f ? "아직 데워지지 않았어요" : "팔팔 끓여 녹차 향이 날아갔어요" : "혼다시는 약간만";
@@ -481,6 +509,8 @@ namespace FantasyClinaryArk
         public override void Skip()
         {
             S.Steep = 32;
+            S.TeaSteep = 1.5f;
+            S.TeaRemoved = true;
             S.Simmer = .8f;
             S.Dashi = 1;
         }
@@ -491,6 +521,12 @@ namespace FantasyClinaryArk
         {
             switch (phase)
             {
+                case Phase.Tea:
+                    list.Add(Zone("녹차 먼저 우림", minutes, 5, 1, 2, $"{minutes:0.0}분", "1~2분 예시"));
+                    break;
+                case Phase.LiftTea:
+                    list.Add(Plain("녹차 티백 먼저 건지기", lift, "티백 2개"));
+                    break;
                 case Phase.Steep:
                     list.Add(Zone("30분간 우리기", minutes, 50, 30, 36, $"{minutes:0}분", "30분"));
                     break;
@@ -529,7 +565,7 @@ namespace FantasyClinaryArk
             if (bonito > 0)
                 OchazukeArt.Bonito(a, Pot.x - 4 + (removed == 2 ? away.x : 0), ly + (removed == 2 ? away.y : 0), 22, 8, 40, soak, 3);
             SteelBowl(a, BinAt.x, BinAt.y, 26, 10, 8);
-            if (phase == Phase.Steep)
+            if (phase == Phase.Steep || phase == Phase.Tea)
                 TacoGame.Clock(a, ClockAt.x, ClockAt.y, minutes);
             a.Blit(OchazukeArt.Dashi, DashiAt.x - 9, DashiAt.y - 11);
             if (phase >= Phase.Heat)
@@ -540,7 +576,7 @@ namespace FantasyClinaryArk
         {
             if (Done || wait > 0)
                 return;
-            if (phase == Phase.Strain && lift <= 0)
+            if ((phase == Phase.Strain || phase == Phase.LiftTea) && lift <= 0)
             {
                 // A skimmer ready to lift the next thing out.
                 TangsuyukArt.Skimmer(a, Pot.x - 10 + removed * 10, Pot.y - 26);
@@ -596,7 +632,7 @@ namespace FantasyClinaryArk
 
             if (!active || Done)
                 return;
-            if (Settled(pinches, 1.9f))
+            if (Settled(pinches, .9f))
             {
                 turn = .01f;
                 K.Play(Sfx.Flip);
@@ -625,26 +661,26 @@ namespace FantasyClinaryArk
             float total = 0;
             for (int i = 0; i < 4; i++)
             {
-                sum += Band(S.Salt[i], 1.9f, 2.1f, .9f, 3.1f, 70, 35);
+                sum += Band(S.Salt[i], .9f, 1.1f, .9f, 2.1f, 70, 35);
                 total += S.Salt[i];
             }
 
             int score = sum / 4;
-            Grade(score, score >= 90 ? "연어 네 면에 소금을 2꼬집씩, 짭짤하게 간했어요" : total < 8 ? "간이 싱거워요. 짜게 해요" : "소금이 너무 많아 쓴맛이 나요");
+            Grade(score, score >= 90 ? "연어 네 면에 소금을 0.2g씩, 합계 0.8g으로 간했어요" : total < 4 ? "계량한 소금이 덜 들어갔어요" : "소금이 너무 많아 쓴맛이 나요");
         }
 
         public override (int, string) Timeout()
         {
             Commit();
-            return (face * 20, "면마다 소금 2꼬집");
+            return (face * 20, "면마다 계량한 소금 0.2g");
         }
 
-        public override void Skip() => S.Salt = new float[] { 2, 2, 2, 2 };
+        public override void Skip() => S.Salt = new float[] { 1, 1, 1, 1 };
 
-        public override string Measure() => face >= 4 ? "4면 모두 소금 간" : $"{Faces[face]} 소금 {pinches}꼬집";
+        public override string Measure() => face >= 4 ? "4면 모두 소금 간" : $"{Faces[face]} 소금 {pinches * .2f:0.#}g";
 
         public override void Gauges(List<Gauge> list) =>
-            list.Add(Zone($"{Faces[Mathf.Min(3, face)]} 짜게 · {Mathf.Min(4, face + 1)}/4", pinches, 4, 1.9f, 2.1f, $"{pinches}꼬집", "2꼬집"));
+            list.Add(Zone($"{Faces[Mathf.Min(3, face)]} 계량 · {Mathf.Min(4, face + 1)}/4", pinches, 4, .9f, 1.1f, $"{pinches * .2f:0.#}g", "0.2g"));
 
         public override void Art(PixelCanvas a)
         {
@@ -652,7 +688,7 @@ namespace FantasyClinaryArk
             a.Blit(JokbalTacoArt.Salt, SaltAt.x - 13, SaltAt.y - 8);
             float squash = turn > 0 ? Mathf.Abs(Mathf.Cos(turn * Mathf.PI)) : 1;
             float salted = face >= 1 ? 1 : 0;
-            OchazukeArt.Salmon(a, Fish.x, Fish.y, 96, 40 * Mathf.Max(.3f, squash), 22, 0, 0, face >= 4 ? 1 : turn > .5f ? salted : pinches / 2f, face * 5 + 1);
+            OchazukeArt.Salmon(a, Fish.x, Fish.y, 96, 40 * Mathf.Max(.3f, squash), 22, 0, 0, face >= 4 ? 1 : turn > .5f ? salted : pinches, face * 5 + 1);
         }
 
         public override void ArtTop(PixelCanvas a)

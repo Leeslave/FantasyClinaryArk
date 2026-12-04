@@ -68,14 +68,14 @@ namespace FantasyClinaryArk
                 {
                     Name = "블렌더에 유자청 · 레몬 · 물", Time = 40, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new YzBaseGame(k, s),
-                    Desc = "블렌더에 유자청 2큰술을 떠 넣고, 레몬 반 개를 한 번 꾹 짜 레몬즙 5ml(1작은술), 차가운 물 50ml를 부어요.",
+                    Desc = "블렌더에 유자청 2큰술을 떠 넣고, 레몬을 짠 뒤 레몬즙만 5ml(1작은술)를 계량하고 차가운 물 50ml를 부어요.",
                     Hint = "유자청 2 → 레몬 1 → 물 1", Clue = "원문 1~3 · 유자청 2큰술, 레몬즙 5ml, 차가운 물 50ml"
                 },
                 new PotatoKitchen.StepDef
                 {
                     Name = "큰 얼음컵 다 넣기", Time = 30, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new YzIceGame(k, s),
-                    Desc = "편의점 큰 얼음컵을 기울여 털어 넣어요. 컵이 빌 때까지(4번) 다 넣어요.",
+                    Desc = "원문에 없어 정한 얼음 150g을 컵에 계량해 4번에 나눠 넣어요. 컵의 크기로 얼음 양을 정하지 않아요.",
                     Hint = "얼음 4번 털어 다 넣기", Clue = "원문 4 · 편의점 큰 얼음컵을 다 넣고"
                 },
                 new PotatoKitchen.StepDef
@@ -89,7 +89,7 @@ namespace FantasyClinaryArk
                 {
                     Name = "용기에 부어 조금 얼리기", Time = 40, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new YzFreezeGame(k, s),
-                    Desc = "간 얼음을 용기에 붓고 냉동실에 넣어요. 사각하게 얼 만큼만(40~60분) 얼리고 눌러 꺼내요.",
+                    Desc = "간 얼음을 용기에 붓고 냉동실에 넣어요. 40~60분은 확인 시작 시간이에요. 숟가락으로 떠질 때 꺼내고, 퍼지면 더 얼리며 단단하면 포크로 긁어요.",
                     Hint = "냉동실 1 → 40~60분에 누르기", Clue = "원문 5 · 냉동실에 조금 얼린다"
                 },
                 new PotatoKitchen.StepDef

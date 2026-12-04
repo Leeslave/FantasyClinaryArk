@@ -14,9 +14,10 @@ namespace FantasyClinaryArk
     internal sealed class PizzaState
     {
         public int Holes = 3;
-        public float Salt = 1, Sugar = 20, Yeast = 5;       // 소금 작은술(원문에 분량 없음), 설탕 g, 이스트 g
+        public float Salt = 8, Sugar = 20, Yeast = 5;       // 소금 작은술(원문에 분량 없음), 설탕 g, 이스트 g
         public float Spill;                                // flour lost by mixing too fast
         public float Water = 300, Smooth = 1;              // ml, 0 shaggy … 1 smooth
+        public float Butter = 30, Oil = 10;                // sourced supplement: g, ml
         public float Rise = 2, RiseMin = 60, Cut = 50;     // 배, 분, % (반갈죽)
         public float[] Radii = Even(1);                    // 1 = 15cm radius (30cm across)
         public float Garlic = 2, MayoSp = 2, MilkSp = 2, MSalt = 1, MPepper = 1, Mixed = 1;
@@ -66,6 +67,7 @@ namespace FantasyClinaryArk
         {
             Holes = 0;
             Salt = Sugar = Yeast = 0;
+            Butter = Oil = 0;
             Spill = 0;
             Water = 0;
             Smooth = 0;
@@ -120,15 +122,15 @@ namespace FantasyClinaryArk
                 {
                     Name = "구멍 셋에 소금 · 설탕 · 이스트", Time = 30, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new FlourHolesGame(k, s),
-                    Desc = "큰 볼의 강력분 500g에 구멍 세 개를 파고, 구멍마다 소금·설탕 20g·드라이이스트 5g을 따로 넣어요. 소금은 원문에 분량이 없어 1작은술로 정했어요.",
-                    Hint = "구멍 × 3 → 소금 1작은술 → 설탕 20g → 이스트 5g", Clue = "원문 1번 · 강력분에 구멍 3개, 각 구멍에 소금 설탕 이스트"
+                    Desc = "큰 볼의 강력분 500g에 구멍 세 개를 파고, 구멍마다 소금·설탕 20g·드라이이스트 5g을 따로 넣어요. 소금은 원문에 없어 정한 보완값 8g이에요.",
+                    Hint = "구멍 × 3 → 소금 8g → 설탕 20g → 이스트 5g", Clue = "원문 1번 · 강력분에 구멍 3개, 각 구멍에 소금 설탕 이스트"
                 },
                 new PotatoKitchen.StepDef
                 {
                     Name = "천천히 섞고 물 300ml · 치대기", Time = 36, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new MixKneadGame(k, s),
-                    Desc = "가루를 천천히 섞어요. 너무 빨리 누르면 가루가 날려요. 물 300ml를 붓고, 반죽이 매끈해질 때까지 힘껏 치대요. 버터와 올리브유는 원문에 넣는 때가 없어 빼 두었어요.",
-                    Hint = "천천히 섞기 → 물 300ml → 매끈해질 때까지 치대기", Clue = "원문 2번 · 천천히 섞은 다음 물을 넣고 겁나게 치댑니다"
+                    Desc = "가루를 천천히 섞고 부드러운 가염버터 30g과 올리브유 10ml를 넣어요. 물 300ml를 붓고 매끈하게 치대요. 버터 투입 순서와 오일 양은 원문에 없어 정한 보완값이에요.",
+                    Hint = "섞기 → 버터 1 → 오일 1 → 물 300ml → 치대기", Clue = "원문 2번 + 보완 · 빠진 버터와 오일을 넣은 뒤 물과 치대기"
                 },
                 new PotatoKitchen.StepDef
                 {
@@ -283,7 +285,7 @@ namespace FantasyClinaryArk
                 case Phase.Holes when holes >= 3:
                     phase = Phase.Salt;
                     break;
-                case Phase.Salt when Settled(salt, 1):
+                case Phase.Salt when Settled(salt, 8):
                     phase = Phase.Sugar;
                     break;
                 case Phase.Sugar when Settled(sugar, 18):
@@ -349,7 +351,7 @@ namespace FantasyClinaryArk
 
         private void End()
         {
-            int a = Band(salt, 1, 1, 1, 2), b = Band(sugar, 18, 22, 13, 28), c = Band(yeast, 4.5f, 5.5f, 3, 7);
+            int a = Band(salt, 8, 8, 5, 11), b = Band(sugar, 18, 22, 13, 28), c = Band(yeast, 4.5f, 5.5f, 3, 7);
             int score = (a + b * 2 + c * 2) / 5;
             string note = score >= 90 ? "구멍마다 따로 넣어 이스트가 소금에 바로 닿지 않았어요"
                 : c < 100 ? (yeast < 4.5f ? "이스트가 모자라 잘 안 부풀 거예요" : "이스트가 많아 시큼한 냄새가 나요")
@@ -371,12 +373,12 @@ namespace FantasyClinaryArk
         public override void Skip()
         {
             S.Holes = 3;
-            S.Salt = 1;
+            S.Salt = 8;
             S.Sugar = 20;
             S.Yeast = 5;
         }
 
-        public override string Measure() => $"강력분 500g · 구멍 {holes}/3 · 소금 {salt}작은술 · 설탕 {sugar}g · 이스트 {yeast}g";
+        public override string Measure() => $"강력분 500g · 구멍 {holes}/3 · 소금 {salt}g · 설탕 {sugar}g · 이스트 {yeast}g";
 
         public override void Gauges(List<Gauge> list)
         {
@@ -386,7 +388,7 @@ namespace FantasyClinaryArk
                     list.Add(Plain($"구멍 파기 {holes}/3", holes / 3f, $"{holes}/3"));
                     break;
                 case Phase.Salt:
-                    list.Add(Zone("소금 (첫 번째 구멍)", salt, 3, .8f, 1.2f, $"{salt}작은술", "1작은술"));
+                    list.Add(Zone("소금 (첫 번째 구멍)", salt, 16, 7.9f, 8.1f, $"{salt}g", "8g"));
                     break;
                 case Phase.Sugar:
                     list.Add(Zone("설탕 (두 번째 구멍)", sugar, 40, 18, 22, $"{sugar}g", "20g"));
@@ -400,7 +402,7 @@ namespace FantasyClinaryArk
         public override void Art(PixelCanvas a)
         {
             a.Blit(KitchenArt.MixBowl, 68, 41);
-            PizzaArt.FlourMound(a, Mound.x, Mound.y, holes, salt / 1f, sugar / 20f, yeast / 5f, 0, 0);
+            PizzaArt.FlourMound(a, Mound.x, Mound.y, holes, salt / 8f, sugar / 20f, yeast / 5f, 0, 0);
             a.Blit(KitchenArt.Shaker, ShakerAt.x - 10, ShakerAt.y - 15);
             a.Blit(DongpoArt.SugarBowl, SugarAt.x - 23, SugarAt.y - 16);
             a.Blit(Packet, YeastAt.x - 13, YeastAt.y - 16);
@@ -442,15 +444,17 @@ namespace FantasyClinaryArk
     // ====================================================================== 2. 천천히 섞고 물 · 치대기
     internal sealed class MixKneadGame : PizzaGame
     {
-        private enum Phase { Mix, Water, Knead }
+        private enum Phase { Mix, Butter, Oil, Water, Knead }
         private static readonly Vector2 Mound = new Vector2(150, 90);
         private Phase phase;
         private int strokes, water;
+        private int butter, oil;
         private float last = -9, spill, squash, pour, wait, rushed;
 
         public MixKneadGame(KitchenContext k, PizzaState s) : base(k, s)
         {
             S.Water = 0;
+            S.Butter = S.Oil = 0;
             S.Smooth = 0;
             S.Spill = 0;
         }
@@ -469,6 +473,12 @@ namespace FantasyClinaryArk
             switch (phase)
             {
                 case Phase.Mix when strokes >= 5:
+                    phase = Phase.Butter;
+                    break;
+                case Phase.Butter when Settled(butter, 1):
+                    phase = Phase.Oil;
+                    break;
+                case Phase.Oil when Settled(oil, 1):
                     phase = Phase.Water;
                     break;
                 case Phase.Water when Settled(water, 280):
@@ -506,6 +516,18 @@ namespace FantasyClinaryArk
                     if (strokes >= 5)
                         wait = .4f;
                     break;
+                case Phase.Butter:
+                    butter++;
+                    S.Butter = butter * 30;
+                    pour = .45f;
+                    K.Play(Sfx.Plop);
+                    break;
+                case Phase.Oil:
+                    oil++;
+                    S.Oil = oil * 10;
+                    pour = .45f;
+                    K.Play(Sfx.Pour);
+                    break;
                 case Phase.Water:
                     water += 50;
                     S.Water = water;
@@ -529,7 +551,8 @@ namespace FantasyClinaryArk
             int mix = spill <= 0 ? 100 : spill < .25f ? 75 : 45;
             int wet = Band(water, 280, 320, 230, 370);
             int knead = Band(S.Smooth, .88f, 1, .6f, 1);
-            int score = (mix + wet * 2 + knead * 2) / 5;
+            int fat = (Band(butter, 1, 1, 0, 2) + Band(oil, 1, 1, 0, 2)) / 2;
+            int score = (mix + wet * 2 + knead * 2 + fat * 2) / 7;
             string note = score >= 90 ? "가루를 날리지 않고 섞어 물 300ml로 매끈하게 치댔어요"
                 : wet < 100 ? (water < 280 ? "물이 모자라 반죽이 뻑뻑해요" : "물이 많아 반죽이 질척해요")
                 : mix < 100 ? "너무 빨리 섞어 가루가 날렸어요"
@@ -548,11 +571,13 @@ namespace FantasyClinaryArk
         public override void Skip()
         {
             S.Water = 300;
+            S.Butter = 30;
+            S.Oil = 10;
             S.Smooth = 1;
             S.Spill = 0;
         }
 
-        public override string Measure() => $"섞기 {strokes}/5 · 물 {water}ml · 매끈함 {S.Smooth * 100:0}%";
+        public override string Measure() => $"버터 {S.Butter:0}g · 오일 {S.Oil:0}ml · 물 {water}ml";
 
         public override void Gauges(List<Gauge> list)
         {
@@ -560,6 +585,12 @@ namespace FantasyClinaryArk
             {
                 case Phase.Mix:
                     list.Add(Zone("천천히 섞기", strokes, 5, 4.6f, 5, $"{strokes}/5", "천천히"));
+                    break;
+                case Phase.Butter:
+                    list.Add(Zone("부드러운 가염버터", butter, 3, .9f, 1.1f, $"{butter * 30}g", "30g 1번"));
+                    break;
+                case Phase.Oil:
+                    list.Add(Zone("올리브유", oil, 3, .9f, 1.1f, $"{oil * 10}ml", "10ml 1번"));
                     break;
                 case Phase.Water:
                     list.Add(Zone("물", water, 450, 280, 320, $"{water}ml", "300ml"));
@@ -575,10 +606,16 @@ namespace FantasyClinaryArk
         public override void Art(PixelCanvas a)
         {
             a.Blit(KitchenArt.MixBowl, 68, 41);
+            if (phase == Phase.Butter)
+                SotbapArt.Butter(a, 265, 130, butter > 0 ? 0 : 1);
+            if (phase == Phase.Oil)
+                a.Blit(MapoArt.OilBottle, 258, 92);
             if (phase != Phase.Knead)
             {
                 float mixed = phase == Phase.Mix ? strokes / 5f * .45f : .45f;
                 PizzaArt.FlourMound(a, Mound.x, Mound.y, strokes < 2 ? S.Holes : 0, S.Salt, S.Sugar / 20f, S.Yeast / 5f, water / 300f, 0);
+                if (butter > 0)
+                    SotbapArt.Butter(a, Mound.x - 10, Mound.y - 7, .6f);
                 if (mixed > 0)
                     for (int i = 0; i < 14 * mixed; i++)
                         a.FillRect(Mathf.Round(Mound.x + (Hash(i, 3) - .5f) * 80), Mathf.Round(Mound.y + (Hash(i, 7) - .5f) * 34), 1, 1,
@@ -610,6 +647,17 @@ namespace FantasyClinaryArk
                     DongpoArt.Spoon(a, Mound.x + Mathf.Cos(ang) * 34, Mound.y + Mathf.Sin(ang) * 14, Hex("#efe6d4"), 0);
                     break;
                 }
+                case Phase.Butter:
+                    Arrow(a, 265, 109);
+                    break;
+                case Phase.Oil:
+                    if (pour > 0)
+                    {
+                        a.BlitRotated(MapoArt.OilBottle, Mound.x + 24, Mound.y - 29, -2, -8, -24);
+                        a.FillRect(Mound.x + 2, Mound.y - 20, 2, 16, Hex("#dcb346"));
+                    }
+                    else Arrow(a, 265, 83);
+                    break;
                 case Phase.Water:
                 {
                     float tilt = pour > 0 ? -1.9f : -1.1f;

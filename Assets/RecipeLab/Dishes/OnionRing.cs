@@ -186,7 +186,7 @@ namespace FantasyClinaryArk
         }
 
         /// <summary>A whole onion lying on its side: papery brown skin, or peeled white with its layer lines, cut across by <paramref name="cuts"/>.</summary>
-        public static void Onion(PixelCanvas a, float cx, float cy, float rx, float ry, bool peeled, int cuts)
+        public static void Onion(PixelCanvas a, float cx, float cy, float rx, float ry, bool peeled, int cuts, bool trimmed = false, bool keepRoot = false)
         {
             for (int y = Mathf.FloorToInt(cy - ry - 4); y <= cy + ry + 1; y++)
             for (int x = Mathf.FloorToInt(cx - rx - 6); x <= cx + rx + 6; x++)
@@ -194,8 +194,8 @@ namespace FantasyClinaryArk
                 float u = (x + .5f - cx) / rx, v = (y + .5f - cy) / ry;
                 float e = u * u + v * v;
                 // The pointed top (right) and the root (left) stick out a little when it has its skin on.
-                bool tip = !peeled && u > .9f && Mathf.Abs(v) < (1.25f - u) * .9f;
-                bool root = !peeled && u < -.95f && u > -1.12f && Mathf.Abs(v) < .25f;
+                bool tip = !peeled && !trimmed && u > .9f && Mathf.Abs(v) < (1.25f - u) * .9f;
+                bool root = (!peeled || keepRoot) && u < -.95f && u > -1.12f && Mathf.Abs(v) < .25f;
                 if (e > 1.12f && !tip && !root)
                     continue;
                 if (e > 1 && !tip && !root || tip && Mathf.Abs(v) > (1.25f - u) * .9f - .12f)

@@ -90,14 +90,14 @@ namespace FantasyClinaryArk
                 {
                     Name = "뚜껑 닫고 센불, 추가 돌면 35분", Time = 60, Stove = true, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new JbPressureGame(k, s),
-                    Desc = "압력솥 뚜껑을 닫아 손잡이를 맞추고 센불로 끓여요. 추가 돌아가기 시작하면 눌러서 35분을 재고, 35분이 되면 눌러서 불을 꺼요.",
+                    Desc = "압력솥 뚜껑을 닫아 손잡이를 맞추고 센불로 끓여요. 추가 돌면 눌러 압력을 유지하는 불로 낮추고 35분을 재요. 불 조절은 기기 설명서를 따라요. 이후, 35분이 되면 눌러서 불을 꺼요.",
                     Hint = "뚜껑 → 추가 돌면 누르기 → 35분에 누르기", Clue = "원문 5 · 압력솥을 닫고 센불로 끓이다가 추가 돌아가기 시작하면 약 35분간 끓입니다"
                 },
                 new PotatoKitchen.StepDef
                 {
                     Name = "뚜껑 열어 5~10분 졸이기", Time = 60, Stove = true, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new JbReduceGame(k, s),
-                    Desc = "추를 기울여 압력을 빼요. 압력 핀이 내려가면 뚜껑을 열고 5~10분 더 졸여요. 국물이 줄며 고기에 윤기가 돌면 눌러서 불을 꺼요. 압력 빼는 순서는 쓰는 압력솥 설명서를 따라요.",
+                    Desc = "사용하는 압력솥 설명서에 맞춰 압력을 빼요. 임의로 추를 들지 않아요. 압력 핀이 내려가면 뚜껑을 열고 5~10분 더 졸여요. 국물이 줄며 고기에 윤기가 돌면 눌러서 불을 꺼요. 압력 빼는 순서는 쓰는 압력솥 설명서를 따라요.",
                     Hint = "압력 빼기 → 핀이 내려가면 열기 → 5~10분에 누르기", Clue = "원문 6 · 35분이 지나면 압력을 뺀 뒤 뚜껑을 열고 5~10분 동안 더 졸여줍니다"
                 },
                 new PotatoKitchen.StepDef
@@ -818,7 +818,7 @@ namespace FantasyClinaryArk
                         Submit();
                     break;
                 default:
-                    pressure = Mathf.Min(1.6f, pressure + dt * .1f);
+                    pressure = 1.1f; // Maintain pressure at reduced heat, not full heat.
                     minutes = Mathf.Min(55, minutes + dt * 2.4f);
                     S.CookMin = minutes;
                     S.L.Braise = Mathf.Clamp01(minutes / 35f);
@@ -847,6 +847,7 @@ namespace FantasyClinaryArk
                 case Phase.Heat:
                     heatAtStart = pressure;
                     phase = Phase.Cook;
+                    pressure = 1.1f;
                     K.Play(Sfx.Tick);
                     break;
                 default:
@@ -913,7 +914,7 @@ namespace FantasyClinaryArk
                 JokbalArt.Lid(a, CookC.x, CookC.y, Rx, Ry, (1 - lid) * 40, 1 - Mathf.Clamp01((lid - .6f) / .4f), rock, pressure > .6f, K.Time);
             else
                 JokbalArt.Lid(a, 268, 132, Rx * .55f, Ry * .55f, 0, 0, 0, false, K.Time);
-            KimchiJeonArt.Knob(a, KnobAt.x, KnobAt.y, fire ? 4 : 0);
+            KimchiJeonArt.Knob(a, KnobAt.x, KnobAt.y, fire ? (phase == Phase.Cook ? 2 : 4) : 0);
             if (phase == Phase.Cook)
                 TacoGame.Clock(a, ClockAt.x, ClockAt.y, minutes);
         }

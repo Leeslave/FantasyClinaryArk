@@ -284,9 +284,9 @@ namespace FantasyClinaryArk
             Add(new Phase { Key = "open", Label = "팩 열어 그릇에 쏟기", Kind = PhaseKind.Anim, Dur = 1.4f, Graded = false, Set = v => S.Open = v });
             Add(new Phase
             {
-                Key = "stir", Label = "젓가락으로 젓기 (누르고 있기)", Kind = PhaseKind.Hold, Max = 90, Lo = 30, Hi = 50, Rate = 16, Zone = "30~50번", Sound = Sfx.Stir,
+                Key = "stir", Label = "낫토 젓기", Kind = PhaseKind.Hold, Max = 90, Lo = 30, Hi = 50, Rate = 16, Zone = "30~50번", Sound = Sfx.Stir,
                 Weight = 2, Set = v => S.Stir = v,
-                Text = v => $"{v:0}번 · " + (v < 15 ? "콩이 굴러다녀요" : v < 30 ? "실이 조금 생겨요" : v <= 50 ? "하얀 실이 주욱 늘어나요" : "콩이 으깨지고 거품뿐이에요"),
+                Text = v => $"{v:0}번",
                 Note = v => v < 30 ? "덜 저어 끈기가 없어요" : "너무 오래 저어 콩이 으깨졌어요"
             });
         }

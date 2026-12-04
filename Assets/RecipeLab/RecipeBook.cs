@@ -26,6 +26,29 @@ namespace FantasyClinaryArk
 
         public static List<Recipe> Parse(string text)
         {
+            List<Recipe> originals = ParseDocument(text);
+            // Only the complete archived export opts into the sourced working edition.
+            // Small parser fixtures and unrelated documents must remain independent.
+            if (originals.Count != 64 || !text.StartsWith("# 상현하우스 요리 레시피 모음"))
+                return originals;
+            var revised = UnityEngine.Resources.Load<UnityEngine.TextAsset>("HartsRecipesRevised");
+            if (revised == null)
+                return originals;
+            List<Recipe> recipes = ParseDocument(revised.text);
+            if (recipes.Count != originals.Count)
+                throw new System.FormatException("보완 레시피와 보존 원문의 개수가 다릅니다.");
+            for (int i = 0; i < recipes.Count; i++)
+            {
+                if (recipes[i].Id != originals[i].Id || recipes[i].Name != originals[i].Name ||
+                    recipes[i].Category != originals[i].Category)
+                    throw new System.FormatException("보완 레시피의 ID·이름·분류가 원문과 다릅니다.");
+                recipes[i].Original = originals[i];
+            }
+            return recipes;
+        }
+
+        internal static List<Recipe> ParseDocument(string text)
+        {
             var recipes = new List<Recipe>();
             var usage = new Dictionary<string, List<string>>();
             int category = -1;
@@ -209,6 +232,8 @@ namespace FantasyClinaryArk
         public readonly List<(string Label, string Url)> Links = new List<(string, string)>();
         public readonly List<string> Usage = new List<string>();
         public string SourceUrl;
+        // The source tab always shows the unchanged archived export, not the working edition.
+        public Recipe Original;
 
         // Filled by RecipeFlow: the recipe laid out as 재료 소개 → 조리 → 플레이팅 → 완성.
         public RecipeFlow Flow;

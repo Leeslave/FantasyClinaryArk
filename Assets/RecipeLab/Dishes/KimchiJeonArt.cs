@@ -49,10 +49,14 @@ namespace FantasyClinaryArk
             a.Ellipse(cx + 3, cy + ry * .7f, rx + 2, ry * .45f, Rgba(0, 0, 0, .22f));
             if (fine <= .05f)
             {
-                Wedge(a, cx, cy, rx, ry, seed);
+                if ((ScenarioNextArt.Is(a, "A06") || ScenarioThirdArt.Is(a, "A13"))) ScenarioNextArt.Piece(a, "A06/01_kimchi_whole", null, 0, cx, cy, rx * 2, ry * 2);
+                else Wedge(a, cx, cy, rx, ry, seed);
                 return;
             }
 
+            // Scenario leaves/ribs keep visible gaps; a solid red base would look like puree.
+            if (!(ScenarioNextArt.Is(a, "A06") || ScenarioThirdArt.Is(a, "A13")))
+            {
             // A red mound underneath so the heap has no gaps, then the pieces on it, back to front.
             for (int y = Mathf.FloorToInt(cy - ry * 1.2f); y <= cy + ry; y++)
             for (int x = Mathf.FloorToInt(cx - rx); x <= cx + rx; x++)
@@ -65,6 +69,7 @@ namespace FantasyClinaryArk
                 a.Blend(x, y, Shade(Mix(Pepper, Hex("#8a2412"), .3f), .45f + (1 - v) * .1f, x, y));
             }
 
+            }
             float size = Mathf.Lerp(15, 3.5f, Mathf.Clamp01(fine));
             int n = Mathf.Min(520, Mathf.RoundToInt(rx * ry * 3.4f / (size * size * .5f)));
             var order = new System.Collections.Generic.List<Vector3>();
@@ -88,6 +93,11 @@ namespace FantasyClinaryArk
 
         private static void DrawPiece(PixelCanvas a, float px, float py, float w, float d, float h, int i)
         {
+            if ((ScenarioNextArt.Is(a, "A06") || ScenarioThirdArt.Is(a, "A13")))
+            {
+                ScenarioNextArt.Piece(a, w < 7 ? "A06/04_kimchi_fine_piece" : "A06/03_kimchi_coarse_piece", null, 0, px, py, w, d + 1);
+                return;
+            }
             int x0 = Mathf.RoundToInt(px - w / 2), y0 = Mathf.RoundToInt(py - d / 2), iw = Mathf.Max(2, Mathf.RoundToInt(w)), id = Mathf.Max(2, Mathf.RoundToInt(d));
             a.FillRect(x0 - 1, y0 - 1, iw + 2, id + 2, Mix(Out, Pepper, .4f), w < 7 ? .25f : .6f);
             for (int y = 0; y < id; y++)
@@ -179,7 +189,7 @@ namespace FantasyClinaryArk
                         light += .16f;
                 }
 
-                a.Blend(x, y, Shade(c, light, x, y));
+                a.Blend(x, y, ScenarioNextArt.Grain(a, Shade(c, light, x, y), (nx + 1) / 2, (ny + 1) / 2, false));
             }
 
             // Bits stirred through: 김치 pieces, 대파 rings, 청양고추 rings.
@@ -287,7 +297,7 @@ namespace FantasyClinaryArk
                 if (rim > .6f && l.Edge > .5f && Vn(x / 1.6f + seed, y / 1.4f) < .22f * l.Edge)
                     continue;
 
-                a.Blend(x, y, Shade(c, light, x, y));
+                a.Blend(x, y, ScenarioNextArt.Grain(a, Shade(c, light, x, y), (nx + 1) / 2, (ny + 1) / 2, l.Brown > .3f));
             }
 
             // 김치, 대파 and 청양고추 set in the batter; they brown a little with the face we see.

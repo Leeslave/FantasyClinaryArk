@@ -110,6 +110,7 @@ namespace FantasyClinaryArk
                     float hi = Mathf.Abs(nx + .55f) < .05f ? .18f : Mathf.Abs(nx + .55f) < .1f ? .08f : 0;
                     c = foot ? Shade(Hex("#8a5e40"), .5f - nx * .25f, x, y)
                         : Shade(Clay, .5f - nx * .26f - down * .1f + hi + (y < cy + 4 ? .06f : 0), x, y);
+                    c = GangZucchiniArt.PotSurface(a, c, (x - cx + rx) / (rx * 2), (y - cy + ry) / (ry * 2 + depth));
                     if (!foot && Hash(x * 7, y * 11) < .025f)
                         c = Mix(c, Hex("#a88a6a"), .45f);
                 }
@@ -172,11 +173,11 @@ namespace FantasyClinaryArk
                         if (Show(n, above))
                             Meat(a, Spot(cx, cy, rx, ry, n, wet ? .86f : .58f), Mix(Mix(Mix(MeatRaw, MeatDone, C01(l.MeatCook)), Paste, coat * .55f), stew, wet ? .25f : 0), C01(l.MeatCook), n);
                 if (l.Onion > 0)
-                    for (int i = 0; i < 18; i++, n++)
+                    for (int i = 0; i < GangZucchiniArt.OnionPieces; i++, n++)
                         if (Show(n, above))
                             Dice(a, Spot(cx, cy, rx, ry, n, .8f), Mix(Mix(OnionC, Hex("#e8d496"), C01(l.VegCook) * .55f), Paste, coat * .4f), OnionC, n);
                 if (l.Zucchini > 0)
-                    for (int i = 0; i < 16; i++, n++)
+                    for (int i = 0; i < GangZucchiniArt.ZucchiniPieces; i++, n++)
                         if (Show(n, above))
                             Dice(a, Spot(cx, cy, rx, ry, n, .8f), Mix(Mix(ZucC, Hex("#c8d070"), C01(l.VegCook) * .4f), Paste, coat * .35f), ZucSkin, n);
                 if (l.Garlic > 0)
@@ -187,9 +188,9 @@ namespace FantasyClinaryArk
                             a.Blend((int)p.x, (int)p.y, Mix(GarlicC, stew, .2f));
                         }
                 if (l.Tofu > 0)
-                    for (int i = 0; i < 56; i++, n++)
+                    for (int i = 0; i < GangCutArt.TofuCubes; i++, n++)
                         if (Show(n, above))
-                            TofuBit(a, Spot(cx, cy, rx, ry, n, .88f), C01(l.Crumble), Mix(TofuC, stew, .12f + C01(l.Thick) * .3f), n);
+                            GangCutArt.TofuCube(a, Spot(cx, cy, rx, ry, n, .78f), Mix(TofuC, stew, .12f + C01(l.Thick) * .3f));
             }
 
             bool Show(int n, bool above)
@@ -253,7 +254,7 @@ namespace FantasyClinaryArk
                 }
 
             if (l.Chili > 0)
-                for (int i = 0; i < 9; i++)
+                for (int i = 0; i < GangCutArt.ChiliRings; i++)
                 {
                     Vector2 p = Spot(cx, cy, rx, ry, 260 + i, .75f);
                     ChiliRing(a, p.x, p.y);
@@ -274,6 +275,7 @@ namespace FantasyClinaryArk
         /// <summary>A crumb of minced meat: an uneven clump, a fleck of fat when raw, browner at its edges as it cooks.</summary>
         public static void Meat(PixelCanvas a, Vector2 p, Color32 c, float cook, int seed)
         {
+            if (ScenarioThirdArt.Mince(a, p, c, cook, seed)) return;
             int x = (int)p.x, y = (int)p.y;
             a.Blend(x, y + 2, Out, .35f);
             a.Blend(x + 1, y + 2, Out, .35f);
@@ -295,6 +297,10 @@ namespace FantasyClinaryArk
         /// <summary>A diced cube of onion or 애호박 with its skin side.</summary>
         public static void Dice(PixelCanvas a, Vector2 p, Color32 c, Color32 edge, int seed)
         {
+            if (ScenarioNextArt.Is(a, "A03") && edge.Equals(ZucSkin))
+            {
+                GangZucchiniArt.Cube(a, p.x - 1, p.y - 1, seed, 1, c); return;
+            }
             int x = (int)p.x, y = (int)p.y;
             a.FillRect(x - 1, y - 1, 5, 5, Out, .45f);
             for (int j = 0; j < 3; j++)
@@ -360,11 +366,11 @@ namespace FantasyClinaryArk
         /// <summary>A ring of 청양고추: dark green skin round pale seeds.</summary>
         public static void ChiliRing(PixelCanvas a, float x, float y)
         {
+            if (ScenarioNextArt.Is(a, "A03")) { GangCutArt.ChiliRing(a, x, y); return; }
             int px = Mathf.RoundToInt(x), py = Mathf.RoundToInt(y);
             a.FillRect(px - 1, py - 1, 5, 5, Out, .5f);
             Color32 g = Hex("#2e6a1e");
-            for (int j = 0; j < 3; j++)
-            for (int i = 0; i < 3; i++)
+            for (int j = 0; j < 3; j++) for (int i = 0; i < 3; i++)
                 a.Blend(px + i, py + j, Shade(g, j == 0 ? .85f : .55f, px + i, py + j));
             a.Blend(px + 1, py + 1, Hex("#e8e0a0"));
         }
@@ -431,6 +437,10 @@ namespace FantasyClinaryArk
         /// <summary>A heap of diced onion or 애호박 (<paramref name="kind"/> 0 / 1) to sit inside a bowl.</summary>
         public static void DicePile(PixelCanvas a, float cx, float cy, float rx, float ry, int kind, int n)
         {
+            if (ScenarioNextArt.Is(a, "A03") && kind == 1)
+            {
+                GangZucchiniArt.Heap(a, cx, cy - 2, GangZucchiniArt.ZucchiniPieces); return;
+            }
             for (int i = 0; i < n; i++)
             {
                 Vector2 p = Spot(cx, cy, rx, ry, i * 3 + kind * 101, 1);
@@ -550,7 +560,7 @@ namespace FantasyClinaryArk
                 }
 
             if (chili)
-                for (int i = 0; i < 9; i++)
+                for (int i = 0; i < (ScenarioNextArt.Is(a, "A03") ? GangCutArt.ChiliRings : 9); i++)
                     ChiliRing(a, cx + 10 + (Hash(i, 7) - .5f) * 10, cy - 2 + (Hash(9, i) - .5f) * 6);
         }
 

@@ -882,7 +882,7 @@ namespace FantasyClinaryArk
                     break;
                 case Phase.Drain:
                     idle += dt;
-                    if (drained >= .2f && idle > 1.1f)
+                    if (drained >= .4f && tilt <= 0)
                         End();
                     break;
             }
@@ -1037,11 +1037,12 @@ namespace FantasyClinaryArk
     }
 
     // ====================================================================== 5. 냄비에 고기·대파·생강·팔각
-    internal sealed class PotItemsGame : DongpoGame
+    internal sealed class PotItemsGame : DongpoGame, IFlowConfirm
     {
         private enum Phase { Meat, Scallion, Ginger, Anise }
-        private static readonly Vector2 MeatAt = new Vector2(276, 54), ScallionAt = new Vector2(276, 96), GingerAt = new Vector2(262, 140),
-            AniseAt = new Vector2(300, 140);
+        // Keep the source food, arrow and its drag target below the right-hand gauge.
+        private static readonly Vector2 MeatAt = new Vector2(269, 101), ScallionAt = new Vector2(270, 134), GingerAt = new Vector2(232, 144),
+            AniseAt = new Vector2(301, 141);
         private Phase phase = Phase.Meat;
         private int meat;
         private float ginger, idle, window = 2.8f, fly, endIn = -1;
@@ -1062,7 +1063,7 @@ namespace FantasyClinaryArk
             if (!active || Done)
                 return;
             idle += dt;
-            if (phase == Phase.Ginger && ginger >= 5 && idle > 1.1f)
+            if (phase == Phase.Ginger && ginger >= 20 && fly <= 0)
             {
                 phase = Phase.Anise;
                 idle = 0;
@@ -1070,9 +1071,7 @@ namespace FantasyClinaryArk
 
             if (phase == Phase.Anise && !anise)
             {
-                window -= dt;
-                if (window <= 0)
-                    End();
+                // Optional ingredient waits for an explicit choice, not inactivity.
             }
 
             if (endIn >= 0)
@@ -1082,6 +1081,10 @@ namespace FantasyClinaryArk
                     End();
             }
         }
+
+        public bool CanConfirm => !Done && phase == Phase.Anise && endIn < 0;
+        public string ConfirmLabel => "선택 재료 없이 다음";
+        public void ConfirmFlow() { if(CanConfirm) End(); }
 
         public override void Down(Vector2 p)
         {
@@ -1164,7 +1167,7 @@ namespace FantasyClinaryArk
 
         public override (int, string) Timeout()
         {
-            S.MeatIn = 4;
+            S.MeatIn = meat;
             Commit();
             return (meat < 4 ? 20 : !scallion ? 40 : 55, "고기 → 대파 → 생강 20g 순서로 넣어요");
         }
@@ -1184,7 +1187,7 @@ namespace FantasyClinaryArk
             switch (phase)
             {
                 case Phase.Ginger:
-                    list.Add(Zone("생강", ginger, 40, 15, 25, $"{ginger:0}g", "20g"));
+                    list.Add(Zone("생강", ginger, 40, 20, 25, $"{ginger:0}g", "20g"));
                     break;
                 case Phase.Anise:
                     list.Add(Plain("팔각 (선택)", Mathf.Clamp01(window / 2.8f), anise ? "넣었어요" : "넣으려면 누르기"));
@@ -1285,7 +1288,7 @@ namespace FantasyClinaryArk
                 Add(dt * 160);
             }
 
-            if (amounts[at] >= Cur.Low - .01f && idle > 1f && !holding)
+            if (amounts[at] >= Cur.Low - .01f && !holding)
                 Next();
         }
 
@@ -1687,7 +1690,7 @@ namespace FantasyClinaryArk
             if (phase == Phase.Baste)
             {
                 idle += dt;
-                if (bastes >= 5 && idle > 1.1f)
+                if (bastes >= 5)
                     phase = Phase.Finish;
             }
 
@@ -1786,7 +1789,7 @@ namespace FantasyClinaryArk
     }
 
     // ====================================================================== 9. 담고 삶은계란 곁들이기
-    internal sealed class PlateDongpoGame : DongpoGame
+    internal sealed class PlateDongpoGame : DongpoGame, IFlowConfirm
     {
         private enum Phase { Meat, Sauce, Egg }
         private static readonly Vector2 DishC = new Vector2(214, 106);
@@ -1814,7 +1817,7 @@ namespace FantasyClinaryArk
             if (!active || Done)
                 return;
             idle += dt;
-            if (phase == Phase.Sauce && spoons >= 2 && idle > 1.1f)
+            if (phase == Phase.Sauce && spoons >= 2 && fly <= 0)
             {
                 phase = Phase.Egg;
                 idle = 0;
@@ -1822,9 +1825,7 @@ namespace FantasyClinaryArk
 
             if (phase == Phase.Egg && eggs == 0)
             {
-                window -= dt;
-                if (window <= 0)
-                    End();
+                // Optional ingredient waits for an explicit choice, not inactivity.
             }
 
             if (endIn >= 0)
@@ -1834,6 +1835,10 @@ namespace FantasyClinaryArk
                     End();
             }
         }
+
+        public bool CanConfirm => !Done && phase == Phase.Egg && endIn < 0;
+        public string ConfirmLabel => "선택 재료 없이 다음";
+        public void ConfirmFlow() { if(CanConfirm) End(); }
 
         public override void Down(Vector2 p)
         {

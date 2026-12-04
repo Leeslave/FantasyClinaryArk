@@ -20,15 +20,15 @@ namespace FantasyClinaryArk
         public float Curds = 1;         // 0 one sheet … 1 broken into small soft curds
         public float EggSet = .7f;      // how set the egg was when the rice went in (.6-1.0 = 살짝 뭉쳤을 때)
         public float Stuck;             // 0-1 rice stuck to the pan from not being stirred
-        public float Soy = 52;          // ml (원문: 3~4큰술 = 45~60ml)
+        public float Soy = 15;          // ml; revised 1-serving batch (archived source: 45~60ml)
         public float Burn = 5;          // seconds the 간장 caught before being mixed (원문: 약 5초)
         public float SoyIn = 1;         // 0-1 of the 간장 tossed through the rice
-        public float Msg = .5f;         // 큰술 (원문: 반 큰술)
+        public float Msg = .01f;         // normalized measure: 0.01 = 0.1g supplement
         public int Tosses = 8;          // 3분 더 볶기, 8 tosses in the game
         public float Spill;             // rice dropped while plating
         public Action Changed;
 
-        public float SoyLook => SoyIn * Mathf.Clamp(Soy / 52f, 0, 1.5f) * .95f;
+        public float SoyLook => SoyIn * Mathf.Clamp(Soy / 15f, 0, 1.5f) * .95f;
         public float BurnLook => SoyIn * Mathf.Clamp01((Burn - 6.5f) / 5f);
         public float ScallionLook => Mathf.Clamp01(Scallion);
 
@@ -60,7 +60,7 @@ namespace FantasyClinaryArk
 
         /// <summary>The result card's one line: the few amounts that make this dish. It has to fit the card (the sim measures it).</summary>
         public string Summary() =>
-            $"달걀 {Eggs}알 · 간장 {Spoons(Soy)} {Burn:0.#}초 눌림 · 미원 {Msg:0.##}큰술";
+            $"달걀 {Eggs}알 · 간장 {Spoons(Soy)} {Burn:0.#}초 눌림 · 조미료 {Msg * 10:0.##}g";
     }
 
     /// <summary>
@@ -114,22 +114,22 @@ namespace FantasyClinaryArk
                 {
                     Name = "밥 넣고 볶기", Time = 28, Stove = true, Demo = PotatoKitchen.Demo.Circle,
                     Make = k => new RiceInGame(k, s),
-                    Desc = "계란이 익어 살짝 뭉쳐질 때 밥을 넣어요. 계란이 눌어붙지 않게 손을 멈추지 말고 빙글빙글 볶아요.",
+                    Desc = "계란이 익어 살짝 뭉쳐질 때 밥 200g을 넣어요. 밥 양은 원문에 없어 정한 값이에요. 계란이 눌어붙지 않게 손을 멈추지 말고 빙글빙글 볶아요.",
                     Hint = "살짝 뭉칠 때 밥 → 쉬지 말고 빙글빙글", Clue = "원문 4~5번 · 살짝 뭉칠 때 밥, 눌어붙지 않게 볶기"
                 },
                 new PotatoKitchen.StepDef
                 {
                     Name = "간장 5초 태우기", Time = 30, Stove = true, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new SoyCenterGame(k, s),
-                    Desc = "밥을 밀어 가운데를 비우고 간장 3~4큰술(45~60ml)을 부어요. 약 5초 지글지글 태운 뒤, 더 타기 전에 팬을 눌러 얼른 섞어요.",
-                    Hint = "가운데 비우기 → 간장 붓기 → 5초 뒤 팬 누르기", Clue = "원문 6~8번 · 가운데 공간, 간장 3~4큰술 5초, 얼른 섞기"
+                    Desc = "밥을 밀어 가운데를 비우고 간장 1큰술(15ml, 원문에 없어 정한 보완 배합)을 부어요. 약 5초 지글지글 태운 뒤, 더 타기 전에 팬을 눌러 얼른 섞어요.",
+                    Hint = "가운데 비우기 → 간장 붓기 → 5초 뒤 팬 누르기", Clue = "원문 6~8 + 보완 · 간장 15ml, 검게 태우기 전에 섞기"
                 },
                 new PotatoKitchen.StepDef
                 {
-                    Name = "미원 넣고 3분 볶기", Time = 26, Stove = true, Demo = PotatoKitchen.Demo.Up,
+                    Name = "선택 조미료와 3분 볶기", Time = 26, Stove = true, Demo = PotatoKitchen.Demo.Up,
                     Make = k => new MsgTossGame(k, s),
-                    Desc = "미원 반 큰술을 넣고(숟가락 두 번), 웍을 위로 휙휙 털어 약 3분 더 볶아요. 게임에서는 여덟 번 털면 3분이에요.",
-                    Hint = "미원 톡톡 → 팬을 위로 휙 털기", Clue = "원문 9~10번 · 미원 반 큰술, 3분 더 볶기 (시간 압축)"
+                    Desc = "선택 조미료는 생략하거나 0.1g까지만 넣고, 웍을 위로 휙휙 털어 약 3분 더 볶아요. 게임에서는 여덟 번 털면 3분이에요.",
+                    Hint = "조미료 0~2번 또는 기다리기 → 팬 털기", Clue = "원문 9~10 + 보완 · 선택 조미료 0~0.1g, 3분 더 볶기 (시간 압축)"
                 },
                 new PotatoKitchen.StepDef
                 {
@@ -157,6 +157,13 @@ namespace FantasyClinaryArk
         }
 
         protected void Commit() => S.Changed?.Invoke();
+
+        protected bool ScenarioEnd(PixelCanvas a, string key)
+        {
+            if (a.SpriteFilter == null || !Done || Score != 100 || S.ScallionLook < .95f || S.ScallionFry < .8f || S.ScallionFry > 1.2f || S.Stuck > .05f || S.BurnLook > .05f || S.Rounds < 2.6f || S.Rounds > 3.4f || S.OilHeat < .7f || S.OilHeat > 1.05f) return false;
+            if (!(this is OilRoundsGame) && S.Eggs != 3) return false;
+            ScenarioCookingSprites.Draw(a, "A05/" + key, Pc.x, Pc.y, 3); return true;
+        }
 
         protected void Grade(int score, string note, Sfx sound)
         {
@@ -302,7 +309,7 @@ namespace FantasyClinaryArk
 
                     S.Rounds = rounds;
                     idle = pouring || keyRound > 0 ? 0 : idle + dt;
-                    if (rounds >= .9f && idle > 1.1f)
+                    if (rounds >= 2.9f && !pouring && keyRound <= 0)
                         StartHeat();
                     break;
                 case Phase.Heat:
@@ -487,6 +494,7 @@ namespace FantasyClinaryArk
 
         public override void Art(PixelCanvas a)
         {
+            if (ScenarioEnd(a, "10_wok_scallion")) return;
             Stove.Draw(a, K.Time);
             EggFriedRiceArt.Oil(a, K.Time, rounds, phase == Phase.Pour ? 0 : heat);
             if (phase == Phase.Fry)
@@ -694,6 +702,7 @@ namespace FantasyClinaryArk
 
         public override void Art(PixelCanvas a)
         {
+            if (ScenarioEnd(a, "12_wok_scramble")) return;
             PanBase(a);
             if (curds < .04f)
                 for (int i = 0; i < eggs; i++)
@@ -866,6 +875,7 @@ namespace FantasyClinaryArk
 
         public override void Art(PixelCanvas a)
         {
+            if (ScenarioEnd(a, "13_wok_rice")) return;
             float mix = Mathf.Clamp01(turned / Turns);
             PanBase(a, phase == Phase.Wait ? 1 : 1 - mix);
             if (phase == Phase.Wait)
@@ -899,11 +909,11 @@ namespace FantasyClinaryArk
         }
     }
 
-    // ====================================================================== 5. 가운데 비우기 → 간장 3~4큰술 → 5초 태우기 → 얼른 섞기
+    // ====================================================================== 5. 가운데 비우기 → 간장 1큰술 → 5초 태우기 → 얼른 섞기
     internal sealed class SoyCenterGame : EggFriedRiceGame
     {
         private enum Phase { Clear, Pour, Burn, Mix }
-        private const float Hole = .55f, MaxSoy = 90, SoyLow = 45, SoyHigh = 60, BurnLow = 4, BurnHigh = 6, MixTime = 1.1f;
+        private const float Hole = .55f, MaxSoy = 30, SoyLow = 12, SoyHigh = 18, BurnLow = 4, BurnHigh = 6, MixTime = 1.1f;
         private const float BottleX = 266, BottleY = 112;
         private Phase phase = Phase.Clear;
         private float hole, soy, burn, tilt, keyPour, idle, sound, mix, pushFrom = -1, keyClear;
@@ -950,7 +960,7 @@ namespace FantasyClinaryArk
                     if (Flowing)
                     {
                         if (pouring)
-                            soy = Mathf.Min(MaxSoy, soy + dt * 15);
+                            soy = Mathf.Min(MaxSoy, soy + dt * 5);
                         Mouth(out float mx, out float my, out _, out _, out _);
                         if (R < .85f)
                             K.Parts.Emit(mx + (R - .5f), my, (Pc.x - mx) * 1.2f, 40, FriedRiceArt.Soy[3], .5f, 240, 1, Pc.y + R * 4, true);
@@ -963,7 +973,7 @@ namespace FantasyClinaryArk
 
                     idle = pouring || keyPour > 0 ? 0 : idle + dt;
                     S.Soy = soy;
-                    if (soy >= 5 && idle > 1)
+                    if (soy >= 5 && !pouring && keyPour <= 0)
                     {
                         phase = Phase.Burn;
                         K.Play(Sfx.Tick);
@@ -1070,9 +1080,9 @@ namespace FantasyClinaryArk
             S.Soy = soy;
             S.Burn = burn;
             S.SoyIn = 1;
-            int soyScore = Band(soy, SoyLow, SoyHigh, 30, 75), burnScore = Band(burn, BurnLow, BurnHigh, 2.5f, 7.5f, 72, 45);
+            int soyScore = Band(soy, SoyLow, SoyHigh, 6, 25), burnScore = Band(burn, BurnLow, BurnHigh, 2.5f, 7.5f, 72, 45);
             int score = (soyScore * 2 + burnScore * 3) / 5;
-            string note = soyScore < 100 ? soy < SoyLow ? $"간장 {EggFriedRiceState.Spoons(soy)}로는 싱거워요. 3~4큰술을 넣어요" : $"간장 {EggFriedRiceState.Spoons(soy)}는 짜요. 3~4큰술이면 돼요"
+            string note = soyScore < 100 ? soy < SoyLow ? $"간장 {EggFriedRiceState.Spoons(soy)}로는 싱거워요. 1큰술을 넣어요" : $"간장 {EggFriedRiceState.Spoons(soy)}는 짜요. 1큰술이면 돼요"
                 : burnScore < 100 ? burn < BurnLow ? "간장을 너무 빨리 섞었어요. 5초쯤 태워야 눌은 향이 나요" : "간장이 타서 쓴맛이 났어요. 5초쯤에 섞어요"
                 : "치익! 눌은 간장 향이 밥에 고루 뱄어요";
             Grade(score, note, score >= 90 ? Sfx.Perfect : Sfx.Ok);
@@ -1084,12 +1094,12 @@ namespace FantasyClinaryArk
             S.Burn = phase == Phase.Burn ? burn : Mathf.Max(burn, 9);
             S.SoyIn = 1;
             Commit();
-            return (phase >= Phase.Burn ? 40 : 15, "가운데를 비우고 간장 3~4큰술, 5초 뒤에 섞어요");
+            return (phase >= Phase.Burn ? 40 : 15, "가운데를 비우고 간장 1큰술, 5초 뒤에 섞어요");
         }
 
         public override void Skip()
         {
-            S.Soy = 52;
+            S.Soy = 15;
             S.Burn = 5;
             S.SoyIn = 1;
         }
@@ -1104,7 +1114,7 @@ namespace FantasyClinaryArk
                     list.Add(Gauge.Meter("가운데 비우기", hole / Hole, hole >= Hole ? "자리 완성" : "밥을 바깥으로"));
                     break;
                 case Phase.Pour:
-                    list.Add(Zone("간장", soy, MaxSoy, SoyLow, SoyHigh, $"{soy:0}ml · {EggFriedRiceState.Spoons(soy)}", "3~4큰술"));
+                    list.Add(Zone("간장", soy, MaxSoy, SoyLow, SoyHigh, $"{soy:0}ml · {EggFriedRiceState.Spoons(soy)}", "1큰술"));
                     break;
                 default:
                     list.Add(Zone("간장 태우기", burn, 9, BurnLow, BurnHigh, $"{burn:0.0}초", "약 5초"));
@@ -1120,9 +1130,10 @@ namespace FantasyClinaryArk
 
         public override void Art(PixelCanvas a)
         {
+            if (ScenarioEnd(a, "15_wok_finished")) return;
             PanBase(a, 0);
             float bump = phase == Phase.Mix ? Mathf.Abs(Mathf.Sin(mix * Mathf.PI * 3)) * 3 : 0;
-            float soyIn = phase == Phase.Mix ? Mathf.Clamp01(mix) * Mathf.Clamp(soy / 52f, 0, 1.5f) * .95f : 0;
+            float soyIn = phase == Phase.Mix ? Mathf.Clamp01(mix) * Mathf.Clamp(soy / 15f, 0, 1.5f) * .95f : 0;
             float burnt = phase == Phase.Mix ? Mathf.Clamp01(mix) * Mathf.Clamp01((burn - 6.5f) / 5f) : 0;
             if (hole > .05f && phase != Phase.Mix || mix < .5f)
                 EggFriedRiceArt.Puddle(a, K.Time, Pc.x, Pc.y + 2, soy * (phase == Phase.Mix ? 1 - mix * 2 : 1), burn);
@@ -1161,11 +1172,11 @@ namespace FantasyClinaryArk
         }
     }
 
-    // ====================================================================== 6. 미원 반 큰술 → 3분 더 볶기
-    internal sealed class MsgTossGame : EggFriedRiceGame
+    // ====================================================================== 6. 선택 조미료 0~0.1g → 3분 더 볶기
+    internal sealed class MsgTossGame : EggFriedRiceGame, IFlowConfirm
     {
         private enum Phase { Msg, Toss }
-        private const float Spoon = .25f, Low = .4f, High = .6f;
+        private const float Spoon = .005f, Low = 0, High = .01f;
         private const int Target = 8;
         private static readonly Vector2 Dish = new Vector2(272, 132);
         private Phase phase = Phase.Msg;
@@ -1188,11 +1199,7 @@ namespace FantasyClinaryArk
             if (phase == Phase.Msg)
             {
                 idle = spoon > 0 ? 0 : idle + dt;
-                if (msg > 0 && idle > .9f)
-                {
-                    phase = Phase.Toss;
-                    K.Play(Sfx.Tick);
-                }
+
                 return;
             }
 
@@ -1215,7 +1222,7 @@ namespace FantasyClinaryArk
             if (phase == Phase.Msg)
             {
                 if (Near(p, Dish.x, Dish.y, 30, 22) || p.x > 230)
-                    Submit();
+                    AddOrToss();
                 return;
             }
 
@@ -1234,7 +1241,11 @@ namespace FantasyClinaryArk
 
         public override void Up(Vector2 p) => swipeFrom = float.NaN;
 
-        public override void Submit()
+        public bool CanConfirm => !Done && phase == Phase.Msg;
+        public string ConfirmLabel => "조미료 선택 완료 · 볶기";
+        public void ConfirmFlow() { if(CanConfirm) { phase=Phase.Toss; K.Play(Sfx.Tick); } }
+        public override void Submit() { if(CanConfirm) ConfirmFlow(); else AddOrToss(); }
+        private void AddOrToss()
         {
             if (Done)
                 return;
@@ -1242,7 +1253,7 @@ namespace FantasyClinaryArk
             {
                 if (spoon > 0)
                     return;
-                msg = Mathf.Min(2, msg + Spoon);
+                msg = Mathf.Min(.1f, msg + Spoon);
                 spoon = .4f;
                 idle = 0;
                 K.Play(Sfx.Salt);
@@ -1272,10 +1283,10 @@ namespace FantasyClinaryArk
         private void End()
         {
             S.Msg = msg;
-            int msgScore = Band(msg, Low, High, .2f, .8f, 75, 50);
+            int msgScore = Band(msg, Low, High, 0, .025f, 75, 50);
             int stickScore = Mathf.RoundToInt(100 - S.Stuck * 60);
             int score = (msgScore * 2 + stickScore) / 3;
-            string note = msgScore < 100 ? msg < Low ? "미원이 조금 적어요. 반 큰술이면 숟가락 두 번이에요" : "미원이 많아요. 반 큰술이면 충분해요"
+            string note = msgScore < 100 ? msg < Low ? "미원이 조금 적어요. 조미료는 생략하거나 0.1g까지만 넣어요" : "미원이 많아요. 0.1g이면 충분해요"
                 : stickScore < 90 ? "중간에 웍을 쉬어서 밥이 조금 눌었어요" : "3분 동안 고루 볶여 밥알이 고슬고슬해요";
             Grade(score, note, score >= 90 ? Sfx.Perfect : Sfx.Ok);
         }
@@ -1285,23 +1296,23 @@ namespace FantasyClinaryArk
             S.Msg = msg;
             S.Tosses = tosses;
             Commit();
-            return (phase == Phase.Toss ? 35 + tosses * 4 : 15, "미원 반 큰술 → 웍을 위로 털어 3분 볶기");
+            return (phase == Phase.Toss ? 35 + tosses * 4 : 15, "선택 조미료 0~0.1g → 웍을 위로 털어 3분 볶기");
         }
 
         public override void Skip()
         {
-            S.Msg = .5f;
+            S.Msg = .01f;
             S.Tosses = Target;
         }
 
         private string Minutes => $"{tosses * 180 / Target / 60}:{tosses * 180 / Target % 60:00}";
-        public override string Measure() => $"미원 {msg:0.##}큰술 · {Minutes} 볶음 (실제 3분)";
+        public override string Measure() => $"조미료 {msg * 10:0.##}g · {Minutes} 볶음 (실제 3분)";
 
         public override void Gauges(List<Gauge> list)
         {
             if (phase == Phase.Msg)
             {
-                list.Add(Zone("미원", msg, 1, Low, High, $"{msg:0.##}큰술", "반 큰술"));
+                list.Add(Gauge.Meter("선택 조미료", msg / .05f, $"{msg * 10:0.##}g · 완료로 확정"));
                 return;
             }
 
@@ -1315,6 +1326,7 @@ namespace FantasyClinaryArk
 
         public override void Art(PixelCanvas a)
         {
+            if (ScenarioEnd(a, "15_wok_finished")) return;
             PanBase(a, 0);
             float jump = toss > 0 ? Mathf.Sin(toss / .38f * Mathf.PI) * 10 : 0;
             float spread = toss > 0 ? 1 + Mathf.Sin(toss / .38f * Mathf.PI) * .08f : 1;
@@ -1475,8 +1487,10 @@ namespace FantasyClinaryArk
     /// <summary>Recipes with their own hand-made course in the lab (instead of the automatic one).</summary>
     internal static class RecipeDishes
     {
-        public static PotatoKitchen.CustomCourse Course(Recipe recipe) => recipe.Id switch
+        public static PotatoKitchen.CustomCourse Course(Recipe recipe)
         {
+            PotatoKitchen.CustomCourse course = recipe.Id switch
+            {
             "A01" => EggplantFry.Course(recipe),
             "A06" => KimchiJeon.Course(recipe),
             "A21" => Yukjeon.Course(recipe),
@@ -1502,7 +1516,7 @@ namespace FantasyClinaryArk
             "A08" => Sulbap.Course(recipe),
             "A13" => Bossam.Course(recipe),
             "A15" => Bibimguksu.Course(recipe),
-            "A14" => Bolognese.Course(recipe),
+            "A14" => HouseBolognese.Course(recipe),
             "A23" => Jipkoba.Course(recipe),
             "A24" => Jjajang.Course(recipe),
             "A25" => ChadolJjamppong.Course(recipe),
@@ -1522,6 +1536,17 @@ namespace FantasyClinaryArk
             "C06" => Natto.Course(recipe),
             "C07" => GrilledNori.Course(recipe),
             "C19" => GreenTeaChazuke.Course(recipe),
+            "C02" => YesterdayCurry.Course(recipe),
+            "C05" => Oden.Course(recipe),
+            "C23" => Nikujaga.Course(recipe),
+            "C27" => KatsuCurry.Course(recipe),
+            "C12" => Nukazuke.Course(recipe),
+            "C13" => ChilledWatermelon.Course(recipe),
+            "C15" => DaikonTsuma.Course(recipe),
+            "C16" => Hiyajiru.Course(recipe),
+            "B07" => Melon.Course(recipe),
+            "C24" => Yakisoba.Course(recipe),
+            "C25" => CrabPonzu.Course(recipe),
             "A05" => EggFriedRice.Course(recipe),
             "A07" => DongpoPork.Course(recipe),
             "A29" => Pizza.Course(recipe),
@@ -1529,7 +1554,9 @@ namespace FantasyClinaryArk
             "B08" => Tiramisu.Course(recipe),
             "C26" => Pudding.Course(recipe),
             _ => null
-        };
+            };
+            return VegetablePreparation.Include(recipe, course);
+        }
 
         public static PotatoKitchen.StepDef[] Steps(Recipe recipe) => Course(recipe)?.Steps;
     }

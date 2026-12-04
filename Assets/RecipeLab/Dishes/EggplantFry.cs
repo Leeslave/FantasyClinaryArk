@@ -117,8 +117,8 @@ namespace FantasyClinaryArk
                 {
                     Name = "전분물 부어 튀김꽃 만들기", Time = 56, Stove = true, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new LaceGame(k, s),
-                    Desc = "물 0.5컵에 감자전분 1큰술을 풀어 전분물을 만들고, 기름 위에 골고루 부어요. 전분물이 그물처럼 퍼져 바삭한 튀김꽃이 돼요. 노릇하고 바삭해지면 건져요.",
-                    Hint = "물 0.5컵 → 전분 1큰술 → 젓기 → 팬 전체에 골고루 → 노릇하면 건지기", Clue = "원문 6~7 · 전분물을 기름 위에 골고루. 노릇하고 바삭해지면"
+                    Desc = "물 0.5컵에 감자전분 1큰술을 풀어요. 전부 붓지 않고 숟가락으로 조금씩 흩뿌려요. 원문에 없어 정한 값: 컵 200mL, 쓸 양은 2~3큰술이에요. 기름이 튀면 멈추고 거리를 둬요. 노릇하고 바삭해지면 건져요.",
+                    Hint = "전분물 젓기 → 2~3큰술만 조금씩 → 노릇하면 건지기", Clue = "원문 6~7 · 전분물을 기름 위에 골고루. 노릇하고 바삭해지면"
                 },
                 new PotatoKitchen.StepDef
                 {
@@ -608,7 +608,7 @@ namespace FantasyClinaryArk
                 phase = Phase.Coat;
                 wait = .3f;
             }
-            else if (phase == Phase.Coat && (Settled(Coat, .9f) || rubs > 0 && idle > 3))
+            else if (phase == Phase.Coat && Settled(Coat, .9f))
                 End();
         }
 
@@ -806,7 +806,7 @@ namespace FantasyClinaryArk
                 {
                     int to = Mathf.Min(S.Count, placed + 3);
                     Vector2[] spots = PanSpots(S.Count);
-                    for (int i = placed; i < to; i++)
+                    for (int i = placed; i < to && i < spots.Length; i++)
                         for (int j = 0; j < 4; j++)
                             K.Parts.Emit(PanC.x + spots[i].x + (R - .5f) * 16, PanC.y + spots[i].y - 4, (R - .5f) * 50, -40 - R * 30, Hex("#ffe9a8"), .35f, 240);
                     placed = to;
@@ -939,7 +939,7 @@ namespace FantasyClinaryArk
 
         private float Water => water * .25f;
         private float Starch => starch * .5f;
-        private float Poured => pours * .1f;
+        private float Poured => pours * .0375f; // 7.5mL per small spoon; five pours use 2.5 tbsp, leaving slurry in the bowl.
 
         public override void Update(float dt, bool active)
         {
@@ -973,7 +973,7 @@ namespace FantasyClinaryArk
                 phase = Phase.Pour;
                 wait = .4f;
             }
-            else if (phase == Phase.Pour && (Poured >= Water - 1e-3f || Settled(Poured, .45f)))
+            else if (phase == Phase.Pour && (Poured >= Water - 1e-3f || Settled(Poured, .18f)))
             {
                 phase = Phase.Crisp;
                 wait = .3f;
@@ -1036,9 +1036,11 @@ namespace FantasyClinaryArk
             float min = Mathf.Min(S.Cover), max = Mathf.Max(S.Cover);
             int even = max <= 0 ? 0 : min >= .9f ? 100 : min > 0 ? 70 : 40;
             int crisp = Band(brown, .85f, 1.05f, .7f, 1.2f, 65, 30);
-            int score = (w + st + even * 2 + crisp * 4) / 8;
+            int amount = Band(Poured, .15f, .225f, .075f, .3f);
+            int score = (w + st + amount + even * 2 + crisp * 4) / 9;
             string note = score >= 90 ? "튀김꽃이 팬 가득 퍼져 노릇하고 바삭해요"
                 : crisp < 100 ? brown < .85f ? "덜 튀겨 튀김꽃이 하얗고 눅눅해요" : "너무 튀겨 색이 진하고 쓴맛이 나요"
+                : amount < 100 ? "전분물은 2~3큰술만 조금씩 써요"
                 : even < 100 ? "전분물이 한쪽에만 부어졌어요. 골고루 부어요"
                 : w < 100 ? "전분물의 물이 0.5컵이 아니에요" : "전분물의 전분이 1큰술이 아니에요";
             Grade(score, note);
@@ -1059,7 +1061,7 @@ namespace FantasyClinaryArk
             S.Brown = .95f;
         }
 
-        public override string Measure() => $"물 {Water:0.##}컵 · 전분 {Starch:0.#}큰술 · 부은 양 {Poured:0.#}컵";
+        public override string Measure() => $"물 {Water:0.##}컵 · 전분 {Starch:0.#}큰술 · 쓴 양 {Poured * 200 / 15:0.#}큰술";
 
         public override void Gauges(List<Gauge> list)
         {
@@ -1075,7 +1077,7 @@ namespace FantasyClinaryArk
                     list.Add(Plain("가라앉은 전분 풀기", stirs / 3f, stirs >= 3 ? "다 풀렸어요" : "젓는 중"));
                     break;
                 case Phase.Pour:
-                    list.Add(Zone("기름 위에 골고루 붓기", Poured, .8f, .45f, .55f, $"{Poured:0.#}컵", "다 붓기"));
+                    list.Add(Zone("숟가락으로 조금씩 흩뿌리기", Poured, .3f, .18f, .20f, $"{Poured * 200 / 15:0.#}큰술", "2~3큰술만"));
                     break;
                 default:
                     list.Add(Zone("튀김꽃 · 바삭하게", brown, 1.5f, .85f, 1.05f, brown > 1.05f ? "진해요" : brown >= .85f ? "노릇!" : "튀기는 중", "노릇·바삭"));

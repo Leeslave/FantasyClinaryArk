@@ -236,6 +236,9 @@ namespace FantasyClinaryArk
                     }
                 }
 
+                c = ScenarioNextArt.Pork(a, c, (x - x0 + .5f) / Mathf.Max(1, x1 - x0 + 1), (y - y0 + .5f) / Mathf.Max(1, d + hRows), l, skinUp);
+                c = ScenarioThirdArt.Pork(a, c, (x - x0 + .5f) / Mathf.Max(1, x1 - x0 + 1), (y - y0 + .5f) / Mathf.Max(1, d + hRows), l);
+                if ((ScenarioNextArt.Is(a, "A07") || ScenarioThirdArt.Is(a, "A13")) && liquid.HasValue && y > y1 - sinkRows) c = Mix(c, liquid.Value, .62f);
                 if (l.Scum > 0 && Hash(x * 3 + seed * 5, y * 5 + 1) < l.Scum * .22f)
                     c = Mix(c, ScumC, .7f);
                 // Cel-shaded: each surface sits on clean bands of its ramp, no dither noise on the layers.

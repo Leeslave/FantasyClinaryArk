@@ -78,7 +78,7 @@ namespace FantasyClinaryArk
             course.Reset = s.Reset;
             course.DrawResult = (art, k) =>
             {
-                BlGame.Served(art, s, 160, 112, k.Time);
+                BlGame.Served(art, s, 96, 90, k.Time);
                 k.Parts.Draw(art);
             };
             course.Steps = new[]
@@ -190,13 +190,14 @@ namespace FantasyClinaryArk
                     light += .12f;
                 }
 
-                a.Blend(x, y, Shade(c, light, x, y), alpha);
+                a.Blend(x, y, ScenarioThirdArt.Grain(a, Shade(c, light, x, y), "A14", "07_sauce_texture", (x - cx + rx) / (rx * 2), (y - cy + ry) / (ry * 2)), alpha);
             }
         }
 
         /// <summary>One blanched broccoli floret: a pale stalk under a bumpy bright-green crown, tinted by the sauce.</summary>
         public static void Broc(PixelCanvas a, float x, float y, float k, float sauce, int seed, Color32 sauceCol)
         {
+            if (ScenarioThirdArt.Broccoli(a, x, y, k, sauce, sauceCol)) return;
             int sx = Mathf.RoundToInt(x), sy = Mathf.RoundToInt(y);
             int sl = Mathf.RoundToInt(4 * k);
             a.FillRect(sx - 2, sy - 1, 4, sl + 2, Out);
@@ -227,6 +228,7 @@ namespace FantasyClinaryArk
         /// <summary>A slice of black olive: a near-black ring round its hole, a soft shine on the top edge.</summary>
         public static void Olive(PixelCanvas a, float x, float y, int seed, float k = 1)
         {
+            if (ScenarioThirdArt.Olive(a, x, y, k)) return;
             float r = 2.6f * k, hole = 1.05f * k;
             for (int py = Mathf.FloorToInt(y - r - 1); py <= y + r + 1; py++)
             for (int px = Mathf.FloorToInt(x - r - 1); px <= x + r + 1; px++)
@@ -334,7 +336,7 @@ namespace FantasyClinaryArk
                 bool face = y < top + 4;
                 Color32 c = rind ? RindC : Hash(x * 3, y * 7) < .18f ? Hex("#e2c886") : CheeseC;
                 float light = rind ? .7f : face ? .95f : .78f - (y - cy) / h * .1f;
-                a.Blend(x, y, Shade(c, light, x, y));
+                a.Blend(x, y, ScenarioThirdArt.Grain(a, Shade(c, light, x, y), "A14", "03_cheese_wedge", (x - x0) / 34f, (y - cy + h / 2) / h));
             }
         }
 
@@ -407,6 +409,7 @@ namespace FantasyClinaryArk
             {
                 float ang = Hash(i, 81 + seed) * 6.28f, d = Mathf.Sqrt(Hash(83 + seed, i)) * (.5f + .5f * C01(grate / 8f));
                 float x = cx + Mathf.Cos(ang) * d * rx, y = cy + Mathf.Sin(ang) * d * ry - (1 - d) * 3;
+                if (ScenarioThirdArt.Cheese(a, x, y, melt, toast, i)) continue;
                 if (melt < .5f)
                 {
                     Color32 c = Hash(i, 85) < .3f ? Hex("#fffaf0") : CheeseC;

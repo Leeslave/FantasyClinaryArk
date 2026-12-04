@@ -40,7 +40,7 @@ namespace FantasyClinaryArk
 
         /// <summary>The result card's one line: the few amounts that make this dish. It has to fit the card (the sim measures it).</summary>
         public string Summary() =>
-            $"연유 {Milk:0}g · 레이디핑거 {Fingers}개 · 냉장 {Hours:0}시간";
+            $"연유 {Milk:0}g · 레이디핑거 {Fingers * 2}개 · 냉장 {Hours:0}시간";
     }
 
     /// <summary>
@@ -80,15 +80,15 @@ namespace FantasyClinaryArk
                 {
                     Name = "커피 하나에 따뜻한 물 12큰술", Time = 26, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new TiraCoffeeGame(k, s),
-                    Desc = "인스턴트 커피(원문: 카누) 하나를 다 넣고 따뜻한 물을 12큰술 넣어요. 물이 적으면 쓰고 많으면 싱거워요.",
+                    Desc = "무가당 인스턴트 커피 2g 한 포를 넣고 따뜻한 물을 12큰술 넣어요. 물이 적으면 쓰고 많으면 싱거워요.",
                     Hint = "커피 하나 → 물 12큰술", Clue = "원문 레이디 핑거 · 카누를 하나 다 넣고 따뜻한 물 12큰술"
                 },
                 new PotatoKitchen.StepDef
                 {
                     Name = "레이디핑거 적셔서 깔기", Time = 40, Demo = PotatoKitchen.Demo.Hold,
                     Make = k => new DipLayGame(k, s),
-                    Desc = "누르고 있는 동안 레이디핑거를 커피에 담가요. 반쯤 배어들면 떼서 용기 바닥에 깔아요. 원문에 개수가 없어 바닥을 덮는 6개로 정했어요. 너무 오래 담그면 부서져요.",
-                    Hint = "누르고 있기: 적시기 → 떼면 깔기 × 6", Clue = "원문 레이디 핑거 · 플레이팅 1 · 커피에 적신 레이디핑거를 아래에"
+                    Desc = "누르고 있는 동안 레이디핑거를 커피에 담가요. 반쯤 배어들면 떼서 용기 바닥에 깔아요. 원문에 없어 정한 비스킷 120g(약 12개)을 2개씩 6줄로 깔아요. 너무 오래 담그면 부서져요.",
+                    Hint = "누르고 있기: 적시기 → 떼면 두 개씩 깔기 × 6", Clue = "원문 레이디 핑거 · 플레이팅 1 · 커피에 적신 레이디핑거를 아래에"
                 },
                 new PotatoKitchen.StepDef
                 {
@@ -520,7 +520,7 @@ namespace FantasyClinaryArk
             float avg = 0;
             foreach (float s in soak)
                 avg += s / 6;
-            string note = score >= 90 ? "여섯 개 모두 반쯤 적셔 촉촉하게 깔았어요"
+            string note = score >= 90 ? "열두 개를 두 개씩 반쯤 적셔 6줄로 깔았어요"
                 : avg < .4f ? "덜 적셔 레이디핑거가 퍽퍽해요" : "너무 오래 담가 레이디핑거가 흐물흐물해요";
             Grade(score, note);
         }
@@ -538,12 +538,12 @@ namespace FantasyClinaryArk
             S.Soak = new[] { .55f, .55f, .55f, .55f, .55f, .55f };
         }
 
-        public override string Measure() => $"레이디핑거 {laid}/6 · 적심 {Current * 100:0}%";
+        public override string Measure() => $"레이디핑거 {laid * 2}/12 · 적심 {Current * 100:0}%";
 
         public override void Gauges(List<Gauge> list)
         {
             if (laid < 6)
-                list.Add(Zone($"{laid + 1}번째 레이디핑거 적시기", Current, 1.2f, .4f, .7f, $"{Current * 100:0}%", "반쯤"));
+                list.Add(Zone($"{laid + 1}번째 두 개씩 적시기", Current, 1.2f, .4f, .7f, $"{Current * 100:0}%", "반쯤"));
         }
 
         public override Callout? Shout => holding && Current > .8f ? new Callout("부서져요!", "#ffb08a") : (Callout?)null;
@@ -570,7 +570,8 @@ namespace FantasyClinaryArk
             Vector2 at = place > 0
                 ? Vector2.Lerp(new Vector2(DishCx - 50 + laid * 20, DishCy + 16), Coffee + new Vector2(0, -16), place / .45f)
                 : Coffee + new Vector2(-4, holding ? -2 : -18);
-            TiramisuArt.Ladyfinger(a, at.x, at.y, Current, 0);
+            TiramisuArt.Ladyfinger(a, at.x - 9, at.y - 4, Current, 0);
+            TiramisuArt.Ladyfinger(a, at.x + 9, at.y + 4, Current, 0);
             a.BlitScaled(HandDown, at.x + 4, at.y - 22, 22, 24);
         }
     }

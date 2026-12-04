@@ -193,6 +193,9 @@ namespace FantasyClinaryArk
         public readonly Color32[] Buf;
         public readonly Texture2D Texture;
         private readonly Color32[] upload;
+        // Optional per-canvas art skin. Null for the story kitchen; gameplay and masks stay unchanged.
+        internal Func<PixelSprite, PixelSprite> SpriteFilter;
+        internal Action<PixelCanvas> BeforeUpload;
 
         public PixelCanvas(int w, int h)
         {
@@ -216,6 +219,7 @@ namespace FantasyClinaryArk
 
         public void Upload()
         {
+            BeforeUpload?.Invoke(this);
             for (int y = 0; y < H; y++)
                 Array.Copy(Buf, y * W, upload, (H - 1 - y) * W, W);
             Texture.SetPixels32(upload);
@@ -249,6 +253,7 @@ namespace FantasyClinaryArk
 
         public void Blit(PixelSprite s, float fx, float fy, float alpha = 1)
         {
+            if (SpriteFilter != null) s = SpriteFilter(s);
             int x0 = Mathf.RoundToInt(fx), y0 = Mathf.RoundToInt(fy);
             for (int y = 0; y < s.H; y++)
             {
@@ -267,6 +272,7 @@ namespace FantasyClinaryArk
         /// <summary>Nearest-neighbour stretch into the rectangle (x, y, w, h).</summary>
         public void BlitScaled(PixelSprite s, float fx, float fy, float fw, float fh)
         {
+            if (SpriteFilter != null) s = SpriteFilter(s);
             int x0 = Mathf.RoundToInt(fx), y0 = Mathf.RoundToInt(fy);
             int w = Mathf.RoundToInt(fw), h = Mathf.RoundToInt(fh);
             if (w <= 0 || h <= 0)
@@ -287,6 +293,7 @@ namespace FantasyClinaryArk
         /// <summary>Same as translate(tx, ty); rotate(r); drawImage(s, ox, oy) on a 2D canvas.</summary>
         public void BlitRotated(PixelSprite s, float tx, float ty, float r, float ox, float oy)
         {
+            if (SpriteFilter != null) s = SpriteFilter(s);
             float cos = Mathf.Cos(r), sin = Mathf.Sin(r);
             float minX = float.MaxValue, minY = float.MaxValue, maxX = float.MinValue, maxY = float.MinValue;
             foreach (var corner in new[] { new Vector2(ox, oy), new Vector2(ox + s.W, oy), new Vector2(ox, oy + s.H), new Vector2(ox + s.W, oy + s.H) })

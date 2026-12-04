@@ -63,14 +63,14 @@ namespace FantasyClinaryArk
                     Name = "마른 팬 약불에 앞뒤 5~10초", Time = 45, Stove = true, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new NrToastGame(k, s),
                     Desc = "기름 없는 마른 팬에 약불(4칸 중 1칸)을 켜고 김 8조각을 올려요. 앞면 5~10초, 한 번에 뒤집어 뒷면 5~10초. 초록빛이 돌면 꺼내요.",
-                    Hint = "약불 1칸 → 올리기 1 → 앞 5~10초 → 뒤집기 1 → 뒤 5~10초", Clue = "2 · 마른 팬 약불, 앞뒤 각 5~10초 (타지 않게)"
+                    Hint = "약불 → 앞뒤 각 5~10초", Clue = "2 · 마른 팬 약불, 앞뒤 각 5~10초 (타지 않게)"
                 },
                 new PotatoKitchen.StepDef
                 {
                     Name = "밥을 김에 싸서", Time = 40, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new NrWrapGame(k, s),
                     Desc = "뜨거운 밥을 주걱으로 3~4번(약 200g) 담고, 구운 김을 접시에 옮겨요. 밥 한 숟가락을 김에 1~2번 싸고, 간장은 원하면 아주 조금.",
-                    Hint = "밥 3~4 → 김 옮기기 1 → 싸기 1~2 → 간장 0~1", Clue = "3 · 밥 한 숟가락을 김에 싸서, 간장은 아주 조금"
+                    Hint = "밥 담기 → 김 싸기 → 간장 선택", Clue = "3 · 밥 한 숟가락을 김에 싸서, 간장은 아주 조금"
                 }
             };
             course.Measure = s.Summary();
@@ -268,7 +268,7 @@ namespace FantasyClinaryArk
     // ====================================================================== 2. 굽기
     internal sealed class NrToastGame : NrGame
     {
-        private static readonly Vector2 BoardAt = new Vector2(262, 70);
+        private static readonly Vector2 BoardAt = new Vector2(262, 140);
 
         public NrToastGame(KitchenContext k, NrState s) : base(k, s)
         {
@@ -284,7 +284,7 @@ namespace FantasyClinaryArk
             {
                 Key = "side1", Label = "앞면 굽기 (초)", Kind = PhaseKind.Timed, Max = 18, Lo = 5, Hi = 10, Rate = 1.6f, Zone = "5~10초", Sound = Sfx.Tick,
                 Shout = "초록빛이 돌아요!", Set = v => S.Side1 = v,
-                Text = v => $"{v:0}초 · " + (v < 5 ? "아직 검보라색" : v <= 10 ? "초록빛이 돌아요" : "타는 냄새가 나요"),
+                Text = v => $"{v:0}초",
                 Note = v => v < 5 ? "덜 구워 앞면이 눅눅해요" : "너무 구워 앞면이 갈색으로 탔어요"
             });
             Add(new Phase
@@ -296,12 +296,12 @@ namespace FantasyClinaryArk
             {
                 Key = "side2", Label = "뒷면 굽기 (초)", Kind = PhaseKind.Timed, Max = 18, Lo = 5, Hi = 10, Rate = 1.6f, Zone = "5~10초", Sound = Sfx.Tick,
                 Weight = 2, Shout = "바삭해요!", Set = v => S.Side2 = v,
-                Text = v => $"{v:0}초 · " + (v < 5 ? "아직 눅눅해요" : v <= 10 ? "바삭해요" : "타요"),
+                Text = v => $"{v:0}초",
                 Note = v => v < 5 ? "덜 구워 뒷면이 눅눅해요" : "너무 구워 김이 갈색으로 타고 써요"
             });
         }
 
-        protected override string Hint => "약불 1칸 → 올리기 1 → 앞 5~10초 → 뒤집기 1 → 뒤 5~10초";
+        protected override string Hint => "약불 → 앞뒤 각 5~10초";
         protected override string GoodNote() => $"마른 팬 {GrArt.FireOf(S.Fire)}에 앞 {S.Side1:0}초, 뒤 {S.Side2:0}초 바삭하게 구웠어요";
 
         public override void Skip()
@@ -315,9 +315,10 @@ namespace FantasyClinaryArk
 
         public override void Art(PixelCanvas a)
         {
+            GrArt.Counter(a);
             GrArt.Stove(a, S.Fire, K.Time);
             bool flipping = Is("flip") && Acting;
-            if (S.In >= 1 && !flipping)
+            if (S.In >= 1 && !flipping && !(Is("in") && Acting))
                 for (int i = 0; i < 8; i++)
                 {
                     Vector2 p = InPan(i);
@@ -395,7 +396,7 @@ namespace FantasyClinaryArk
             });
         }
 
-        protected override string Hint => "밥 3~4 → 김 옮기기 1 → 싸기 1~2 → 간장 0~1";
+        protected override string Hint => "밥 담기 → 김 싸기 → 간장 선택";
         protected override string GoodNote() => S.Toast >= .7f && S.Toast <= 1.4f ? "바삭한 김에 뜨거운 밥을 싸서 먹었어요" : "쌌지만 김 굽기가 아쉬워요";
 
         public override void Skip()

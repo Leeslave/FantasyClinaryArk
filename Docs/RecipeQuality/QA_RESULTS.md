@@ -2,6 +2,14 @@
 
 작성 2026-11-20. 여기 적은 숫자는 모두 실제로 실행한 결과입니다. 실행하지 않은 항목은 `미검증`으로 표시했습니다.
 
+## 2026-12-04 · 정식 Assets 통합 확인
+
+- `tmp/ScenarioStageQA/Assets/RecipeLab`와 정식 `Assets/RecipeLab`의 파일 내용 차이: 0개. 씬은 기존 `Assets/Scenes/RecipeLab.unity`를 사용합니다.
+- 정식 프로젝트에서 Unity 컴파일 및 화면 캡처 실행. 레시피 목록의 직접 플레이·성공 재생·실패 재생 버튼과 가지튀김 조리 화면을 직접 확인했습니다. 이것은 캡처 검사이며 사람의 직접 플레이 완주 검증은 아닙니다.
+- `RecipePreviewAudit.Run`: 64개 실행, 성공 평균 감자전 99점 / 나머지 63개 100점. **실패 재생 46개 기준 미달**(실패 평균 45점 이상). 전체 검사 합격이 아닙니다. 이전 작업본의 실패 재생 동작을 그대로 보존했습니다.
+- 로그: `Logs/recipe-lab-integration.log`, `Logs/recipe-lab-playback-integration.log`, `Logs/RecipeLab/RecipePreviewAudit.txt`. 화면과 보고서 사본: `evidence/AssetsIntegration_20261204/`.
+- 본편 씬·설정·빌드 목록·레시피 원문·자동 플레이어 변경 없음. 웹 빌드, 소리, 전체 요리 아트 품질 재검수는 미실시. 아래 기존 Gate 수치와 판정은 과거 검사 기록입니다.
+
 ## 요약
 
 | 항목 | 결과 |

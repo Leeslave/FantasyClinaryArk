@@ -59,7 +59,7 @@ namespace FantasyClinaryArk
                 {
                     Name = "쌀 씻어 20~30분 불려 물기 빼기", Time = 60, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new SbRiceGame(k, s),
-                    Desc = "쌀 1컵을 볼에 담고 물을 부어 헹궈요. '깨끗하게'는 물이 맑아질 때까지 3번 헹구는 것으로 정했어요. 20~30분 불린 뒤 물을 따라 버려요.",
+                    Desc = "마른 쌀 180ml컵 한 컵(약150g)을 볼에 담고 물을 부어 헹궈요. '깨끗하게'는 물이 맑아질 때까지 3번 헹구는 것으로 정했어요. 20~30분 불린 뒤 물을 따라 버려요.",
                     Hint = "쌀 1컵 → 3번 헹구기 → 20~30분에 누르기 → 물 빼기", Clue = "원문 1 · 쌀을 깨끗하게 씻어 20~30분 정도 불린 뒤 물기를 뺍니다"
                 },
                 new PotatoKitchen.StepDef

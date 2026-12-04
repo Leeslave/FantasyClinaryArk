@@ -134,9 +134,9 @@ namespace FantasyClinaryArk
                 },
                 new PotatoKitchen.StepDef
                 {
-                    Name = "참나물 6~8cm로 썰어 버무리기", Time = 44, Demo = PotatoKitchen.Demo.Tap,
+                    Name = "참나물과 소스 버무리기", Time = 44, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new HerbGame(k, s),
-                    Desc = "참나물을 깨끗하게 씻고 6~8cm 길이로 잘라요. 양은 원문에 없어 한 줌으로 정했어요. 양념과 버무려 육전과 함께 담아요.",
+                    Desc = "참나물을 깨끗하게 씻고 6~8cm 길이로 잘라요. 원문에 없어 정한 값: 참나물 100g, 만든 양념 중 1큰술부터 넣어 버무리고 간을 봐서 더해요. 전량 붓지 않고 육전과 담아요.",
                     Hint = "씻기 → 6~8cm로 자르기 → 버무리기", Clue = "원문 참나물 무침 2~3 · 깨끗하게 씻고 6~8cm로. 소스와 섞어 육전과 함께"
                 }
             };

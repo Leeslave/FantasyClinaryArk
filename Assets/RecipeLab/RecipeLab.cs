@@ -71,6 +71,9 @@ namespace FantasyClinaryArk
         private RectTransform lockedCover, tabBar, contentArea, actionBar;
         private Button lockButton, sourceButton, previousButton, nextButton, unlockShownButton, lockAllButton;
         private readonly List<Button> playButtons = new List<Button>();
+        private RectTransform previewBar;
+        private Button successPreviewButton, failurePreviewButton;
+        private RecipeLabPreview preview;
         private RectTransform kitchenRoot;
         private PotatoKitchen kitchen;
 
@@ -228,6 +231,8 @@ namespace FantasyClinaryArk
 
             Text label = Label(Stretch(rect, 14, 0, -96, 0), "", bodyFont, 18, Cream, TextAnchor.MiddleLeft);
             Text state = Label(Stretch(rect, 0, 0, -12, 0, true), "", bodyFont, 15, Muted, TextAnchor.MiddleRight);
+            state.rectTransform.anchorMin = new Vector2(1, 0);
+            state.rectTransform.offsetMin = new Vector2(-86, 0);
             return (recipe, button, surface, label, state);
         }
 
@@ -307,8 +312,11 @@ namespace FantasyClinaryArk
 
             for (int i = 0; i < playButtons.Count; i++)
                 playButtons[i].gameObject.SetActive(false);
+            previewBar.gameObject.SetActive(open);
             if (open)
             {
+                SetButton(successPreviewButton, "성공 자동 재생", () => PreviewRecipe(r, false));
+                SetButton(failurePreviewButton, "실패 자동 재생", () => PreviewRecipe(r, true));
                 // Every recipe plays as its shared-minigame course; the story dishes also keep their own kitchen.
                 SetButton(playButtons[0], "미니게임 플레이", () => CookRecipe(r));
                 if (Playable.TryGetValue(r.Id, out var courses))
@@ -473,6 +481,7 @@ namespace FantasyClinaryArk
 
         private static string SourcePage(Recipe r)
         {
+            r = r.Original ?? r;
             var text = new StringBuilder();
             foreach (string meta in r.Meta)
                 Note(text, meta);
@@ -545,6 +554,7 @@ namespace FantasyClinaryArk
                 CloseKitchen();
                 SetStatus($"{recipe.Id} 주방에서 나왔습니다.");
             }, course);
+            ScenarioStageSkin.Bind(kitchen, recipe.Id);
         }
 
         internal void CookRecipe(Recipe recipe)
@@ -563,6 +573,7 @@ namespace FantasyClinaryArk
                     CloseKitchen();
                     SetStatus($"{recipe.Id} 주방에서 나왔습니다.");
                 }, story.Value);
+                ScenarioStageSkin.Bind(kitchen, recipe.Id);
                 return;
             }
 
@@ -577,6 +588,22 @@ namespace FantasyClinaryArk
                 CloseKitchen();
                 SetStatus($"{recipe.Id} 주방에서 나왔습니다.");
             }, course);
+            ScenarioStageSkin.Bind(kitchen, recipe.Id);
+        }
+
+        internal void PreviewRecipe(Recipe recipe, bool fail)
+        {
+            if (preview == null) preview = gameObject.AddComponent<RecipeLabPreview>();
+            preview.Stop();
+            CookRecipe(recipe);
+            preview.Begin(this, recipe, fail, bodyFont);
+        }
+
+        internal void ExitPreview()
+        {
+            preview?.Stop();
+            CloseKitchen();
+            SetStatus("자동 재생을 마치고 레시피 랩으로 돌아왔습니다.");
         }
 
         private void OpenKitchen()
@@ -585,6 +612,7 @@ namespace FantasyClinaryArk
             {
                 kitchen = kitchenRoot.gameObject.AddComponent<PotatoKitchen>();
                 kitchen.Setup(headingFont, bodyFont, restaurant, hartzPortrait);
+                kitchenRoot.gameObject.AddComponent<RecipeLabTextLayout>();
             }
 
             kitchenRoot.gameObject.SetActive(true);
@@ -593,6 +621,7 @@ namespace FantasyClinaryArk
 
         private void CloseKitchen()
         {
+            preview?.Stop();
             kitchenRoot.gameObject.SetActive(false);
             EventSystem.current?.SetSelectedGameObject(null);
         }
@@ -638,7 +667,7 @@ namespace FantasyClinaryArk
         {
             Surface(frame, 0, 0, W, 64, Panel);
             Surface(frame, 0, 64, W, 2, Border);
-            Label(Box(frame, 28, 8, 300, 48), "레시피 연구소", headingFont, 32, Cream, TextAnchor.MiddleLeft);
+            Label(Box(frame, 28, 8, 228, 48), "레시피 연구소", headingFont, 32, Cream, TextAnchor.MiddleLeft);
             Label(Box(frame, 268, 10, 460, 24), "개발용 씬 · 하츠의 식당 레시피 64종", bodyFont, 16, Gold, TextAnchor.MiddleLeft);
             status = Label(Box(frame, 268, 34, 760, 24), "", bodyFont, 15, Muted, TextAnchor.MiddleLeft);
             counter = Label(Box(frame, 1040, 12, 212, 40), "", headingFont, 24, Gold, TextAnchor.MiddleRight);
@@ -731,7 +760,7 @@ namespace FantasyClinaryArk
                 tabButtons.Add(button);
             }
 
-            contentArea = Box(frame, 464, 256, 784, 382);
+            contentArea = Box(frame, 464, 256, 784, 334);
             contentScroll = MakeScroll(contentArea, out RectTransform textRect, 760);
             content = Label(textRect, "", bodyFont, 19, Cream, TextAnchor.UpperLeft);
             content.supportRichText = true;
@@ -755,6 +784,12 @@ namespace FantasyClinaryArk
                 playButtons.Add(MakeButton(actionBar, 118 + i * 136, 0, 130, 46, 16));
             sourceButton = MakeButton(actionBar, 528, 0, 110, 46, 16);
             lockButton = MakeButton(actionBar, 644, 0, 128, 46, 17);
+
+            previewBar = Box(frame, 464, 600, 772, 38);
+            Label(Box(previewBar, 0, 0, 148, 38), "조작 없이 보기", bodyFont, 17, Gold, TextAnchor.MiddleLeft);
+            successPreviewButton = MakeButton(previewBar, 156, 0, 208, 38, 17);
+            failurePreviewButton = MakeButton(previewBar, 374, 0, 208, 38, 17);
+            Label(Box(previewBar, 594, 0, 178, 38), "결과까지 자동 진행", bodyFont, 15, Muted, TextAnchor.MiddleRight);
         }
 
         private ScrollRect MakeScroll(RectTransform viewport, out RectTransform scrolled, float width)

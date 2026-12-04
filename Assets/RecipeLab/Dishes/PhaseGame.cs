@@ -5,11 +5,11 @@ namespace FantasyClinaryArk
 {
     internal enum PhaseKind
     {
-        /// <summary>Each tap adds one (a spoonful, a cut, a stir). Over once the amount is in the zone and the player stops.</summary>
+        /// <summary>Each tap adds one. The required count completes after its action animation.</summary>
         Count,
         /// <summary>The value climbs by itself (minutes, heat); one tap stops it.</summary>
         Timed,
-        /// <summary>The value climbs while held; letting go (and pausing) ends it.</summary>
+        /// <summary>The value climbs while held; releasing immediately confirms it.</summary>
         Hold,
         /// <summary>Plays by itself (a pour, a transfer); input is ignored.</summary>
         Anim
@@ -49,7 +49,7 @@ namespace FantasyClinaryArk
     /// the same rules as the hand-written games so the autoplay pilot can read them: each phase has its own label, a
     /// counted phase ends once the player stops pressing, a timed phase starts climbing straight away.
     /// </summary>
-    internal abstract class PhaseGame : LabGame
+    internal abstract class PhaseGame : LabGame, IFlowConfirm
     {
         protected readonly List<Phase> Phases = new List<Phase>();
         protected int Index;
@@ -105,7 +105,7 @@ namespace FantasyClinaryArk
                 return;
             }
 
-            Wait = Cur.Kind == PhaseKind.Count ? .45f : 0;
+            Wait = 0;
             OnPhase(Cur);
         }
 
@@ -131,7 +131,7 @@ namespace FantasyClinaryArk
             switch (p.Kind)
             {
                 case PhaseKind.Count:
-                    if (Settled(p.Value, p.ZoneLo))
+                    if (p.Lo > 0 && p.Value >= p.Lo && Act <= 0)
                         Next();
                     break;
                 case PhaseKind.Timed:
@@ -151,7 +151,7 @@ namespace FantasyClinaryArk
                         if (p.Value >= p.Max)
                             Holding = false;
                     }
-                    else if (p.Value > 0 && idle > 1.1f)
+                    else if (p.Value > 0)
                         Next();
 
                     break;
@@ -179,7 +179,14 @@ namespace FantasyClinaryArk
         /// <summary>Holding has just started (a pour begins).</summary>
         protected virtual void OnHold() { }
 
-        public override void Up(Vector2 pt) => Holding = false;
+        public override void Up(Vector2 pt)
+        {
+            Holding = false;
+            if(!Done && !Finished && Cur.Kind == PhaseKind.Hold && Cur.Value > 0) Next();
+        }
+        public bool CanConfirm => !Done && !Finished && Cur.Lo <= 0 && (Cur.Counted || Cur.Kind == PhaseKind.Hold);
+        public string ConfirmLabel => "선택 완료 · 다음";
+        public void ConfirmFlow() { if(CanConfirm) { Holding=false; Next(); } }
 
         public override void Submit()
         {
@@ -192,7 +199,7 @@ namespace FantasyClinaryArk
                 return;
             }
 
-            Tap();
+            if(CanConfirm) ConfirmFlow(); else Tap();
         }
 
         private void Tap()
@@ -253,7 +260,11 @@ namespace FantasyClinaryArk
         public override (int, string) Timeout()
         {
             Commit();
-            return (Mathf.RoundToInt(40f * Index / Mathf.Max(1, Phases.Count)), Hint);
+            Phase p = Cur;
+            bool outside = p.Value < p.ZoneLo || p.Value > p.ZoneHi;
+            string note = outside ? p.Note?.Invoke(p.Value) : null;
+            // Keep the original timeout score; explain the unfinished action rather than repeating the whole step.
+            return (Mathf.RoundToInt(40f * Index / Mathf.Max(1, Phases.Count)), note ?? $"{p.Label} 도중에 시간이 끝났어요.");
         }
 
         protected string TextOf(Phase p) => p.Text?.Invoke(p.Value) ?? $"{p.Value:0}";
@@ -263,6 +274,7 @@ namespace FantasyClinaryArk
         public override void Gauges(List<Gauge> list)
         {
             Phase p = Cur;
+            if (CanConfirm) { list.Add(Plain(p.Label, p.Max > 0 ? p.Value / p.Max : 0, TextOf(p) + " · 선택 완료로 확정")); return; }
             if (p.Kind == PhaseKind.Anim)
                 list.Add(Plain(p.Label, p.Value, TextOf(p)));
             else
@@ -276,6 +288,15 @@ namespace FantasyClinaryArk
                 if (Finished || Done)
                     return null;
                 Phase p = Cur;
+                if (p.Counted && p.Lo > 0 && p.Value >= p.Lo)
+                    return new Callout("완료!", "#a8dcb0", 32);
+                if (p.Kind == PhaseKind.Hold && p.Graded && Holding)
+                {
+                    if (p.Value > p.ZoneHi)
+                        return new Callout("너무 오래 했어요. 떼요!", "#edaaa0", 32);
+                    if (p.Value >= p.ZoneLo)
+                        return new Callout(p.Shout ?? "지금 손을 떼요!", "#a8dcb0", 32);
+                }
                 bool live = p.Kind == PhaseKind.Timed || p.Kind == PhaseKind.Hold && Holding;
                 return live && p.Shout != null && p.Value >= p.Lo && p.Value <= p.Hi ? new Callout(p.Shout, "#a8dcb0") : (Callout?)null;
             }

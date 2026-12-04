@@ -106,14 +106,14 @@ namespace FantasyClinaryArk
                 {
                     Name = "3~5분 속까지 튀기기", Time = 40, Stove = true, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new OkFryGame(k, s),
-                    Desc = "굴을 5개씩 2번 기름에 넣고, 노릇하고 속까지 익는 3~5분에 눌러 망에 건져요.",
+                    Desc = "굴을 5개씩 2번 기름에 넣고, 3~5분은 참고로 삼고 속까지 충분히 익혀 건져요. 실제 조리는 굴 중심 85℃에서 1분 이상을 확인하며, 크면 더 익혀요.",
                     Hint = "넣기 2 → 3~5분에 누르기 → 건지기", Clue = "3 · 3~5분 이상 노릇하게, 속까지 완전히"
                 },
                 new PotatoKitchen.StepDef
                 {
                     Name = "익었나 갈라 보고 담기", Time = 45, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new OkServeGame(k, s),
-                    Desc = "하나를 갈라 속까지 익었는지 보고, 접시에 양배추채 80g · 굴튀김 · 레몬 웨지를 담아요. 타르타르소스는 원하면 2큰술까지.",
+                    Desc = "중심 가열을 확인하고 하나를 갈라 상태를 본 뒤, 접시에 양배추채 80g · 굴튀김 · 레몬 웨지를 담아요. 타르타르소스는 원하면 2큰술까지.",
                     Hint = "갈라 보기 1 → 양배추 1 → 굴 1 → 레몬 1 → 타르타르 0~2", Clue = "3 · 속까지 익었는지 확인 / 4 · 양배추채 · 레몬 · 타르타르"
                 }
             };

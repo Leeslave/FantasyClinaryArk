@@ -9,7 +9,7 @@ namespace FantasyClinaryArk
     /// 100g, 두부 1/2모, 양파 1/2개, 애호박 1/3개, 청양고추 1개, 다진마늘 1큰술, 물 200ml) and the order and heat
     /// (약불 1분, 중약불 자작, 2분 더). It leaves a few open, decided here: 참기름 '조금' = 1작은술, 대파 = 송송 썬
     /// 한 줌, 고기가 '익기 시작' = 겉의 분홍빛이 반쯤 가실 때, 볶기는 5~7번 뒤적이기. The 양파 · 애호박 · 대파 ·
-    /// 청양고추 come ready cut, as the source has no cutting step.
+    /// 청양고추 are prepared interactively. User revision: cube tofu instead of crumbling it.
     /// </summary>
     internal sealed class GdState
     {
@@ -21,7 +21,7 @@ namespace FantasyClinaryArk
         public static StewLook Full() => new StewLook
         {
             Oil = 1, Meat = 1, MeatCook = 1, Onion = 1, Zucchini = 1, VegCook = 1, Doenjang = 3, Gochujang = .5f, Fry = 1, Water = 200, Dissolve = 1,
-            Garlic = 1, Tofu = 1, Crumble = 1, Reduce = 1, Pa = 1, Chili = 1, Thick = 1
+            Garlic = 1, Tofu = 1, Crumble = 0, Reduce = 1, Pa = 1, Chili = 1, Thick = 1
         };
 
         public void Reset()
@@ -91,10 +91,10 @@ namespace FantasyClinaryArk
                 },
                 new PotatoKitchen.StepDef
                 {
-                    Name = "두부 으깨 넣고 중약불 자작하게", Time = 60, Stove = true, Demo = PotatoKitchen.Demo.Tap,
+                    Name = "두부 깍둑썰고 자작하게", Time = 60, Stove = true, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new GdTofuGame(k, s),
-                    Desc = "두부 1/2모를 손으로 잘게 으깨 넣어요. 불을 중약불로 한 칸 올리고, 국물이 자작해질 때까지 끓여요.",
-                    Hint = "5~7번 으깨기 → 불 한 칸 올리기 → 자작할 때 누르기", Clue = "원문 5 · 두부를 잘게 으깨 넣고 중약불에서 자작해질 때까지 끓입니다"
+                    Desc = "두부 1/2모의 물기를 빼고 평평하게 놓아요. 판 → 막대 → 90° 돌려 큐브로 썰어 넣어요. 잡는 손끝은 오므려 칼 뒤에 둬요. 중약불에서 자작하게 끓여요. 사용자 요청으로 으깨기에서 깍둑썰기로 변경. 원문에 없어 정한 값: 약 1.5cm·대표 칼질 횟수(판 1번, 막대 4번, 가로 3번).",
+                    Hint = "물기 빼기 → 판·막대·큐브 → 넣기 → 불 한 칸 → 자작할 때 누르기", Clue = "사용자 수정 · 두부를 깍둑썰어 넣기. 원문 5의 으깨기는 보완본에서 변경"
                 },
                 new PotatoKitchen.StepDef
                 {
@@ -130,8 +130,10 @@ namespace FantasyClinaryArk
         protected override void Commit() => S.Changed?.Invoke();
 
         /// <summary>The 뚝배기 with the stew in it, from anywhere (the result screen too).</summary>
-        public static void Pot(PixelCanvas a, StewLook l, float cx, float cy, float rx, float ry, float depth, float boil, float time) =>
+        public static void Pot(PixelCanvas a, StewLook l, float cx, float cy, float rx, float ry, float depth, float boil, float time)
+        {
             GangDoenjangArt.Ttukbaegi(a, cx, cy, rx, ry, depth, c => GangDoenjangArt.Stew(c, cx, cy + 1.5f, rx - 7, ry - 5, l, boil, time));
+        }
 
         /// <summary>The burner, the 뚝배기 and the heat knob.</summary>
         protected void Stove(PixelCanvas a, float boil)
@@ -447,7 +449,7 @@ namespace FantasyClinaryArk
             {
                 Vector2 from = added == 1 ? OnionAt : ZucAt;
                 Vector2 p = Vector2.Lerp(from, PotC, fly) + new Vector2(0, -Mathf.Sin(fly * Mathf.PI) * 24);
-                GangDoenjangArt.DicePile(a, p.x, p.y, 12, 4, added == 1 ? 0 : 1, 18);
+                GangDoenjangArt.DicePile(a, p.x, p.y, 12, 4, added == 1 ? 0 : 1, added == 1 ? GangZucchiniArt.OnionPieces : GangZucchiniArt.ZucchiniPieces);
                 return;
             }
 
@@ -806,182 +808,6 @@ namespace FantasyClinaryArk
     }
 
     // ====================================================================== 5. 두부 · 중약불 · 자작
-    internal sealed class GdTofuGame : GdGame
-    {
-        private enum Phase { Crush, Knob, Simmer }
-        private static readonly Vector2 TofuAt = new Vector2(266, 132);
-        private Phase phase;
-        private int crushes, clicks;
-        private float reduce, act, wait, slide;
-
-        public GdTofuGame(KitchenContext k, GdState s) : base(k, s)
-        {
-            S.Heat = 1;
-            S.L.Tofu = S.L.Crumble = S.L.Reduce = 0;
-        }
-
-        public override void Update(float dt, bool active)
-        {
-            idle += dt;
-            act = Mathf.Max(0, act - dt);
-            wait = Mathf.Max(0, wait - dt);
-            if (slide > 0)
-            {
-                slide = Mathf.Min(1, slide + dt * 2.2f);
-                if (slide >= 1)
-                {
-                    slide = 0;
-                    S.L.Tofu = 1;
-                    phase = Phase.Knob;
-                    wait = .45f;
-                    K.Play(Sfx.Plop);
-                    Commit();
-                }
-
-                return;
-            }
-
-            if (Done || !active || wait > 0)
-                return;
-            switch (phase)
-            {
-                case Phase.Crush:
-                    if (Settled(crushes, 5))
-                        slide = .01f;
-                    break;
-                case Phase.Knob:
-                    if (Settled(clicks, .9f))
-                    {
-                        phase = Phase.Simmer;
-                        wait = .45f;
-                    }
-
-                    break;
-                default:
-                    reduce = Mathf.Min(1.5f, reduce + dt * (S.Heat >= 2 ? .085f : .045f));
-                    S.L.Reduce = reduce;
-                    S.Boil = Mathf.Clamp01(.4f + S.Heat * .2f);
-                    if (reduce >= 1.5f)
-                        Submit();
-                    Commit();
-                    break;
-            }
-        }
-
-        public override void Down(Vector2 p) => Submit();
-
-        public override void Submit()
-        {
-            if (Done || wait > 0 || slide > 0)
-                return;
-            idle = 0;
-            act = .4f;
-            switch (phase)
-            {
-                case Phase.Crush:
-                    crushes++;
-                    S.L.Crumble = Mathf.Min(1, crushes / 6f);
-                    K.Play(Sfx.Stamp);
-                    for (int i = 0; i < 6; i++)
-                        K.Parts.Emit(TofuAt.x + (R - .5f) * 30, TofuAt.y - 8, (R - .5f) * 50, -30 - R * 30, GangDoenjangArt.TofuC, .5f, 260, 1, TofuAt.y + R * 4, true);
-                    break;
-                case Phase.Knob:
-                    if (S.Heat >= 4)
-                        return;
-                    clicks++;
-                    S.Heat++;
-                    K.Play(Sfx.Tick);
-                    break;
-                default:
-                    End();
-                    return;
-            }
-
-            Commit();
-        }
-
-        private void End()
-        {
-            int c = Band(crushes, 5, 7, 3, 10, 65, 35), h = S.Heat == 2 ? 100 : S.Heat == 3 ? 65 : 35, r = Band(reduce, .85f, 1.05f, .65f, 1.25f, 65, 35);
-            int score = (c + h + r * 2) / 4;
-            string note = score >= 90 ? "두부를 잘게 으깨 넣고 중약불에서 자작하게 끓였어요"
-                : c < 100 ? crushes < 5 ? "두부가 덩어리져 있어요. 잘게 으깨요" : "두부를 너무 짓이겼어요"
-                : h < 100 ? "중약불로 끓여요" : reduce < .85f ? "아직 국물이 많아요" : "너무 졸아 바닥이 눌었어요";
-            Grade(score, note);
-        }
-
-        public override (int, string) Timeout()
-        {
-            S.L.Tofu = 1;
-            Commit();
-            return ((int)phase * 20, "으깨기 → 불 한 칸 → 자작할 때 누르기");
-        }
-
-        public override void Skip()
-        {
-            S.Heat = 2;
-            S.L.Tofu = 1;
-            S.L.Crumble = 1;
-            S.L.Reduce = 1;
-        }
-
-        public override string Measure() => $"{crushes}번 으깸 · {HeatLabel(S.Heat)}";
-
-        public override void Gauges(List<Gauge> list)
-        {
-            switch (phase)
-            {
-                case Phase.Crush:
-                    list.Add(Zone("두부 잘게 으깨기", crushes, 10, 5, 7, crushes >= 5 ? "잘게!" : $"{crushes}번", "5~7번"));
-                    break;
-                case Phase.Knob:
-                    list.Add(Zone("중약불로 올리기", clicks, 3, .9f, 1.1f, HeatLabel(S.Heat), "중약불"));
-                    break;
-                default:
-                    list.Add(Zone("자작해질 때까지", reduce, 1.5f, .85f, 1.05f, reduce > 1.05f ? "바닥이 눌어요" : reduce >= .85f ? "자작!" : "국물이 많아요", "자작"));
-                    break;
-            }
-        }
-
-        public override Callout? Shout => phase == Phase.Simmer && reduce >= .85f && reduce <= 1.05f ? new Callout("자작해요!", "#a8dcb0") : (Callout?)null;
-
-        public override void Art(PixelCanvas a)
-        {
-            Stove(a, phase == Phase.Simmer ? .4f + S.Heat * .2f : .3f);
-            if (phase == Phase.Simmer)
-                JokbalTacoArt.Steam(a, PotC.x - 10, PotC.y - 16, 46, .6f, K.Time);
-            GangDoenjangArt.TofuPlate(a, TofuAt.x, TofuAt.y, crushes / 6f, S.L.Tofu > 0 || slide > 0);
-        }
-
-        public override void ArtTop(PixelCanvas a)
-        {
-            if (Done)
-                return;
-            if (slide > 0)
-            {
-                Vector2 c = Vector2.Lerp(TofuAt, PotC, slide) + new Vector2(0, -Mathf.Sin(slide * Mathf.PI) * 26);
-                for (int i = 0; i < 40; i++)
-                    GangDoenjangArt.TofuBit(a, c + new Vector2((Hash(i, 3) - .5f) * 22, (Hash(5, i) - .5f) * 8), 1, GangDoenjangArt.TofuC, i);
-                return;
-            }
-
-            if (wait > 0 || phase == Phase.Simmer)
-                return;
-            float t = act > 0 ? 1 - act / .4f : 0;
-            if (phase == Phase.Crush)
-            {
-                if (act > 0)
-                    a.BlitScaled(HandDown, TofuAt.x - 12 + (crushes % 3 - 1) * 8, TofuAt.y - 34 + t * 10, 24, 26);
-                else
-                    Arrow(a, TofuAt.x, TofuAt.y - 24);
-            }
-            else if (act > 0)
-                a.Blit(HandDown, KnobAt.x - 10, KnobAt.y - 30 + t * 4);
-            else
-                Arrow(a, KnobAt.x, KnobAt.y - 18);
-        }
-    }
-
     // ====================================================================== 6. 대파 · 청양고추 · 2분
     internal sealed class GdPaGame : GdGame
     {

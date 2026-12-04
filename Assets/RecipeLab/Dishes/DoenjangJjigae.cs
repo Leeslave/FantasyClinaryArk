@@ -55,7 +55,7 @@ namespace FantasyClinaryArk
             course.Reset = s.Reset;
             course.DrawResult = (art, k) =>
             {
-                DjGame.Served(art, s, 160, 104, k.Time);
+                DjGame.Served(art, s, 92, 92, k.Time);
                 k.Parts.Draw(art);
             };
             course.Steps = new[]
@@ -138,6 +138,7 @@ namespace FantasyClinaryArk
         /// <summary>A half-moon slice of 애호박 lying flat: pale green flesh, a ring of seeds, the dark green skin round the curve.</summary>
         public static void HalfMoon(PixelCanvas a, float cx, float cy, float r, float cook, Color32 stew, int seed)
         {
+            if (ScenarioNextArt.Zucchini(a, cx, cy, r, cook, stew, seed)) return;
             float ang = Hash(seed, 3) * Mathf.PI * 2;
             float ca = Mathf.Cos(ang), sa = Mathf.Sin(ang);
             Color32 flesh = Mix(Mix(GangDoenjangArt.ZucC, Hex("#c8d070"), C01(cook) * .45f), stew, .12f + C01(cook) * .1f);
@@ -166,6 +167,7 @@ namespace FantasyClinaryArk
         /// <summary>A square of onion: pale layers, turning see-through and golden-brown as it cooks in the stew.</summary>
         public static void OnionBit(PixelCanvas a, float x, float y, float cook, Color32 stew, int seed)
         {
+            if (ScenarioNextArt.Onion(a, x, y, cook, stew, seed)) return;
             int px = Mathf.RoundToInt(x), py = Mathf.RoundToInt(y);
             int w = 4 + (Hash(seed, 1) < .5f ? 1 : 0), h = 3;
             Color32 c = Mix(GangDoenjangArt.OnionC, stew, .1f + C01(cook) * .4f);
@@ -179,6 +181,7 @@ namespace FantasyClinaryArk
         /// <summary>A soft white tofu cube in the stew, a brown tinge round its foot.</summary>
         public static void TofuCube(PixelCanvas a, float x, float y, Color32 stew, int seed)
         {
+            if (ScenarioNextArt.Tofu(a, x, y, stew, seed)) return;
             int px = Mathf.RoundToInt(x), py = Mathf.RoundToInt(y);
             const int w = 7, top = 3, front = 4;
             a.FillRect(px - 1, py - 1, w + 2, top + front + 2, Out, .55f);
@@ -249,7 +252,7 @@ namespace FantasyClinaryArk
                 switch (kind)
                 {
                     case 0:
-                        MashArt.Chunk(a, p.x, p.y, 7, Mix(Mix(PotatoRaw, PotatoDone, C01(s.PotatoCook)), stew, .12f + C01(s.PotatoCook) * .15f), seed + 3);
+                        if (!ScenarioNextArt.Potato(a, p.x, p.y, s.PotatoCook, stew)) MashArt.Chunk(a, p.x, p.y, 7, Mix(Mix(PotatoRaw, PotatoDone, C01(s.PotatoCook)), stew, .12f + C01(s.PotatoCook) * .15f), seed + 3);
                         break;
                     case 1:
                         OnionBit(a, p.x, p.y, vegCook, stew, seed);
@@ -294,7 +297,7 @@ namespace FantasyClinaryArk
             if (gone)
                 return;
             for (int i = 0; i < 9; i++)
-                MashArt.Chunk(a, cx - 10 + (i % 4) * 6 + (i / 4) * 2, cy - 4 + (i / 4) * 3 - (i % 2), 7, PotatoRaw, i + 3);
+                if (!ScenarioNextArt.Potato(a, cx - 10 + (i % 4) * 6 + (i / 4) * 2, cy - 4 + (i / 4) * 3 - (i % 2), 0, PotatoRaw)) MashArt.Chunk(a, cx - 10 + (i % 4) * 6 + (i / 4) * 2, cy - 4 + (i / 4) * 3 - (i % 2), 7, PotatoRaw, i + 3);
         }
 
         public static void OnionPlate(PixelCanvas a, float cx, float cy, bool gone)

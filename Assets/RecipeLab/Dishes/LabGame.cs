@@ -28,8 +28,8 @@ namespace FantasyClinaryArk
             Finish(score, note, score >= 90 ? Sfx.Perfect : Sfx.Ok);
         }
 
-        /// <summary>A counted phase is over once its amount reaches the zone and the player has stopped pressing.</summary>
-        protected bool Settled(float value, float low) => value >= low - 1e-3f && idle > 1.1f;
+        /// <summary>A counted phase completes as soon as the required amount is reached.</summary>
+        protected bool Settled(float value, float low) => value >= low - 1e-3f;
 
         protected static int Band(float value, float low, float high, float wideLow, float wideHigh, int mid = 75, int far = 45) =>
             value >= low - 1e-3f && value <= high + 1e-3f ? 100 : value >= wideLow && value <= wideHigh ? mid : far;

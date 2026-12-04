@@ -31,6 +31,8 @@ namespace FantasyClinaryArk
             lab = GetComponent<RecipeLab>();
             yield return new WaitForSecondsRealtime(1.5f);
             List<Recipe> list = Pick();
+            string previewMode = Param("preview");
+            bool preview = previewMode == "success" || previewMode == "failure";
             Debug.Log($"[Autoplay] begin {list.Count}");
             foreach (Recipe recipe in list)
             {
@@ -41,12 +43,18 @@ namespace FantasyClinaryArk
                 Debug.Log($"[Autoplay] start {recipe.Id} {recipe.Name}");
                 yield return new WaitForSecondsRealtime(LabPause);
 
-                lab.CookRecipe(recipe);
+                if (preview) lab.PreviewRecipe(recipe, previewMode == "failure");
+                else lab.CookRecipe(recipe);
                 lastStep = null;
                 lastMode = null;
                 while (lab.KitchenOpen)
                 {
-                    Drive(lab.Kitchen);
+                    if (preview)
+                    {
+                        if (lab.Kitchen.PilotMode == "Result" && lab.Kitchen.PilotTime > ResultPause)
+                            lab.Kitchen.PilotServe();
+                    }
+                    else Drive(lab.Kitchen);
                     yield return null;
                 }
 

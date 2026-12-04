@@ -62,7 +62,7 @@ namespace FantasyClinaryArk
                 Stage = recipe.Id,
                 FinishLabel = "완성된 카츠돈 보기",
                 GoodLine = "바삭하던 튀김옷이 달큰한 국물을 머금고, 달걀이 몽글몽글! 이거 먹으면 내일 시험 붙겠다!",
-                BadLine = "음… 고기가 덜 익었거나 달걀이 너무 익었어. 4~6분 튀기고 뚜껑 덮어 1분 남짓만 익혀 봐!",
+                BadLine = "음… 고기가 덜 익었거나 달걀이 너무 익었어. 고기 중심 익힘과 달걀이 충분히 익었는지 확인해 보자!",
             };
             s.Changed = () => course.Measure = s.Summary();
             course.Reset = s.Reset;
@@ -102,7 +102,7 @@ namespace FantasyClinaryArk
                 {
                     Name = "4~6분 튀기고 2분 쉬게 두기", Time = 50, Stove = true, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new KdFryGame(k, s),
-                    Desc = "등심을 기름에 살며시 넣고 4~6분에 눌러 건져요. 망에 올려 2분 쉬게 두면 남은 열로 속까지 익어요.",
+                    Desc = "보완 기준 두께 1cm의 등심을 넣어요. 4~6분은 참고 시간이며 중심까지 충분히 익힌 뒤 건져 2분 쉬어요. 휴지가 덜 익은 고기를 해결해 주지는 않아요.",
                     Hint = "넣기 1 → 4~6분에 누르기 → 건지기 → 2분에 누르기", Clue = "3 · 4~6분 튀긴 뒤 2분 휴지"
                 },
                 new PotatoKitchen.StepDef

@@ -54,6 +54,11 @@ namespace FantasyClinaryArk
         /// <summary>One slice of 떡국떡: a long oval cut on the bias, white, a soft sheen, slightly translucent at the rim.</summary>
         public static void Slice(PixelCanvas a, float cx, float cy, int seed, float alpha = 1, float wet = 0, float scale = 1)
         {
+            if (ScenarioNextArt.Is(a, "A10"))
+            {
+                ScenarioNextArt.Piece(a, "A10/01_tteok_dry", "A10/02_tteok_wet", wet, cx, cy, (12 + Hash(seed, 3) * 3) * scale, 6 * scale, alpha, (Hash(seed, 7) - .5f) * .8f);
+                return;
+            }
             float rx = (6 + Hash(seed, 3) * 1.6f) * scale, ry = (2.5f + Hash(seed, 5) * .5f) * scale;
             float tilt = (Hash(seed, 7) - .5f) * .8f;
             float cs = Mathf.Cos(tilt), sn = Mathf.Sin(tilt);
@@ -83,6 +88,16 @@ namespace FantasyClinaryArk
         /// <summary>A bite of 국거리 beef: a thin irregular piece, red when raw, grey-brown once its outside has cooked.</summary>
         public static void BeefBit(PixelCanvas a, float px, float py, float cook, int seed, float alpha = 1)
         {
+            if (ScenarioThirdArt.Is(a, "A12"))
+            {
+                ScenarioNextArt.Piece(a, "A12/05_beef_raw", "A12/06_beef_cooked", cook, px + 2, py + 1, 7, 5, alpha, (Hash(seed, 2) - .5f) * .6f);
+                return;
+            }
+            if (ScenarioNextArt.Is(a, "A10"))
+            {
+                ScenarioNextArt.Piece(a, "A10/03_beef_raw", "A10/04_beef_cooked", cook, px + 2, py + 1, 7, 5, alpha, (Hash(seed, 2) - .5f) * .6f);
+                return;
+            }
             int x = Mathf.RoundToInt(px), y = Mathf.RoundToInt(py);
             Color32 c = Mix(BeefRaw, BeefDone, C01(cook));
             int w = 4 + (int)(Hash(seed, 1) * 2), h = 3;
@@ -105,6 +120,11 @@ namespace FantasyClinaryArk
         /// <summary>A loose ribbon of egg: yellow streaked with white, in large soft folds (or small shreds if stirred too much).</summary>
         public static void EggRibbon(PixelCanvas a, float cx, float cy, float len, int seed, float fine, float alpha = 1)
         {
+            if (ScenarioNextArt.Is(a, "A10"))
+            {
+                ScenarioNextArt.Piece(a, "A10/05_egg_fold", "A10/06_egg_shreds", fine, cx, cy, len * 1.6f, Mathf.Max(3, len * .65f), alpha, Hash(seed, 21) * Mathf.PI * 2);
+                return;
+            }
             float ang = Hash(seed, 21) * Mathf.PI * 2;
             int pieces = fine > .5f ? 3 : 1;
             for (int p = 0; p < pieces; p++)

@@ -6,7 +6,7 @@ namespace FantasyClinaryArk
 {
     /// <summary>
     /// One B01 시저 샐러드 (하츠 레시피). The source: 닭다리살 정육 소금 · 후추 밑간; 껍질부터 바삭하게 굽기; 닭을 빼고 팬에 눌어붙은
-    /// 것을 디글레이징; 그것을 컵에 담아 노른자 2, 디종 머스터드 1 Tbsp, 레몬즙(레몬 반 개), 마늘 2알, 쌀식초 30g, 갈아 둔 치즈, 앤초비
+    /// 것을 디글레이징; 그것을 컵에 담아 살균 난황 2, 디종 머스터드 1 Tbsp, 레몬즙(레몬 반 개), 마늘 2알, 쌀식초 30g, 갈아 둔 치즈, 앤초비
     /// 15g을 넣고 갈기; 올리브오일(180g)을 조금씩 넣으며 계속 갈다 후추; 볼에 샐러드를 넣고 드레싱을 흩뿌려 손으로 버무리기; 접시에
     /// 올려 치킨, 방토, 치즈를 갈아 올리고 치즈 튀일(그라나 빠다노를 팬에 갈아 올려 노릇하게 굽고 부숨)로 마무리.
     /// Decided here (원문에 없어 정한 값): 소금 1~2꼬집, 후추 2~4번, 껍질 6~8분, 뒤집어 3~4분, 디글레이징 액체는 물 3큰술, 긁기 4~6번,
@@ -89,22 +89,22 @@ namespace FantasyClinaryArk
                 {
                     Name = "껍질부터 바삭하게 굽기", Time = 50, Stove = true, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new CsSkinGame(k, s),
-                    Desc = "껍질이 아래로 가게 팬에 올려 6~8분, 기름이 빠져 껍질이 바삭해지면 뒤집어 살 쪽을 3~4분 익혀요.",
+                    Desc = "펴서 고른 두께로 만든 닭을 껍질부터 6~8분, 뒤집어 3~4분 구워요. 원문에 없어 정한 참고 시간이며 중심까지 충분히 익었는지 확인해요.",
                     Hint = "올리기 1 → 6~8분에 누르기 → 뒤집기 1 → 3~4분에 누르기", Clue = "2 · 껍질부터 구워서 바삭바삭하게"
                 },
                 new PotatoKitchen.StepDef
                 {
                     Name = "닭 빼고 팬 디글레이징", Time = 40, Stove = true, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new CsDeglazeGame(k, s),
-                    Desc = "닭을 꺼내 두고, 물 3큰술을 부어 팬에 눌어붙은 것을 4~6번 긁어 녹여요. 그 국물을 드레싱 컵에 부어요.",
+                    Desc = "닭을 꺼내 두고, 물 3큰술을 부어 팬에 눌어붙은 것을 4~6번 긁어 녹여요. 그 국물은 식힌 뒤 드레싱 컵에 부어요.",
                     Hint = "닭 꺼내기 1 → 물 3 → 긁기 4~6 → 컵에 붓기", Clue = "3 · 닭을 빼두고 팬에 눌러붙은 것들을 디글레이징 (액체는 물 3큰술로 정함)"
                 },
                 new PotatoKitchen.StepDef
                 {
                     Name = "컵에 드레싱 재료 넣고 갈기", Time = 60, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new CsDressingGame(k, s),
-                    Desc = "노른자 2, 디종 머스터드 1큰술, 레몬 반 개, 마늘 2알, 쌀식초 30g(2큰술), 간 치즈 한 줌, 앤초비 15g(3장)을 넣고 3~5번 갈아요.",
-                    Hint = "노른자 2 · 머스터드 1 · 레몬 1 · 마늘 2 · 식초 2 · 치즈 1 · 앤초비 3 → 갈기 3~5", Clue = "4 · 디글레이징한 것을 컵에 담고 재료를 넣어 간다"
+                    Desc = "살균 난황 2, 디종 머스터드 1큰술, 레몬 반 개, 마늘 2알, 쌀식초 30g(2큰술), 보완 기준 치즈 25g, 앤초비 15g(3장)을 넣고 3~5번 갈아요.",
+                    Hint = "살균 난황 2 · 머스터드 1 · 레몬 1 · 마늘 2 · 식초 2 · 치즈 1 · 앤초비 3 → 갈기 3~5", Clue = "4 · 디글레이징한 것을 컵에 담고 재료를 넣어 간다"
                 },
                 new PotatoKitchen.StepDef
                 {
@@ -875,7 +875,7 @@ namespace FantasyClinaryArk
                 Set = set, Text = v => $"{v:0} / {n}", Note = v => v < n ? under : over
             });
 
-        protected override string Hint => "노른자 2 · 머스터드 1 · 레몬 1 · 마늘 2 · 식초 2 · 치즈 1 · 앤초비 3 → 갈기 3~5";
+        protected override string Hint => "살균 난황 2 · 머스터드 1 · 레몬 1 · 마늘 2 · 식초 2 · 치즈 1 · 앤초비 3 → 갈기 3~5";
         protected override string GoodNote() => $"재료를 다 넣고 {S.Blend:0}번 곱게 갈았어요";
 
         public override void Skip()
@@ -992,7 +992,7 @@ namespace FantasyClinaryArk
             S.Oil = 0;
             Add(new Phase
             {
-                Key = "oil", Label = "올리브오일 (g)", Kind = PhaseKind.Hold, Max = 260, Lo = 170, Hi = 190, Rate = 40, Zone = "170~190g", Mid = 140, Far = 100,
+                Key = "oil", Label = "올리브오일 (g)", Kind = PhaseKind.Hold, Max = 260, Lo = 170, Hi = 190, Rate = 40, Zone = "170~190g",
                 Sound = Sfx.Pour, Shout = "떼기!", Set = v => S.Oil = v, Text = v => $"{v:0}g · " + CsState.OilOf(v),
                 Note = v => v < 170 ? "오일이 모자라 드레싱이 묽어요" : "오일을 너무 넣어 드레싱이 분리됐어요"
             });

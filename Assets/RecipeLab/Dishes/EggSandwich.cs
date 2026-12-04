@@ -1080,7 +1080,7 @@ namespace FantasyClinaryArk
             else
                 idle += dt;
 
-            if (!holding && butter > .3f && idle > 1.1f)
+            if (!holding && butter > .3f)
                 End();
         }
 
@@ -1179,7 +1179,7 @@ namespace FantasyClinaryArk
                     Commit();
                 }
 
-                if (cover >= 1 && idle > .6f)
+                if (cover >= 1)
                     End();
                 return;
             }
@@ -1322,7 +1322,7 @@ namespace FantasyClinaryArk
             if (cuts > 0)
             {
                 open = Mathf.Min(1, open + dt * 1.2f);
-                if (open >= 1 && idle > 1)
+                if (open >= 1)
                     End();
                 return;
             }

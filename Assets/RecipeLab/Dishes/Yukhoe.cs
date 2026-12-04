@@ -13,7 +13,7 @@ namespace FantasyClinaryArk
     internal sealed class YukhoeState
     {
         public List<float> Gung = new List<float>(), Chive = new List<float>();
-        public float Mix = 1, Sauce = 1.5f;
+        public float Mix = 1, Sauce = 1f;
         public int Scoops = 4, Presses = 2, Grates = 6, Hits = 6, Pinches = 2, Bugak = 2;
         public List<float> Misses = new List<float>();
         public System.Action Changed;
@@ -80,14 +80,14 @@ namespace FantasyClinaryArk
                 {
                     Name = "소스를 담고 모양 내기", Time = 50, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new ShapeYukhoeGame(k, s),
-                    Desc = "접시에 소스를 담고, 그 위에 링을 놓고 육회를 채워 모양을 내요. 원문에 소스 배합과 양이 없어 1.5큰술로 정했어요. 2~3번 꾹꾹 눌러야 흐트러지지 않고, 너무 누르면 뭉개져요.",
-                    Hint = "소스 3숟갈(1.5큰술) → 육회 4숟갈 → 2~3번 누르기", Clue = "원문 4 · 소스를 담고 모양을 내준다"
+                    Desc = "접시에 소스를 담고, 그 위에 링을 놓고 육회를 채워 모양을 내요. 원문에 없어 정한 소스는 간장 1작은술·설탕 ½작은술·참기름 1작은술·마늘 ¼작은술이에요. 보완본에서 준비한 소스를 약 1큰술 써요. 2~3번 꾹꾹 눌러야 흐트러지지 않고, 너무 누르면 뭉개져요.",
+                    Hint = "소스 2숟갈(약1큰술) → 육회 4숟갈 → 2~3번 누르기", Clue = "원문 4 · 소스를 담고 모양을 내준다"
                 },
                 new PotatoKitchen.StepDef
                 {
                     Name = "큐어링한 노른자 갈아 올리기", Time = 40, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new YolkGame(k, s),
-                    Desc = "미리 큐어링해 둔 노른자 1개를 강판에 갈아 육회 위에 눈처럼 올려요(큐어링 방법은 원문에 없어요). 강판이 육회 위를 지날 때 갈아야 접시에 흩어지지 않아요. 노른자 1개로 6번 갈아요.",
+                    Desc = "미리 큐어링해 둔 노른자 1개를 강판에 갈아 육회 위에 눈처럼 올려요(살균 달걀을 쓰는 절임·건조 준비법은 요리책의 보완본을 따라요). 강판이 육회 위를 지날 때 갈아야 접시에 흩어지지 않아요. 노른자 1개로 6번 갈아요.",
                     Hint = "강판이 육회 위에 올 때 갈기 × 6", Clue = "원문 5 · 큐어링 해준 노른자를 갈아서 올린다"
                 },
                 new PotatoKitchen.StepDef
@@ -458,7 +458,7 @@ namespace FantasyClinaryArk
 
             if (!active || wait > 0)
                 return;
-            if (phase == Phase.Sauce && Settled(Sauce, 1.4f))
+            if (phase == Phase.Sauce && Settled(Sauce, .9f))
             {
                 phase = Phase.Fill;
                 wait = .4f;
@@ -509,10 +509,10 @@ namespace FantasyClinaryArk
 
         private void End()
         {
-            int sauce = Band(Sauce, 1.4f, 1.6f, 1, 2.5f, 70, 40), press = Band(presses, 1.9f, 3.1f, .9f, 4.1f, 65, 30);
+            int sauce = Band(Sauce, .9f, 1.1f, .5f, 2f, 70, 40), press = Band(presses, 1.9f, 3.1f, .9f, 4.1f, 65, 30);
             int score = (sauce + press * 2) / 3;
             string note = score >= 90 ? $"소스 {Sauce:0.#}큰술 위에 {presses}번 눌러 동그랗게 모양을 냈어요"
-                : sauce < 100 ? Sauce < 1.4f ? "소스가 모자라요" : "소스가 너무 많아 육회가 잠겨요"
+                : sauce < 100 ? Sauce < .9f ? "소스가 모자라요" : "소스가 너무 많아 육회가 잠겨요"
                 : presses < 2 ? "덜 눌러 모양이 흐트러져요" : "너무 눌러 고기가 뭉개졌어요";
             Grade(score, note);
         }
@@ -527,7 +527,7 @@ namespace FantasyClinaryArk
 
         public override void Skip()
         {
-            S.Sauce = 1.5f;
+            S.Sauce = 1f;
             S.Scoops = 4;
             S.Presses = 2;
         }
@@ -539,7 +539,7 @@ namespace FantasyClinaryArk
             switch (phase)
             {
                 case Phase.Sauce:
-                    list.Add(Zone("소스 담기", Sauce, 3, 1.4f, 1.6f, $"{Sauce:0.#}큰술", "1.5큰술"));
+                    list.Add(Zone("소스 담기", Sauce, 3, .9f, 1.1f, $"{Sauce:0.#}큰술", "약1큰술"));
                     break;
                 case Phase.Fill:
                     list.Add(Plain("링에 육회 채우기", scoops / 4f, $"{scoops}/4숟갈"));

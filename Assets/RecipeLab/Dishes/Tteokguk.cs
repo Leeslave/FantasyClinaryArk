@@ -80,8 +80,8 @@ namespace FantasyClinaryArk
                 {
                     Name = "국간장 · 다진마늘 넣기", Time = 40, Stove = true, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new TgSeasonGame(k, s),
-                    Desc = "국간장 1큰술과 다진마늘 0.5큰술을 넣어요. 국물이 데워지며 고기 맛이 우러나요.",
-                    Hint = "국간장 1큰술 → 다진마늘 0.5큰술", Clue = "원문 4 · 국간장과 다진마늘을 넣습니다"
+                    Desc = "국간장 1큰술과 다진마늘 0.5큰술을 넣고 끓여요. 1cm 안팎의 고기를 더 익히는 10~15분은 원문에 없어 정한 보완값이에요. 떡을 넣기 전에 고기가 충분히 익었는지 봐요.",
+                    Hint = "국간장 1 → 마늘 ½ → 고기 육수 10~15분", Clue = "원문 4 + 보완 · 양념 후 고기를 더 끓여 익힘"
                 },
                 new PotatoKitchen.StepDef
                 {
@@ -640,6 +640,8 @@ namespace FantasyClinaryArk
         private bool garlicPhase;
         private int spoons, halves;
         private float act, wait;
+        private bool simmerPhase;
+        private float simmerMinutes;
 
         public TgSeasonGame(KitchenContext k, TgState s) : base(k, s)
         {
@@ -658,13 +660,25 @@ namespace FantasyClinaryArk
 
             if (Done || !active || wait > 0)
                 return;
+            if (simmerPhase)
+            {
+                simmerMinutes = Mathf.Min(25, simmerMinutes + dt * 1.2f);
+                S.L.BeefCook = Mathf.Clamp01(simmerMinutes / 10);
+                S.L.Simmer = Mathf.Clamp01(simmerMinutes / 10);
+                Commit();
+                if (simmerMinutes >= 25) End();
+                return;
+            }
             if (!garlicPhase && Settled(spoons, .9f))
             {
                 garlicPhase = true;
                 wait = .45f;
             }
             else if (garlicPhase && Settled(halves * .5f, .45f))
-                End();
+            {
+                simmerPhase = true;
+                wait = .4f;
+            }
         }
 
         public override void Down(Vector2 p) => Submit();
@@ -675,6 +689,11 @@ namespace FantasyClinaryArk
                 return;
             idle = 0;
             act = .4f;
+            if (simmerPhase)
+            {
+                End();
+                return;
+            }
             if (!garlicPhase)
             {
                 if (spoons >= 3)
@@ -698,8 +717,9 @@ namespace FantasyClinaryArk
         private void End()
         {
             int g = Band(spoons, .9f, 1.1f, .9f, 2.1f, 65, 35), m = Band(halves * .5f, .45f, .55f, .45f, 1.05f, 70, 40);
-            int score = (g * 2 + m) / 3;
-            Grade(score, score >= 90 ? "국간장 1큰술, 다진마늘 0.5큰술을 넣었어요" : g < 100 ? "국간장은 1큰술이에요" : "다진마늘은 0.5큰술이에요");
+            int timeScore = Band(simmerMinutes, 10, 15, 5, 22, 65, 35);
+            int score = (g * 2 + m + timeScore * 2) / 5;
+            Grade(score, score >= 90 ? "양념한 고기 육수를 더 끓여 익혔어요" : timeScore < 100 ? "고기 육수를 끓이는 시간과 익힘을 확인해요" : "양념 양을 확인해요");
         }
 
         public override (int, string) Timeout()
@@ -713,13 +733,16 @@ namespace FantasyClinaryArk
             S.L.Ganjang = 1;
             S.L.Garlic = .5f;
             S.L.Simmer = .6f;
+            S.L.BeefCook = 1;
         }
 
-        public override string Measure() => $"국간장 {spoons}큰술 · 마늘 {halves * .5f:0.#}큰술";
+        public override string Measure() => $"국간장 {spoons}큰술 · 마늘 {halves * .5f:0.#}큰술 · 끓임 {simmerMinutes:0.#}분";
 
         public override void Gauges(List<Gauge> list)
         {
-            if (!garlicPhase)
+            if (simmerPhase)
+                list.Add(Zone("고기 육수 더 끓이기", simmerMinutes, 25, 10, 15, $"{simmerMinutes:0.#}분", "10~15분"));
+            else if (!garlicPhase)
                 list.Add(Zone("국간장", spoons, 3, .9f, 1.1f, $"{spoons}큰술", "1큰술"));
             else
                 list.Add(Zone("다진마늘", halves * .5f, 1.5f, .45f, .55f, $"{halves * .5f:0.#}큰술", "0.5큰술"));
@@ -736,6 +759,11 @@ namespace FantasyClinaryArk
         {
             if (Done || wait > 0)
                 return;
+            if (simmerPhase)
+            {
+                TacoGame.Clock(a, 38, 78, simmerMinutes);
+                return;
+            }
             float t = act > 0 ? 1 - act / .4f : 0;
             Vector2 from = garlicPhase ? GarlicAt : SauceAt;
             if (act > 0)

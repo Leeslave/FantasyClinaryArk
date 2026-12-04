@@ -378,6 +378,11 @@ namespace FantasyClinaryArk
         /// </summary>
         public static void FilledBowl(PixelCanvas a, float cx, float cy, bool big, EggFriedRiceState s, float fill, float time = 0)
         {
+            if (a.SpriteFilter != null && fill >= .999f && s.Eggs == 3 && s.ScallionLook > .95f && s.ScallionFry >= .8f && s.ScallionFry <= 1.2f && s.EggSet >= .6f && s.EggSet <= 1.1f && s.OilHeat >= .7f && s.OilHeat <= 1.05f && s.SoyIn > .95f && s.BurnLook < .05f && s.Stuck < .05f && s.Spill < .01f && s.Rounds >= 2.6f && s.Rounds <= 3.4f)
+            {
+                ScenarioCookingSprites.Draw(a, "A05/16_served", cx, cy, big ? 2 : 1);
+                return;
+            }
             PixelSprite bowl = ServingBowl(big);
             float bx = Mathf.Round(cx - bowl.W / 2f), by = Mathf.Round(cy - bowl.H * .28f);
             a.Ellipse(cx + 3, by + bowl.H - 2, bowl.W * .42f, bowl.H * .16f, Rgba(0, 0, 0, .3f));

@@ -56,7 +56,7 @@ namespace FantasyClinaryArk
             course.Reset = s.Reset;
             course.DrawResult = (art, k) =>
             {
-                MyGame.Served(art, s, 160, 104, k.Time);
+                MyGame.Served(art, s, 96, 88, k.Time);
                 k.Parts.Draw(art);
             };
             course.Steps = new[]
@@ -172,13 +172,15 @@ namespace FantasyClinaryArk
             {
                 float ang = Hash(i, 21 + seed) * Mathf.PI * 2, d = Mathf.Sqrt(Hash(23 + seed, i));
                 float x = cx + Mathf.Cos(ang) * d * rx * (.35f + .65f * o), y = cy + Mathf.Sin(ang) * d * ry * (.35f + .65f * o);
-                Frond(a, x, y, 3 + o * 10, Hash(i, 25 + seed) * Mathf.PI * 2, .9f + o * 2.4f, col, alpha * (o > 0 && cook <= 0 ? .9f : 1), i + seed);
+                if (!ScenarioThirdArt.Wakame(a, x, y, 3 + o * 10, Hash(i, 25 + seed) * Mathf.PI * 2, .9f + o * 2.4f, open, cook, alpha * (o > 0 && cook <= 0 ? .9f : 1)))
+                    Frond(a, x, y, 3 + o * 10, Hash(i, 25 + seed) * Mathf.PI * 2, .9f + o * 2.4f, col, alpha * (o > 0 && cook <= 0 ? .9f : 1), i + seed);
             }
         }
 
         /// <summary>A handful of wakame squeezed into a dark, wet clump; <paramref name="squeeze"/> makes it tighter.</summary>
         public static void Clump(PixelCanvas a, float cx, float cy, float r, Color32 col)
         {
+            if (ScenarioThirdArt.Clump(a, cx, cy, r)) return;
             for (int y = Mathf.FloorToInt(cy - r - 1); y <= cy + r * .8f + 1; y++)
             for (int x = Mathf.FloorToInt(cx - r - 1); x <= cx + r + 1; x++)
             {
@@ -376,7 +378,7 @@ namespace FantasyClinaryArk
             {
                 Key = "water", Label = "찬물 붓기", Max = 2, Lo = 1, Hi = 1, Zone = "미역이 잠기게", Sound = Sfx.Pour, Act = .7f,
                 Set = v => S.Soak = v, Text = v => v <= 0 ? "아직" : "잠겼어요",
-                Note = v => "찬물을 너무 많이 부어 넘칠 뻔했어요"
+                Note = v => v < 1 ? "찬물을 붓지 않아 미역을 불리지 못했어요" : "찬물을 너무 많이 부어 넘칠 뻔했어요"
             });
             Add(new Phase
             {

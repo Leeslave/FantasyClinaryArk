@@ -580,7 +580,7 @@ namespace FantasyClinaryArk
             else
                 idle += dt;
 
-            if (!holding && coat > .3f && idle > 1.1f)
+            if (!holding && coat > .3f)
                 End();
         }
 

@@ -63,7 +63,7 @@ namespace FantasyClinaryArk
             course.Reset = s.Reset;
             course.DrawResult = (art, k) =>
             {
-                SuGame.Served(art, s, 160, 92, k.Time);
+                SuGame.Served(art, s, 90, 86, k.Time);
                 k.Parts.Draw(art);
             };
             course.Steps = new[]
@@ -166,6 +166,11 @@ namespace FantasyClinaryArk
         /// </summary>
         public static void Beef(PixelCanvas a, float cx, float cy, float cook, int seed, float scale = 1)
         {
+            if (ScenarioNextArt.Is(a, "A08"))
+            {
+                ScenarioNextArt.Piece(a, "A08/01_beef_raw", "A08/02_beef_cooked", cook, cx, cy, 14 * scale, 7 * scale, 1, (Hash(seed, 3) - .5f) * 1.2f);
+                return;
+            }
             float c01 = C01(cook);
             float rx = 7 * scale, ry = 3 * scale, ang = (Hash(seed, 3) - .5f) * 1.2f;
             float ca = Mathf.Cos(ang), sa = Mathf.Sin(ang);
@@ -409,6 +414,11 @@ namespace FantasyClinaryArk
         /// </summary>
         public static void EggFold(PixelCanvas a, float cx, float cy, float r, float set, Color32 broth, int seed)
         {
+            if (ScenarioNextArt.Is(a, "A08"))
+            {
+                ScenarioNextArt.Piece(a, "A08/07_egg_raw", "A08/08_egg_cooked", set, cx, cy, r * 3, r * 1.5f, .6f + set * .4f, (Hash(seed, 7) - .5f) * 1.3f, broth, (1 - set) * .35f);
+                return;
+            }
             for (int y = Mathf.FloorToInt(cy - r); y <= cy + r; y++)
             for (int x = Mathf.FloorToInt(cx - r * 1.6f); x <= cx + r * 1.6f; x++)
             {

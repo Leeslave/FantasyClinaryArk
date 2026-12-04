@@ -123,9 +123,9 @@ namespace FantasyClinaryArk
         private static void Strand(PixelCanvas a, List<Vector2> pts, Color32 col, float alpha)
         {
             foreach (Vector2 p in pts)
-                a.Blend(Mathf.RoundToInt(p.x), Mathf.RoundToInt(p.y) + 1, Shade(col, .45f, (int)p.x, (int)p.y), alpha);
+                a.Blend(Mathf.RoundToInt(p.x), Mathf.RoundToInt(p.y) + 1, ScenarioThirdArt.Grain(a, Shade(col, .45f, (int)p.x, (int)p.y), "A14", "08_pasta_texture", Mathf.Repeat(p.x, 16) / 16, Mathf.Repeat(p.y, 8) / 8), alpha);
             foreach (Vector2 p in pts)
-                a.Blend(Mathf.RoundToInt(p.x), Mathf.RoundToInt(p.y), Shade(col, .86f, (int)p.x, (int)p.y), alpha);
+                a.Blend(Mathf.RoundToInt(p.x), Mathf.RoundToInt(p.y), ScenarioThirdArt.Grain(a, Shade(col, .86f, (int)p.x, (int)p.y), "A14", "08_pasta_texture", Mathf.Repeat(p.x, 16) / 16, Mathf.Repeat(p.y, 8) / 8), alpha);
         }
 
         /// <summary>

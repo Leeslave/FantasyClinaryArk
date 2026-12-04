@@ -82,8 +82,8 @@ namespace FantasyClinaryArk
                 {
                     Name = "고기 썰어 소금 · 후추 밑간", Time = 40, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new CutPorkGame(k, s),
-                    Desc = "등심 300g을 한입 크기로 썰고 소금과 후추로 밑간해요. 원문에 크기와 양이 없어 2~3cm, 소금 · 후추는 한꼬집씩으로 정했어요.",
-                    Hint = "칼이 2~3cm에 올 때 자르기 → 소금 한꼬집 → 후추 한꼬집", Clue = "원문 2 · 한입 크기로 썰어 소금과 후추로 밑간"
+                    Desc = "등심 300g을 한입 크기로 썰고 소금과 후추로 밑간해요. 원문에 크기와 양이 없어 길이 2~3cm·두께 1cm 안팎, 소금 · 후추는 한꼬집씩으로 정했어요.",
+                    Hint = "길이 2~3cm로 자르기 → 소금 한꼬집 → 후추 한꼬집", Clue = "원문 2 · 한입 크기로 썰어 소금과 후추로 밑간"
                 },
                 new PotatoKitchen.StepDef
                 {
@@ -117,7 +117,7 @@ namespace FantasyClinaryArk
                 {
                     Name = "전분물로 농도 맞춰 고기에 붓기", Time = 40, Stove = true, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new ThickenGame(k, s),
-                    Desc = "전분물을 조금씩 넣어 원하는 농도로 맞춰요. 원문 양은 2큰술이에요. 튀긴 고기에 소스를 부어요. 원문은 찍어 먹어도 된다고 해요.",
+                    Desc = "소스용 전분물은 전분 1큰술과 찬물 1큰술을 섞어 준비해요. 다시 저어 조금씩 넣고 끓이며 농도를 봐요. 2큰술을 모두 쓰지 않아도 돼요. 튀긴 고기에 소스를 부어요. 원문은 찍어 먹어도 된다고 해요.",
                     Hint = "전분물 ½큰술씩 → 1.5~2큰술 → 소스 붓기", Clue = "원문 7~8 · 전분물을 조금씩 넣어 농도를 맞추고 고기에 붓거나 찍어 먹는다"
                 }
             };

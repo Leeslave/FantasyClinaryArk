@@ -153,6 +153,7 @@ namespace FantasyClinaryArk
         /// </summary>
         public static void Round(PixelCanvas a, float cx, float cy, float d, float thick, RoundLook l, int seed)
         {
+            if (ScenarioCookingSprites.Round(a, cx, cy, d, thick, l)) return;
             float rx = d / 2, ry = rx * .66f;
             thick = Mathf.Max(1, thick);
             for (int y = Mathf.FloorToInt(cy - ry - 1); y <= cy + ry + thick + 1; y++)

@@ -57,7 +57,7 @@ namespace FantasyClinaryArk
                 {
                     Name = "연어 앞뒤로 완전히 굽기", Time = 50, Stove = true, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new CzGrillGame(k, s),
-                    Desc = "연어 50g을 기름 없는 팬에 올리고 중약불(4칸 중 2칸). 껍질 쪽 3~4분, 한 번 뒤집어 2~3분이면 속까지 익어요.",
+                    Desc = "연어 50g을 기름 없는 팬에 올리고 중약불(4칸 중 2칸). 껍질 쪽 3~4분, 뒤집어 2~3분은 원문에 없어 정한 참고 시간이에요. 두께에 따라 더 익히고 중심 익힘을 확인해요.",
                     Hint = "중약불 2칸 → 올리기 1 → 3~4분 → 뒤집기 1 → 2~3분", Clue = "1 · 연어를 완전히 익힌다"
                 },
                 new PotatoKitchen.StepDef
@@ -563,7 +563,7 @@ namespace FantasyClinaryArk
             S.Tea = 0;
             Add(new Phase
             {
-                Key = "tea", Label = "녹차 (mL)", Kind = PhaseKind.Hold, Max = 320, Lo = 180, Hi = 220, Rate = 40, Zone = "180~220mL", Mid = 150, Far = 120,
+                Key = "tea", Label = "녹차 (mL)", Kind = PhaseKind.Hold, Max = 320, Lo = 180, Hi = 220, Rate = 40, Zone = "180~220mL",
                 Sound = Sfx.Pour, Shout = "떼기!", Set = v => S.Tea = v,
                 Text = v => $"{v:0}mL · " + (v < 120 ? "밥이 드러나요" : v < 180 ? "조금 더" : v <= 220 ? "밥이 반쯤 잠겼어요" : v < 260 ? "국물이 많아요" : "넘칠 것 같아요"),
                 Note = v => v < 180 ? "차가 모자라 밥이 뻑뻑해요" : "차를 너무 부어 싱겁고 넘칠 듯해요"

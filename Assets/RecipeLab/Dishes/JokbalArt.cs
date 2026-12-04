@@ -265,6 +265,7 @@ namespace FantasyClinaryArk
         /// <summary>A garlic clove: a small cream teardrop, turning amber as it braises.</summary>
         public static void Clove(PixelCanvas a, float x, float y, float braise, int seed = 0)
         {
+            if (ScenarioThirdArt.Garlic(a, x, y)) return;
             int px = Mathf.RoundToInt(x), py = Mathf.RoundToInt(y);
             bool flip = (seed & 1) == 1;
             Color32 c = Mix(GarlicC, Hex("#c07a34"), C01(braise) * .75f);

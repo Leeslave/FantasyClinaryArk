@@ -53,7 +53,7 @@ namespace FantasyClinaryArk
             course.Reset = s.Reset;
             course.DrawResult = (art, k) =>
             {
-                BsGame.Served(art, s, 160, 104, k.Time);
+                BsGame.Result(art, s, k.Time);
                 k.Parts.Draw(art);
             };
             course.Steps = new[]
@@ -161,6 +161,7 @@ namespace FantasyClinaryArk
         /// <summary>Half an onion cut side up: pale rings round the middle, the brown skin peeled off.</summary>
         public static void OnionHalf(PixelCanvas a, float cx, float cy, float r, float cook)
         {
+            if (ScenarioThirdArt.Onion(a, cx, cy, r, cook)) return;
             Color32 c = Mix(GangDoenjangArt.OnionC, Hex("#d8b878"), C01(cook) * .4f);
             for (int y = Mathf.FloorToInt(cy - r - 1); y <= cy + r + 1; y++)
             for (int x = Mathf.FloorToInt(cx - r - 1); x <= cx + r + 1; x++)
@@ -248,6 +249,7 @@ namespace FantasyClinaryArk
             if (juice > 0)
                 a.Ellipse(cx + 3, cy + h / 2f + 1, w * .6f * C01(juice) + 2, 2.5f, Rgba(196, 150, 100, .55f * C01(juice)));
             a.FillRect(x0 + 2, y0 + 2, w, h, Rgba(0, 0, 0, .28f));
+            if (ScenarioThirdArt.Slice(a, cx, cy, l, seed, scale)) return;
             a.FillRect(x0 - 1, y0 - 1, w + 2, h + 2, Out);
             // The layers run along the slice, wavy like real 삼겹살.
             for (int j = 0; j < h; j++)
@@ -275,6 +277,7 @@ namespace FantasyClinaryArk
                 float x = cx - 7 * k + Hash(i, 3) * 14 * k, y = cy - 2.5f * k + Hash(5, i) * 5 * k;
                 if (Sq((x - cx) / (8 * k)) + Sq((y - cy) / (3.5f * k)) > 1)
                     continue;
+                if (ScenarioThirdArt.Is(a, "A13")) { ScenarioNextArt.Piece(a, "A13/08_shrimp", null, 0, x, y, 3 * k, 2 * k); continue; }
                 a.Blend(Mathf.RoundToInt(x), Mathf.RoundToInt(y), Shade(ShrimpC, .82f, (int)x, (int)y));
                 a.Blend(Mathf.RoundToInt(x) + 1, Mathf.RoundToInt(y), Shade(ShrimpC, .6f, (int)x, (int)y));
                 if (Hash(i, 9) < .4f)
@@ -406,6 +409,23 @@ namespace FantasyClinaryArk
                 BsArt.Slice(a, x, y, s.Look, i, juice, scale);
             }
         }
+
+        public static void Result(PixelCanvas a, BsState s, float time)
+        {
+            // The score card starts at x185; keep the entire board and all actual sides on its left.
+            a.Ellipse(96, 135, 85, 7, Rgba(0, 0, 0, .3f));
+            resultBoard ??= KitchenArt.CuttingBoard(172, 76);
+            a.Blit(resultBoard, 7, 59);
+            int n = Mathf.Clamp(Mathf.RoundToInt(s.Slices), 0, 16);
+            float juice = s.RestMin < 5 ? 1 - s.RestMin / 5f : 0;
+            Fan(a, s, 79, 81, n, juice, 1);
+            if (s.Kimchi > 0) KimchiJeonArt.Pile(a, 143, 103, 22, 12, .55f, 3);
+            BsArt.ShrimpDish(a, 33, 116, s.Shrimp > 0, 1.4f);
+            BsArt.SsamDish(a, 80, 116, s.Ssam > 0, 1.4f);
+            if (juice > 0 && n > 0) JokbalTacoArt.Steam(a, 50, 57, 70, .5f * juice, time);
+        }
+
+        private static PixelSprite resultBoard;
 
         public static void Served(PixelCanvas a, BsState s, float cx, float cy, float time)
         {

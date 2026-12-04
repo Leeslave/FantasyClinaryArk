@@ -57,6 +57,7 @@ namespace FantasyClinaryArk
         /// <summary>A cube of 두부 seen from above and in front: white, going orange where the sauce has soaked in.</summary>
         public static void TofuCube(PixelCanvas a, float x, float y, float soak, float broken, int seed, float alpha = 1)
         {
+            if (ScenarioThirdArt.Tofu(a, x, y, soak, broken, seed, alpha)) return;
             int px = Mathf.RoundToInt(x), py = Mathf.RoundToInt(y);
             const int w = 7, top = 3, front = 4;
             bool chipped = Hash(seed, 31) < broken;
@@ -86,6 +87,7 @@ namespace FantasyClinaryArk
         /// <summary>A clove of garlic: a plump cream teardrop.</summary>
         public static void Clove(PixelCanvas a, float x, float y)
         {
+            if (ScenarioThirdArt.Garlic(a, x, y)) return;
             int px = Mathf.RoundToInt(x), py = Mathf.RoundToInt(y);
             a.FillRect(px - 1, py, 7, 4, Out, .7f);
             a.FillRect(px, py - 1, 4, 1, Out, .7f);
@@ -147,7 +149,8 @@ namespace FantasyClinaryArk
             // Lumps of 두반장 not yet fried in.
             if (l.Doban > 0 && !saucy)
                 for (int i = 0; i < Mathf.CeilToInt(l.Doban * 2); i++)
-                    GangDoenjangArt.Dollop(a, cx - 14 + i * 9, cy - 3 + (i % 2) * 5, DobanC, Mathf.Clamp01(1 - l.Fry * 0) * .9f, .8f);
+                    if (ScenarioThirdArt.Is(a, "A11")) ScenarioNextArt.Piece(a, "A11/08_bean_paste", null, 0, cx - 14 + i * 9, cy - 3 + (i % 2) * 5, 10, 6, .9f);
+                    else GangDoenjangArt.Dollop(a, cx - 14 + i * 9, cy - 3 + (i % 2) * 5, DobanC, Mathf.Clamp01(1 - l.Fry * 0) * .9f, .8f);
 
             float fry = C01(l.Fry);
             // The aromatics.
@@ -162,7 +165,8 @@ namespace FantasyClinaryArk
                 for (int i = 0; i < Mathf.RoundToInt(16 * Mathf.Min(l.Ginger, 2) * portion); i++)
                 {
                     Vector2 p = Spot(cx, cy, rx, ry, 260 + i, .6f);
-                    a.Blend((int)p.x, (int)p.y, Shade(Mix(GingerC, Hex("#c8902a"), fry * .5f), .8f, (int)p.x, (int)p.y));
+                    if (ScenarioThirdArt.Is(a, "A11")) ScenarioNextArt.Piece(a, "A11/07_ginger", null, 0, p.x, p.y, 3, 2, 1, 0, Hex("#c8902a"), fry * .3f);
+                    else a.Blend((int)p.x, (int)p.y, Shade(Mix(GingerC, Hex("#c8902a"), fry * .5f), .8f, (int)p.x, (int)p.y));
                 }
 
             if (l.Garlic > 0)

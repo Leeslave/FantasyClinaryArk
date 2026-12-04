@@ -81,7 +81,7 @@ namespace FantasyClinaryArk
                 {
                     Name = "채소 잘게 썰고 살시치아 풀기", Time = 50, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new WrPrepGame(k, s),
-                    Desc = "셀러리 1대를 6~9번, 양송이 4개를 5~8번 잘게 썰어요. 살시치아 2개는 껍질을 벗기고 속을 3~5번 풀어 둬요.",
+                    Desc = "셀러리 50g을 6~9번, 양송이 100g을 5~8번 잘게 썰어요. 살시치아 150g은 껍질을 벗기고 속을 3~5번 풀어 둬요.",
                     Hint = "셀러리 6~9 → 버섯 5~8 → 껍질 1 → 풀기 3~5", Clue = "보완 1 · 셀러리와 버섯을 잘게, 살시치아는 껍질 벗겨 속을 풀어"
                 },
                 new PotatoKitchen.StepDef
@@ -116,7 +116,7 @@ namespace FantasyClinaryArk
                 {
                     Name = "소스에 버무려 면수로 농도", Time = 45, Stove = true, Demo = PotatoKitchen.Demo.Tap,
                     Make = k => new WrTossGame(k, s),
-                    Desc = "면을 집게로 팬에 옮겨 5~8번 버무려요. 소스가 되직하면 면수를 한 큰술씩 넣어 '자작하게'에 맞추고 접시에 담아요.",
+                    Desc = "면을 집게로 팬에 옮겨 5~8번 버무려요. 보완 배합은 2인분 소스예요. 면 100g에는 소스 절반을 덜어 쓰고, 되직하면 면수를 한 큰술씩 넣어 '자작하게'에 맞추고 접시에 담아요.",
                     Hint = "면 1 → 버무리기 5~8 → 면수 맞추기 → 담기", Clue = "보완 4 · 파스타를 소스에 버무리고 면수로 농도"
                 }
             };

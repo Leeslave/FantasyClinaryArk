@@ -120,7 +120,8 @@ namespace FantasyClinaryArk.EditorTools
                 issues += Fits(report, "step name", $"{i + 1}. {course.Steps[i].Name}", 18, StepNameWidth);
             // Past seven rows the card closes the rows up (44 × 6 units shared out); below 30 units the grade chips crowd.
             float gap = course.Steps.Length > ResultRows ? 44f * (ResultRows - 1) / (course.Steps.Length - 1) : 44;
-            if (gap >= 30)
+            // RecipeLabTextLayout bounds the text inside each row; 28 leaves room for a 17-point score and margins.
+            if (gap >= 28)
                 return issues;
             report.AppendLine($"    RESULT CARD {course.Steps.Length} rows, {gap:0} apart: the grade chips crowd");
             return issues + 1;
@@ -319,6 +320,7 @@ namespace FantasyClinaryArk.EditorTools
         /// -executeMethod (with -buildTarget WebGL): builds only the lab scene for the web into Builds/RecipeLabWeb.
         /// The project's own build list and player settings are left as they are.
         /// </summary>
+        [MenuItem("하츠의 식당/레시피 연구소 웹 빌드", priority = 7)]
         internal static void BuildWebFromCommandLine()
         {
             if (!File.Exists(ScenePath))
@@ -338,7 +340,7 @@ namespace FantasyClinaryArk.EditorTools
             Debug.Log($"[RecipeLab] web build {report.summary.result} · {report.summary.totalSize / 1048576f:0.0} MB · {report.summary.totalTime}");
             if (EditorUserBuildSettings.activeBuildTarget != previous)
                 EditorUserBuildSettings.SwitchActiveBuildTarget(previousGroup, previous);
-            if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
+            if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded && Application.isBatchMode)
                 EditorApplication.Exit(1);
         }
 
